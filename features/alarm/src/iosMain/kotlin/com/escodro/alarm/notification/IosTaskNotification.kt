@@ -1,9 +1,10 @@
 package com.escodro.alarm.notification
 
 import com.escodro.alarm.model.Task
-import platform.UserNotifications.UNUserNotificationCenter
 
-internal class IosTaskNotification : TaskNotification {
+internal class IosTaskNotification(
+    private val notificationCenter: IosNotificationCenter,
+) : TaskNotification {
 
     override fun show(task: Task) {
         // Do nothing - in iOS, the notification scheduler is responsible for showing the notification
@@ -14,7 +15,6 @@ internal class IosTaskNotification : TaskNotification {
     }
 
     override fun dismiss(taskId: Long) {
-        val notificationCenter = UNUserNotificationCenter.currentNotificationCenter()
-        notificationCenter.removeDeliveredNotificationsWithIdentifiers(listOf(taskId.toString()))
+        notificationCenter.removeDeliveredNotifications(listOf(taskId.toString()))
     }
 }

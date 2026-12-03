@@ -29,7 +29,26 @@ class NotificationActionDelegate(
         val taskId: Long = content.userInfo[IosNotificationScheduler.USER_INFO_TASK_ID] as? Long
             ?: return
 
-        if (response.actionIdentifier == IosNotificationScheduler.ACTION_IDENTIFIER_DONE) {
+        handleNotificationAction(
+            actionIdentifier = response.actionIdentifier,
+            taskId = taskId,
+            onCompletion = onCompletion,
+        )
+    }
+
+    /**
+     * Handles a notification action by its identifier and task id.
+     *
+     * @param actionIdentifier the notification action identifier
+     * @param taskId the task id associated with the notification
+     * @param onCompletion the action to be executed after handling finishes
+     */
+    fun handleNotificationAction(
+        actionIdentifier: String,
+        taskId: Long,
+        onCompletion: () -> Unit,
+    ) {
+        if (actionIdentifier == IosNotificationScheduler.ACTION_IDENTIFIER_DONE) {
             completeTask(taskId = taskId, onCompletion = onCompletion)
         } else {
             NSLog("NotificationActionDelegate - Action not supported")

@@ -3,7 +3,7 @@ config:
   warningsAsErrors: true
 
 comments:
-  excludes: [ '**/test/**', '**/androidTest/**', '**/android-test/**', '**/*.Test.kt', '**/*.Spec.kt', '**/*.Spek.kt' ]
+  excludes: [ '**/test/**', '**/androidTest/**', '**/android-test/**', '**/androidHostTest/**', '**/iosTest/**', '**/desktopTest/**', '**/*.Test.kt', '**/*.Spec.kt', '**/*.Spek.kt' ]
   DocumentationOverPrivateFunction:
     active: false
   DocumentationOverPrivateProperty:
@@ -27,17 +27,19 @@ style:
 
 complexity:
   LongMethod:
-    excludes: [ '**/test/**','**/androidTest/**','**/android-test/**', '**/androidUnitTest/**' , '**/commonTest/**', '**/generated/**' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/android-test/**', '**/androidUnitTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/iosTest/**', '**/desktopTest/**', '**/generated/**' ]
+  TooManyFunctions:
+    excludes: [ '**/test/**', '**/androidTest/**', '**/android-test/**', '**/androidUnitTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/iosTest/**', '**/desktopTest/**', '**/generated/**' ]
 
 potential-bugs:
   UnsafeCallOnNullableType:
-    excludes: [ '**/test/**','**/androidTest/**','**/android-test/**', '**/androidUnitTest/**' , '**/commonTest/**', '**/generated/**' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/android-test/**', '**/androidUnitTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/iosTest/**', '**/desktopTest/**', '**/generated/**' ]
   UnsafeCast:
-    excludes: [ '**/test/**','**/androidTest/**','**/android-test/**', '**/androidUnitTest/**' , '**/commonTest/**', '**/generated/**' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/android-test/**', '**/androidUnitTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/iosTest/**', '**/desktopTest/**', '**/generated/**' ]
   NullableToStringCall:
     active: false
   ImplicitUnitReturnType:
-    excludes: [ '**/test/**','**/androidTest/**','**/android-test/**', '**/androidUnitTest/**' , '**/commonTest/**', '**/generated/**' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/android-test/**', '**/androidUnitTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/iosTest/**', '**/desktopTest/**', '**/generated/**' ]
 
 naming:
   MatchingDeclarationName:
@@ -53,12 +55,12 @@ naming:
       - 'iosSimulatorArm64'
   TopLevelPropertyNaming:
     constantPattern: '[A-Z][A-Za-z0-9]*'
-    excludes: [ '**/test/**','**/androidTest/**','**/android-test/**', '**/androidUnitTest/**' , '**/commonTest/**', '**/generated/**' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/android-test/**', '**/androidUnitTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/iosTest/**', '**/desktopTest/**', '**/generated/**' ]
   FunctionNameMaxLength:
-    excludes: [ '**/test/**','**/androidTest/**','**/android-test/**', '**/androidUnitTest/**' , '**/commonTest/**', '**/generated/**' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/android-test/**', '**/androidUnitTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/iosTest/**', '**/desktopTest/**', '**/generated/**' ]
   FunctionNaming:
     ignoreAnnotated: [ 'Composable' ]
-    excludes: [ '**/test/**','**/androidTest/**','**/android-test/**', '**/androidUnitTest/**', '**/commonTest/**', '**/generated/**' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/android-test/**', '**/androidUnitTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/iosTest/**', '**/desktopTest/**', '**/generated/**' ]
 
 exceptions:
   NotImplementedDeclaration:

@@ -72,6 +72,7 @@ kotlin {
         androidHostTest.dependencies {
             implementation(libs.test.junit4.android)
             implementation(libs.test.manifest)
+            implementation(libs.test.robolectric)
         }
     }
 

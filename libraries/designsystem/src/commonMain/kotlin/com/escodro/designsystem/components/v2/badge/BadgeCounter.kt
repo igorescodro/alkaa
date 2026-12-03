@@ -1,4 +1,4 @@
-package com.escodro.designsystem.components.kuvio.badge
+package com.escodro.designsystem.components.v2.badge
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.escodro.designsystem.components.kuvio.text.KuvioLabelMediumText
+import com.escodro.designsystem.components.v2.text.LabelMediumText
 import com.escodro.designsystem.theme.AlkaaThemePreview
 
 /**
@@ -21,7 +21,7 @@ import com.escodro.designsystem.theme.AlkaaThemePreview
  * @param modifier the modifier to be applied to the badge
  */
 @Composable
-fun KuvioBadgeCounter(
+fun BadgeCounter(
     count: Int,
     isSelected: Boolean,
     modifier: Modifier = Modifier,
@@ -45,7 +45,7 @@ fun KuvioBadgeCounter(
             .padding(horizontal = 8.dp, vertical = 4.dp),
         contentAlignment = Alignment.Center,
     ) {
-        KuvioLabelMediumText(
+        LabelMediumText(
             text = count.toString(),
             color = badgeContentColor,
         )
@@ -54,32 +54,32 @@ fun KuvioBadgeCounter(
 
 @Preview(showBackground = true)
 @Composable
-private fun KuvioBadgeCounterLightPreview() {
+private fun BadgeCounterLightPreview() {
     AlkaaThemePreview {
-        KuvioBadgeCounter(count = 3, isSelected = false)
+        BadgeCounter(count = 3, isSelected = false)
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-private fun KuvioBadgeCounterSelectedLightPreview() {
+private fun BadgeCounterSelectedLightPreview() {
     AlkaaThemePreview {
-        KuvioBadgeCounter(count = 99, isSelected = true)
+        BadgeCounter(count = 99, isSelected = true)
     }
 }
 
 @Preview(showBackground = true, backgroundColor = 0xFF0F1B2D)
 @Composable
-private fun KuvioBadgeCounterDarkPreview() {
+private fun BadgeCounterDarkPreview() {
     AlkaaThemePreview(isDarkTheme = true) {
-        KuvioBadgeCounter(count = 128, isSelected = false)
+        BadgeCounter(count = 128, isSelected = false)
     }
 }
 
 @Preview(showBackground = true, backgroundColor = 0xFF0F1B2D)
 @Composable
-private fun KuvioBadgeCounterSelectedDarkPreview() {
+private fun BadgeCounterSelectedDarkPreview() {
     AlkaaThemePreview(isDarkTheme = true) {
-        KuvioBadgeCounter(count = 1, isSelected = true)
+        BadgeCounter(count = 1, isSelected = true)
     }
 }

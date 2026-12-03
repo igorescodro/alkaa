@@ -1,4 +1,4 @@
-package com.escodro.designsystem.components.kuvio.card
+package com.escodro.designsystem.components.v2.card
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,9 +16,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.escodro.designsystem.components.kuvio.icon.KuvioEmojiIcon
-import com.escodro.designsystem.components.kuvio.text.KuvioHeadlineLargeText
-import com.escodro.designsystem.components.kuvio.text.KuvioLabelMediumText
+import com.escodro.designsystem.components.v2.icon.EmojiIcon
+import com.escodro.designsystem.components.v2.text.HeadlineLargeText
+import com.escodro.designsystem.components.v2.text.LabelMediumText
 import com.escodro.designsystem.theme.AlkaaThemePreview
 
 /**
@@ -33,7 +33,7 @@ import com.escodro.designsystem.theme.AlkaaThemePreview
  */
 @Suppress("LongParameterList")
 @Composable
-fun KuvioCounterCard(
+fun CounterCard(
     emoji: String,
     count: Int,
     label: String,
@@ -52,15 +52,15 @@ fun KuvioCounterCard(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            KuvioEmojiIcon(
+            EmojiIcon(
                 emoji = emoji,
                 tint = tint,
                 modifier = Modifier.size(28.dp),
             )
-            KuvioHeadlineLargeText(
+            HeadlineLargeText(
                 text = count.toString(),
             )
-            KuvioLabelMediumText(
+            LabelMediumText(
                 text = label,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -70,9 +70,9 @@ fun KuvioCounterCard(
 
 @Preview(showBackground = true)
 @Composable
-private fun KuvioCounterCardLightPreview() {
+private fun CounterCardLightPreview() {
     AlkaaThemePreview {
-        KuvioCounterCard(
+        CounterCard(
             emoji = "📅",
             count = 5,
             label = "Today",
@@ -84,9 +84,9 @@ private fun KuvioCounterCardLightPreview() {
 
 @Preview(showBackground = true, backgroundColor = 0xFF0F1B2D)
 @Composable
-private fun KuvioCounterCardDarkPreview() {
+private fun CounterCardDarkPreview() {
     AlkaaThemePreview(isDarkTheme = true) {
-        KuvioCounterCard(
+        CounterCard(
             emoji = "🗓",
             count = 12,
             label = "Scheduled",

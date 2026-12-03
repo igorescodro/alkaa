@@ -1,4 +1,4 @@
-package com.escodro.designsystem.components.kuvio.text
+package com.escodro.designsystem.components.v2.text
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -10,7 +10,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.escodro.designsystem.theme.AlkaaThemePreview
 
 /**
- * Label small text component.
+ * Display medium text component.
  *
  * @param text the text to be shown
  * @param modifier the modifier to be applied to the text
@@ -22,7 +22,7 @@ import com.escodro.designsystem.theme.AlkaaThemePreview
  */
 @Suppress("LongParameterList")
 @Composable
-fun KuvioLabelSmallText(
+fun DisplayMediumText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onSurface,
@@ -35,7 +35,7 @@ fun KuvioLabelSmallText(
         text = text,
         modifier = modifier,
         color = color,
-        style = MaterialTheme.typography.labelSmall,
+        style = MaterialTheme.typography.displayMedium,
         overflow = overflow,
         softWrap = softWrap,
         maxLines = maxLines,
@@ -45,16 +45,16 @@ fun KuvioLabelSmallText(
 
 @Preview(showBackground = true)
 @Composable
-private fun KuvioLabelSmallTextLightPreview() {
+private fun DisplayMediumTextLightPreview() {
     AlkaaThemePreview(isDarkTheme = false) {
-        KuvioLabelSmallText(text = "Label Small")
+        DisplayMediumText(text = "Display Medium")
     }
 }
 
 @Preview(showBackground = true, backgroundColor = 0xFF0F1B2D)
 @Composable
-private fun KuvioLabelSmallTextDarkPreview() {
+private fun DisplayMediumTextDarkPreview() {
     AlkaaThemePreview(isDarkTheme = true) {
-        KuvioLabelSmallText(text = "Label Small")
+        DisplayMediumText(text = "Display Medium")
     }
 }

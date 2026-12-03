@@ -1,4 +1,4 @@
-package com.escodro.designsystem.components.kuvio.text
+package com.escodro.designsystem.components.v2.text
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -10,7 +10,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.escodro.designsystem.theme.AlkaaThemePreview
 
 /**
- * Display small text component.
+ * Body large text component.
  *
  * @param text the text to be shown
  * @param modifier the modifier to be applied to the text
@@ -22,7 +22,7 @@ import com.escodro.designsystem.theme.AlkaaThemePreview
  */
 @Suppress("LongParameterList")
 @Composable
-fun KuvioDisplaySmallText(
+fun BodyLargeText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onSurface,
@@ -35,7 +35,7 @@ fun KuvioDisplaySmallText(
         text = text,
         modifier = modifier,
         color = color,
-        style = MaterialTheme.typography.displaySmall,
+        style = MaterialTheme.typography.bodyLarge,
         overflow = overflow,
         softWrap = softWrap,
         maxLines = maxLines,
@@ -45,16 +45,16 @@ fun KuvioDisplaySmallText(
 
 @Preview(showBackground = true)
 @Composable
-private fun KuvioDisplaySmallTextLightPreview() {
+private fun BodyLargeTextLightPreview() {
     AlkaaThemePreview(isDarkTheme = false) {
-        KuvioDisplaySmallText(text = "Display Small")
+        BodyLargeText(text = "Body Large")
     }
 }
 
 @Preview(showBackground = true, backgroundColor = 0xFF0F1B2D)
 @Composable
-private fun KuvioDisplaySmallTextDarkPreview() {
+private fun BodyLargeTextDarkPreview() {
     AlkaaThemePreview(isDarkTheme = true) {
-        KuvioDisplaySmallText(text = "Display Small")
+        BodyLargeText(text = "Body Large")
     }
 }

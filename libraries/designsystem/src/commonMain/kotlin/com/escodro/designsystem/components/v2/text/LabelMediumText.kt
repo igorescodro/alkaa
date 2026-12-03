@@ -1,4 +1,4 @@
-package com.escodro.designsystem.components.kuvio.text
+package com.escodro.designsystem.components.v2.text
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -10,7 +10,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.escodro.designsystem.theme.AlkaaThemePreview
 
 /**
- * Body large text component.
+ * Label medium text component.
  *
  * @param text the text to be shown
  * @param modifier the modifier to be applied to the text
@@ -22,7 +22,7 @@ import com.escodro.designsystem.theme.AlkaaThemePreview
  */
 @Suppress("LongParameterList")
 @Composable
-fun KuvioBodyLargeText(
+fun LabelMediumText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onSurface,
@@ -35,7 +35,7 @@ fun KuvioBodyLargeText(
         text = text,
         modifier = modifier,
         color = color,
-        style = MaterialTheme.typography.bodyLarge,
+        style = MaterialTheme.typography.labelMedium,
         overflow = overflow,
         softWrap = softWrap,
         maxLines = maxLines,
@@ -45,16 +45,16 @@ fun KuvioBodyLargeText(
 
 @Preview(showBackground = true)
 @Composable
-private fun KuvioBodyLargeTextLightPreview() {
+private fun LabelMediumTextLightPreview() {
     AlkaaThemePreview(isDarkTheme = false) {
-        KuvioBodyLargeText(text = "Body Large")
+        LabelMediumText(text = "Label Medium")
     }
 }
 
 @Preview(showBackground = true, backgroundColor = 0xFF0F1B2D)
 @Composable
-private fun KuvioBodyLargeTextDarkPreview() {
+private fun LabelMediumTextDarkPreview() {
     AlkaaThemePreview(isDarkTheme = true) {
-        KuvioBodyLargeText(text = "Body Large")
+        LabelMediumText(text = "Label Medium")
     }
 }

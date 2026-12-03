@@ -1,4 +1,4 @@
-package com.escodro.designsystem.components.kuvio.text
+package com.escodro.designsystem.components.v2.text
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -10,7 +10,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.escodro.designsystem.theme.AlkaaThemePreview
 
 /**
- * Headline small text component.
+ * Headline large text component.
  *
  * @param text the text to be shown
  * @param modifier the modifier to be applied to the text
@@ -22,7 +22,7 @@ import com.escodro.designsystem.theme.AlkaaThemePreview
  */
 @Suppress("LongParameterList")
 @Composable
-fun KuvioHeadlineSmallText(
+fun HeadlineLargeText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onSurface,
@@ -35,7 +35,7 @@ fun KuvioHeadlineSmallText(
         text = text,
         modifier = modifier,
         color = color,
-        style = MaterialTheme.typography.headlineSmall,
+        style = MaterialTheme.typography.headlineLarge,
         overflow = overflow,
         softWrap = softWrap,
         maxLines = maxLines,
@@ -45,16 +45,16 @@ fun KuvioHeadlineSmallText(
 
 @Preview(showBackground = true)
 @Composable
-private fun KuvioHeadlineSmallTextLightPreview() {
+private fun HeadlineLargeTextLightPreview() {
     AlkaaThemePreview(isDarkTheme = false) {
-        KuvioHeadlineSmallText(text = "Headline Small")
+        HeadlineLargeText(text = "Headline Large")
     }
 }
 
 @Preview(showBackground = true, backgroundColor = 0xFF0F1B2D)
 @Composable
-private fun KuvioHeadlineSmallTextDarkPreview() {
+private fun HeadlineLargeTextDarkPreview() {
     AlkaaThemePreview(isDarkTheme = true) {
-        KuvioHeadlineSmallText(text = "Headline Small")
+        HeadlineLargeText(text = "Headline Large")
     }
 }

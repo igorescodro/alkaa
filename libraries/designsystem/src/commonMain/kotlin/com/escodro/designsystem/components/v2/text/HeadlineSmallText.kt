@@ -1,4 +1,4 @@
-package com.escodro.designsystem.components.kuvio.text
+package com.escodro.designsystem.components.v2.text
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -10,7 +10,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.escodro.designsystem.theme.AlkaaThemePreview
 
 /**
- * Display medium text component.
+ * Headline small text component.
  *
  * @param text the text to be shown
  * @param modifier the modifier to be applied to the text
@@ -22,7 +22,7 @@ import com.escodro.designsystem.theme.AlkaaThemePreview
  */
 @Suppress("LongParameterList")
 @Composable
-fun KuvioDisplayMediumText(
+fun HeadlineSmallText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onSurface,
@@ -35,7 +35,7 @@ fun KuvioDisplayMediumText(
         text = text,
         modifier = modifier,
         color = color,
-        style = MaterialTheme.typography.displayMedium,
+        style = MaterialTheme.typography.headlineSmall,
         overflow = overflow,
         softWrap = softWrap,
         maxLines = maxLines,
@@ -45,16 +45,16 @@ fun KuvioDisplayMediumText(
 
 @Preview(showBackground = true)
 @Composable
-private fun KuvioDisplayMediumTextLightPreview() {
+private fun HeadlineSmallTextLightPreview() {
     AlkaaThemePreview(isDarkTheme = false) {
-        KuvioDisplayMediumText(text = "Display Medium")
+        HeadlineSmallText(text = "Headline Small")
     }
 }
 
 @Preview(showBackground = true, backgroundColor = 0xFF0F1B2D)
 @Composable
-private fun KuvioDisplayMediumTextDarkPreview() {
+private fun HeadlineSmallTextDarkPreview() {
     AlkaaThemePreview(isDarkTheme = true) {
-        KuvioDisplayMediumText(text = "Display Medium")
+        HeadlineSmallText(text = "Headline Small")
     }
 }

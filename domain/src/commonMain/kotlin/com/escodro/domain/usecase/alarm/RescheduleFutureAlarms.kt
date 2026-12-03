@@ -8,7 +8,6 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import mu.KotlinLogging
-import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
 /**
@@ -43,7 +42,7 @@ class RescheduleFutureAlarms(
     }
 
     private fun isMissedRepeating(task: Task): Boolean {
-        val currentTime = Clock.System.now()
+        val currentTime = dateTimeProvider.getCurrentInstant()
         val givenTime = task.dueDate?.toInstant(TimeZone.currentSystemDefault()) ?: return false
         return task.isRepeating && currentTime > givenTime
     }

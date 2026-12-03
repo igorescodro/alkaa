@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.escodro.categoryapi.presentation.CategoryState
 import com.escodro.designsystem.theme.AlkaaThemePreview
+import com.escodro.domain.provider.DateTimeProvider
 import com.escodro.permission.api.PermissionController
 import com.escodro.resources.Res
 import com.escodro.resources.task_detail_cd_error
@@ -16,6 +17,7 @@ import com.escodro.task.presentation.detail.TaskDetailActions
 import com.escodro.task.presentation.detail.alarm.interactor.OpenAlarmScheduler
 import com.escodro.task.presentation.detail.main.TaskDetailRouter
 import com.escodro.task.presentation.detail.main.TaskDetailState
+import com.escodro.task.presentation.fake.DateTimeProviderFake
 import com.escodro.task.presentation.fake.OpenAlarmSchedulerFake
 import com.escodro.task.presentation.fake.PermissionControllerFake
 import com.escodro.test.AlkaaTest
@@ -34,6 +36,7 @@ internal class TaskDetailTest : AlkaaTest() {
     private val testModule = module {
         single<PermissionController> { PermissionControllerFake() }
         single<OpenAlarmScheduler> { OpenAlarmSchedulerFake() }
+        single<DateTimeProvider> { DateTimeProviderFake() }
     }
 
     @AfterTest

@@ -1,4 +1,5 @@
 import com.android.build.gradle.internal.tasks.factory.dependsOn
+import extension.applySdkVersion
 import java.util.Properties
 
 plugins {
@@ -9,11 +10,14 @@ plugins {
 }
 
 android {
+    compileSdk {
+        applySdkVersion(libs.versions.android.sdk.compile.get())
+    }
+
     defaultConfig {
         applicationId = "com.escodro.alkaa"
         versionCode = Integer.parseInt(libs.versions.version.code.get())
         versionName = libs.versions.version.name.get()
-        compileSdk = Integer.parseInt(libs.versions.android.sdk.compile.get())
         minSdk = Integer.parseInt(libs.versions.android.sdk.min.get())
         targetSdk = Integer.parseInt(libs.versions.android.sdk.target.get())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

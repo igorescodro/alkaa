@@ -1,3 +1,4 @@
+import extension.applySdkVersion
 import extension.sdkCompile
 import extension.sdkMin
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -15,7 +16,9 @@ kotlin {
     applyDefaultHierarchyTemplate()
 
     androidLibrary {
-        compileSdk = Integer.parseInt(_libs.sdkCompile)
+        compileSdk {
+            applySdkVersion(_libs.sdkCompile)
+        }
         minSdk = Integer.parseInt(_libs.sdkMin)
 
         androidResources {

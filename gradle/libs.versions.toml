@@ -7,7 +7,7 @@ version_name = "3.4.2"
 android_gradle_plugin = "9.5.3"
 kotlin = "2.3.21"
 #noinspection UnusedVersionCatalogEntry
-android_sdk_compile = "36"
+android_sdk_compile = "37.1"
 #noinspection UnusedVersionCatalogEntry
 android_sdk_target = "35"
 #noinspection UnusedVersionCatalogEntry

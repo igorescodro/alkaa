@@ -14,7 +14,6 @@ dependencies {
 }
 
 configure<DetektExtension> {
-    enableCompilerPlugin = true
     config.setFrom("$rootDir/config/filters/detekt.yml")
     parallel = true
     allRules = true

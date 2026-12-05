@@ -16,6 +16,7 @@ import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffoldRole
 import androidx.compose.material3.adaptive.navigation.ThreePaneScaffoldNavigator
 import androidx.compose.material3.adaptive.navigation.rememberListDetailPaneScaffoldNavigator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -35,6 +36,7 @@ import org.koin.compose.koinInject
  * Alkaa Preference Section.
  */
 @Composable
+@NonRestartableComposable
 fun PreferenceSection(
     isSinglePane: Boolean,
     onAboutClick: () -> Unit,

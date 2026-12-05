@@ -2,6 +2,7 @@ package com.escodro.navigation.compose
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation3.scene.DialogSceneStrategy
@@ -16,6 +17,7 @@ import com.escodro.permission.api.PermissionController
 import org.koin.compose.koinInject
 
 @Composable
+@NonRestartableComposable
 fun Navigation(
     navBackStack: NavBackStack<Destination>,
     modifier: Modifier = Modifier,

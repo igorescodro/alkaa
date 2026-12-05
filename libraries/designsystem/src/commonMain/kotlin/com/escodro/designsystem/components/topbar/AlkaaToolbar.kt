@@ -1,15 +1,11 @@
 package com.escodro.designsystem.components.topbar
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
@@ -44,14 +40,6 @@ fun AlkaaToolbar(
         },
         modifier = modifier,
     )
-}
-
-enum class IconType(
-    val imageVector: ImageVector,
-    val contentDescription: String?,
-) {
-    Back(imageVector = Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back"),
-    Close(imageVector = Icons.Rounded.Close, contentDescription = "Close"),
 }
 
 @Preview(showBackground = true)

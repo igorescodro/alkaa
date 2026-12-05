@@ -33,6 +33,7 @@ import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffoldRole
 import androidx.compose.material3.adaptive.navigation.ThreePaneScaffoldNavigator
 import androidx.compose.material3.adaptive.navigation.rememberListDetailPaneScaffoldNavigator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,6 +67,7 @@ import org.koin.compose.koinInject
  * Alkaa Search Section.
  */
 @Composable
+@NonRestartableComposable
 fun SearchSection(
     isSinglePane: Boolean,
     onItemClick: (Long) -> Unit,

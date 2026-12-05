@@ -103,22 +103,19 @@ internal class AndroidTaskNotification(
 
     private suspend fun getCompleteAction(task: Task): NotificationCompat.Action {
         val actionTitle = getString(Res.string.notification_action_completed)
-        val intent =
-            getIntent(task, TaskNotificationReceiver.COMPLETE_ACTION, REQUEST_CODE_ACTION_COMPLETE)
+        val intent = getIntent(task, TaskNotificationReceiver.COMPLETE_ACTION)
         return NotificationCompat.Action(ACTION_NO_ICON, actionTitle, intent)
     }
 
     private suspend fun getSnoozeAction(task: Task): NotificationCompat.Action {
         val actionTitle = getString(Res.string.notification_action_snooze)
-        val intent =
-            getIntent(task, TaskNotificationReceiver.SNOOZE_ACTION, REQUEST_CODE_ACTION_SNOOZE)
+        val intent = getIntent(task, TaskNotificationReceiver.SNOOZE_ACTION)
         return NotificationCompat.Action(ACTION_NO_ICON, actionTitle, intent)
     }
 
     private fun getIntent(
         task: Task,
         intentAction: String,
-        requestCode: Int,
     ): PendingIntent {
         val receiverIntent = Intent(context, TaskNotificationReceiver::class.java).apply {
             action = intentAction
@@ -128,17 +125,13 @@ internal class AndroidTaskNotification(
         return PendingIntent
             .getBroadcast(
                 context,
-                requestCode,
+                task.id.toInt(),
                 receiverIntent,
                 PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
     }
 
     companion object {
-
-        private const val REQUEST_CODE_ACTION_COMPLETE = 1_234
-
-        private const val REQUEST_CODE_ACTION_SNOOZE = 4_321
 
         private const val ACTION_NO_ICON = 0
     }

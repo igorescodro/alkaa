@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.escodro.designsystem.theme.AlkaaThemePreview
+import com.escodro.domain.provider.DateTimeProvider
 import com.escodro.permission.api.PermissionController
 import com.escodro.resources.Res
 import com.escodro.resources.task_alarm_permission_dialog_title
@@ -19,6 +20,7 @@ import com.escodro.task.model.AlarmInterval
 import com.escodro.task.presentation.detail.alarm.AlarmSelection
 import com.escodro.task.presentation.detail.alarm.interactor.OpenAlarmScheduler
 import com.escodro.task.presentation.detail.alarm.interactor.OpenAlarmSchedulerImpl
+import com.escodro.task.presentation.fake.DateTimeProviderFake
 import com.escodro.task.presentation.fake.PermissionControllerFake
 import com.escodro.test.AlkaaTest
 import com.escodro.test.annotation.IgnoreOnDesktop
@@ -37,6 +39,7 @@ internal class AlarmSelectionTest : AlkaaTest() {
     private val testModule = module {
         single<PermissionController> { PermissionControllerFake() }
         single<OpenAlarmScheduler> { OpenAlarmSchedulerImpl() }
+        single<DateTimeProvider> { DateTimeProviderFake() }
     }
 
     @AfterTest

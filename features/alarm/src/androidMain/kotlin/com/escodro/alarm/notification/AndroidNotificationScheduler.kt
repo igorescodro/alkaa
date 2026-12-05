@@ -7,12 +7,16 @@ import com.escodro.alarm.extension.cancelAlarm
 import com.escodro.alarm.extension.setExactAlarm
 import com.escodro.alarm.model.Task
 import com.escodro.alarm.receiver.TaskNotificationReceiver
+import com.escodro.domain.provider.DateTimeProvider
 import logcat.logcat
 
 /**
  * Alarm manager to schedule a event based on the due date from a Task.
  */
-internal class AndroidNotificationScheduler(private val context: Context) : NotificationScheduler {
+internal class AndroidNotificationScheduler(
+    private val context: Context,
+    private val dateTimeProvider: DateTimeProvider,
+) : NotificationScheduler {
 
     override fun scheduleTaskNotification(task: Task, timeInMillis: Long) {
         val receiverIntent = Intent(context, TaskNotificationReceiver::class.java).apply {
@@ -28,7 +32,11 @@ internal class AndroidNotificationScheduler(private val context: Context) : Noti
         )
 
         logcat { "Scheduling notification for '${task.title}' at '$timeInMillis'" }
-        context.setExactAlarm(timeInMillis, pendingIntent)
+        context.setExactAlarm(
+            triggerAtMillis = timeInMillis,
+            operation = pendingIntent,
+            dateTimeProvider = dateTimeProvider,
+        )
     }
 
     override fun cancelTaskNotification(task: Task) {

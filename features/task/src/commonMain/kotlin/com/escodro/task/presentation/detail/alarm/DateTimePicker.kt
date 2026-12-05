@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.escodro.domain.provider.DateTimeProvider
 import com.escodro.resources.Res
 import com.escodro.resources.dialog_picker_confirm
 import com.escodro.resources.dialog_picker_next
@@ -22,7 +23,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.stringResource
-import kotlin.time.Clock
+import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.days
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
@@ -34,6 +35,7 @@ import kotlin.time.Instant
  * @param isDialogOpen if the dialog should be open
  * @param onCloseDialog callback called when the dialog is closed
  * @param onDateChange callback called when the date is changed
+ * @param dateTimeProvider provider to get the current date and time
  */
 @Suppress("LongMethod")
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalTime::class)
@@ -43,13 +45,14 @@ fun DateTimerPicker(
     isDialogOpen: Boolean,
     onCloseDialog: () -> Unit,
     onDateChange: (LocalDateTime) -> Unit,
+    dateTimeProvider: DateTimeProvider = koinInject(),
 ) {
-    val now: Instant = Clock.System.now()
+    val now: Instant = dateTimeProvider.getCurrentInstant()
     val displayTime: LocalDateTime = initialDateTime ?: now
         .plus(duration = 1.days)
         .toLocalDateTime(TimeZone.currentSystemDefault())
 
-    val initialSelectedDate = initialDateTime?.toInstant(TimeZone.currentSystemDefault()) ?: now
+    val initialSelectedDate = displayTime.toInstant(TimeZone.currentSystemDefault())
     val datePickerState = rememberDatePickerState(
         initialSelectedDateMillis = initialSelectedDate.toEpochMilliseconds(),
     )

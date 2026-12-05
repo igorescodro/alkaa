@@ -27,7 +27,7 @@ kotlinx_datetime = "0.8.0-0.6.x-compat"
 # AndroidX
 activity = "1.13.0"
 core = "1.18.0"
-appcompat = "1.7.1"
+appcompat = "1.8.0"
 corektx = "1.19.1"
 datastore = "1.3.0"
 glance = "1.1.1"

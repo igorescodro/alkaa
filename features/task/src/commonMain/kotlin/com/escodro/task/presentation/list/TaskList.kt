@@ -24,6 +24,7 @@ import androidx.compose.material3.adaptive.navigation.ThreePaneScaffoldNavigator
 import androidx.compose.material3.adaptive.navigation.rememberListDetailPaneScaffoldNavigator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -65,6 +66,7 @@ import org.koin.compose.koinInject
  * Alkaa Task Section.
  */
 @Composable
+@NonRestartableComposable
 fun TaskListSection(
     isSinglePane: Boolean,
     onItemClick: (Long) -> Unit,

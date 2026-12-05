@@ -128,7 +128,8 @@ private fun Modifier.innerBorder(
 @Preview(showBackground = true)
 @Composable
 private fun CategoryItemChipPreview(
-    @PreviewParameter(CategoryItemChipPreviewProvider::class) category: Category,
+    @PreviewParameter(CategoryItemChipPreviewProvider::class)
+    category: CategoryItemChipPreviewProvider.Category,
 ) {
     AlkaaThemePreview {
         CategoryItemChip(
@@ -142,7 +143,8 @@ private fun CategoryItemChipPreview(
     }
 }
 
-private class CategoryItemChipPreviewProvider : PreviewParameterProvider<Category> {
+private class CategoryItemChipPreviewProvider :
+    PreviewParameterProvider<CategoryItemChipPreviewProvider.Category> {
     override val values: Sequence<Category> = sequenceOf(
         Category(
             id = 1L,
@@ -163,11 +165,11 @@ private class CategoryItemChipPreviewProvider : PreviewParameterProvider<Categor
             isSelected = true,
         ),
     )
-}
 
-private data class Category(
-    val id: Long,
-    val name: String,
-    val color: Color,
-    val isSelected: Boolean,
-)
+    data class Category(
+        val id: Long,
+        val name: String,
+        val color: Color,
+        val isSelected: Boolean,
+    )
+}

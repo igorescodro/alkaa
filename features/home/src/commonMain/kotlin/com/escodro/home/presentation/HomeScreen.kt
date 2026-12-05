@@ -21,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScope
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -47,6 +48,7 @@ import org.koin.compose.koinInject
  * Alkaa Home screen.
  */
 @Composable
+@NonRestartableComposable
 fun Home(
     appState: AlkaaAppState,
     modifier: Modifier = Modifier,

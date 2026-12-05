@@ -1,3 +1,7 @@
+config:
+  validation: true
+  warningsAsErrors: true
+
 comments:
   excludes: [ '**/test/**', '**/androidTest/**', '**/android-test/**', '**/*.Test.kt', '**/*.Spec.kt', '**/*.Spek.kt' ]
   DocumentationOverPrivateFunction:
@@ -36,6 +40,17 @@ potential-bugs:
     excludes: [ '**/test/**','**/androidTest/**','**/android-test/**', '**/androidUnitTest/**' , '**/commonTest/**', '**/generated/**' ]
 
 naming:
+  MatchingDeclarationName:
+    multiplatformTargets:
+      - 'ios'
+      - 'android'
+      - 'desktop'
+      - 'js'
+      - 'jvm'
+      - 'native'
+      - 'iosArm64'
+      - 'iosX64'
+      - 'iosSimulatorArm64'
   TopLevelPropertyNaming:
     constantPattern: '[A-Z][A-Za-z0-9]*'
     excludes: [ '**/test/**','**/androidTest/**','**/android-test/**', '**/androidUnitTest/**' , '**/commonTest/**', '**/generated/**' ]

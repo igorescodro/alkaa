@@ -35,8 +35,6 @@ import com.escodro.designsystem.components.content.AlkaaLoadingContent
 import com.escodro.designsystem.components.content.DefaultIconTextContent
 import com.escodro.designsystem.components.icon.LeadingIcon
 import com.escodro.designsystem.components.topbar.AlkaaToolbar
-import com.escodro.parcelable.CommonParcelable
-import com.escodro.parcelable.CommonParcelize
 import com.escodro.resources.Res
 import com.escodro.resources.task_detail_cd_error
 import com.escodro.resources.task_detail_cd_icon_category
@@ -50,7 +48,6 @@ import com.escodro.task.presentation.detail.alarm.AlarmSelection
 import com.escodro.task.presentation.detail.alarm.TaskAlarmViewModel
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import kotlin.jvm.JvmInline
 
 @Suppress("LongParameterList")
 @Composable
@@ -228,13 +225,3 @@ private fun TaskDescriptionTextField(text: String?, onDescriptionChange: (String
         ),
     )
 }
-
-@Suppress("ModifierOrder")
-@JvmInline
-@CommonParcelize
-internal value class TaskId(val value: Long) : CommonParcelable
-
-@Suppress("ModifierOrder")
-@JvmInline
-@CommonParcelize
-internal value class CategoryId(val value: Long?) : CommonParcelable

@@ -1,5 +1,7 @@
 package com.escodro.alarm.di
 
+import com.escodro.alarm.notification.IosNotificationCenter
+import com.escodro.alarm.notification.IosNotificationCenterImpl
 import com.escodro.alarm.notification.IosNotificationScheduler
 import com.escodro.alarm.notification.IosTaskNotification
 import com.escodro.alarm.notification.NotificationActionDelegate
@@ -14,6 +16,7 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 
 actual val platformAlarmModule: Module = module {
+    singleOf(::IosNotificationCenterImpl) bind IosNotificationCenter::class
     factoryOf(::IosNotificationScheduler) bind NotificationScheduler::class
     factoryOf(::IosTaskNotification) bind TaskNotification::class
 

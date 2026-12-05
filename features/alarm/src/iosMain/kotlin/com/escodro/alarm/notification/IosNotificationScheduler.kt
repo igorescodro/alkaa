@@ -22,13 +22,12 @@ import platform.UserNotifications.UNNotificationAction
 import platform.UserNotifications.UNNotificationActionOptionNone
 import platform.UserNotifications.UNNotificationCategory
 import platform.UserNotifications.UNNotificationRequest
-import platform.UserNotifications.UNUserNotificationCenter
 import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class)
-internal class IosNotificationScheduler : NotificationScheduler {
-
-    private val notificationCenter = UNUserNotificationCenter.currentNotificationCenter()
+internal class IosNotificationScheduler(
+    private val notificationCenter: IosNotificationCenter,
+) : NotificationScheduler {
 
     init {
         registerCategories()
@@ -76,7 +75,6 @@ internal class IosNotificationScheduler : NotificationScheduler {
         )
 
         NSLog("Scheduling notification for '${task.title}' at '$timeInMillis'")
-        val notificationCenter = UNUserNotificationCenter.currentNotificationCenter()
         notificationCenter.addNotificationRequest(request) { error ->
             if (error != null) {
                 NSLog("Error scheduling notification: $error")
@@ -86,7 +84,7 @@ internal class IosNotificationScheduler : NotificationScheduler {
 
     override fun cancelTaskNotification(task: Task) {
         NSLog("Canceling notification with id '${task.title}'")
-        notificationCenter.removePendingNotificationRequestsWithIdentifiers(listOf(task.id.toString()))
+        notificationCenter.removePendingNotifications(listOf(task.id.toString()))
     }
 
     override fun updateTaskNotification(task: Task) {

@@ -29,11 +29,11 @@ include(":resources")
 include(":features:home")
 
 pluginManagement {
+    includeBuild("plugins")
     repositories {
-        gradlePluginPortal()
-        mavenCentral()
         google()
-        includeBuild("plugins")
+        mavenCentral()
+        gradlePluginPortal()
     }
 }
 

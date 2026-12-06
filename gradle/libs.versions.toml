@@ -47,7 +47,7 @@ compose_uiToolingPreview = "1.13.0"
 compose_uiTest = "1.13.0"
 compose_material3AdaptiveNavigationSuite = "1.13.0"
 compose_navigation = "1.0.0-alpha06"
-compose_adaptive = "1.3.0-alpha03"
+compose_adaptive = "1.3.0"
 
 # Koin
 koin = "4.2.2"

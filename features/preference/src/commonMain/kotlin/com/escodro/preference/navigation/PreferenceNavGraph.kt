@@ -1,6 +1,6 @@
 package com.escodro.preference.navigation
 
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.ui.NavDisplay
 import com.escodro.designsystem.animation.FadeInTransition
@@ -29,7 +29,7 @@ internal class PreferenceNavGraph : NavGraph {
                     NavDisplay.predictivePopTransitionSpec { FadeOutTransition },
             ) {
                 PreferenceSection(
-                    isSinglePane = currentWindowAdaptiveInfo().windowSizeClass.isSinglePane(),
+                    isSinglePane = currentWindowAdaptiveInfoV2().windowSizeClass.isSinglePane(),
                     onAboutClick = { navEventController.sendEvent(PreferenceEvent.OnAboutClick) },
                     onOpenSourceClick = { navEventController.sendEvent(PreferenceEvent.OnLicensesClick) },
                     onTrackerClick = { navEventController.sendEvent(PreferenceEvent.OnTrackerClick) },

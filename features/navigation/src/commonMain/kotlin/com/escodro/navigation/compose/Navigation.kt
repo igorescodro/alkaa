@@ -67,7 +67,7 @@ private fun NavigationLoader(
     NavDisplay(
         backStack = navBackStack.backStack,
         onBack = { navBackStack.removeLast() },
-        sceneStrategy = dialogStrategy,
+        sceneStrategies = listOf(dialogStrategy),
         entryProvider = navGraphProvider.navigationGraph,
         modifier = modifier,
     )

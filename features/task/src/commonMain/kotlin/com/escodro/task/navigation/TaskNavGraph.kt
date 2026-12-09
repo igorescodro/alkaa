@@ -1,6 +1,6 @@
 package com.escodro.task.navigation
 
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.scene.DialogSceneStrategy
 import androidx.navigation3.ui.NavDisplay
@@ -30,7 +30,7 @@ internal class TaskNavGraph : NavGraph {
                     NavDisplay.predictivePopTransitionSpec { FadeOutTransition },
             ) {
                 TaskListSection(
-                    isSinglePane = currentWindowAdaptiveInfo().windowSizeClass.isSinglePane(),
+                    isSinglePane = currentWindowAdaptiveInfoV2().windowSizeClass.isSinglePane(),
                     onItemClick = { taskId -> navEventController.sendEvent(TaskEvent.OnTaskClick(taskId)) },
                     onFabClick = { navEventController.sendEvent(TaskEvent.OnNewTaskClick) },
                 )

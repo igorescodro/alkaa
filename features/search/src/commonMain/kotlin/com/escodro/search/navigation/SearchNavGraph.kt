@@ -1,6 +1,6 @@
 package com.escodro.search.navigation
 
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.ui.NavDisplay
 import com.escodro.designsystem.animation.FadeInTransition
@@ -23,7 +23,7 @@ internal class SearchNavGraph : NavGraph {
                     NavDisplay.predictivePopTransitionSpec { FadeOutTransition },
             ) {
                 SearchSection(
-                    isSinglePane = currentWindowAdaptiveInfo().windowSizeClass.isSinglePane(),
+                    isSinglePane = currentWindowAdaptiveInfoV2().windowSizeClass.isSinglePane(),
                     onItemClick = { taskId ->
                         navEventController.sendEvent(TaskEvent.OnTaskClick(id = taskId))
                     },

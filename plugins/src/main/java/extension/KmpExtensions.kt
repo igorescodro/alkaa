@@ -1,5 +1,6 @@
 package extension
 
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 /**
@@ -18,5 +19,9 @@ fun KotlinMultiplatformExtension.configureTargets(name: String) {
             binaryOption("bundleId", "com.escodro.alkaa.$name")
         }
     }
-    jvm("desktop")
+    jvm("desktop") {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_21)
+        }
+    }
 }

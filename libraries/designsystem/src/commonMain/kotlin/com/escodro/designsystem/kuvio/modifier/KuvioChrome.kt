@@ -1,7 +1,5 @@
-package com.escodro.designsystem.kuvio.components.navigation
+package com.escodro.designsystem.kuvio.modifier
 
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.ui.Modifier
@@ -20,11 +18,6 @@ private val LensLightTop = Color(0xFFFFFFFF)
 private val LensLightBottom = Color(0xFFE6F0FD)
 private val LensDarkTop = Color(0xFF474E5E)
 private val LensDarkBottom = Color(0xFF323846)
-
-internal val KuvioLensSpring = spring<Float>(
-    dampingRatio = Spring.DampingRatioLowBouncy,
-    stiffness = Spring.StiffnessMediumLow,
-)
 
 internal fun Modifier.kuvioChromeSurface(
     isDark: Boolean,

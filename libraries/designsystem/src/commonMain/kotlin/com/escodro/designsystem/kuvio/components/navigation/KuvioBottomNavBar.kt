@@ -1,10 +1,12 @@
 package com.escodro.designsystem.kuvio.components.navigation
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -26,9 +28,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +41,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerInputScope
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -43,6 +55,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.escodro.designsystem.kuvio.components.button.KuvioFab
 import com.escodro.designsystem.kuvio.components.surface.KuvioCanvasSurface
@@ -59,6 +72,8 @@ import com.escodro.resources.home_title_tasks
 import com.escodro.resources.task_cd_add_task
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
@@ -70,12 +85,16 @@ private val LensLightTop = Color(0xFFFFFFFF)
 private val LensLightBottom = Color(0xFFE6F0FD)
 private val LensDarkTop = Color(0xFF474E5E)
 private val LensDarkBottom = Color(0xFF323846)
+private val LensSpring = spring<Float>(
+    dampingRatio = Spring.DampingRatioLowBouncy,
+    stiffness = Spring.StiffnessMediumLow,
+)
 
 @Composable
 fun <T> KuvioBottomNavBar(
     navItems: ImmutableList<KuvioNavigationItem<T>>,
     navSelectedKey: T,
-    onNavItemClick: (T) -> Unit,
+    onNavItemSelect: (T) -> Unit,
     onAddClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -87,7 +106,7 @@ fun <T> KuvioBottomNavBar(
         KuvioNavPill(
             navItems = navItems,
             navSelectedKey = navSelectedKey,
-            onNavItemClick = onNavItemClick,
+            onNavItemSelect = onNavItemSelect,
         )
         Spacer(modifier = Modifier.width(16.dp))
         KuvioFab(
@@ -101,18 +120,21 @@ fun <T> KuvioBottomNavBar(
 private fun <T> RowScope.KuvioNavPill(
     navItems: ImmutableList<KuvioNavigationItem<T>>,
     navSelectedKey: T,
-    onNavItemClick: (T) -> Unit,
+    onNavItemSelect: (T) -> Unit,
 ) {
     val isDark = KuvioTheme.colors.isDark
     val selectedIndex = navItems.indexOfFirst { it.key == navSelectedKey }
-    val animatedIndex = animateFloatAsState(
-        targetValue = selectedIndex.coerceAtLeast(0).toFloat(),
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioLowBouncy,
-            stiffness = Spring.StiffnessMediumLow,
-        ),
-        label = "nav_lens_offset",
-    )
+    val lensIndex = remember { Animatable(selectedIndex.coerceAtLeast(0).toFloat()) }
+    var isDragging by remember { mutableStateOf(false) }
+
+    LaunchedEffect(selectedIndex, isDragging) {
+        if (!isDragging && selectedIndex >= 0) {
+            lensIndex.animateTo(
+                targetValue = selectedIndex.toFloat(),
+                animationSpec = LensSpring,
+            )
+        }
+    }
 
     BoxWithConstraints(
         modifier = Modifier
@@ -124,27 +146,124 @@ private fun <T> RowScope.KuvioNavPill(
             .border(width = 1.dp, brush = chromePillBorder(isDark = isDark), shape = CircleShape)
             .padding(4.dp),
     ) {
+        val itemWidth = if (navItems.isNotEmpty()) maxWidth / navItems.size else 0.dp
+        val activeIndex = if (isDragging) lensIndex.value.roundToInt() else selectedIndex
+
         if (navItems.isNotEmpty() && selectedIndex >= 0) {
-            val itemWidth = maxWidth / navItems.size
             NavSelectionLens(
                 width = itemWidth,
-                offsetX = { (itemWidth.toPx() * animatedIndex.value).roundToInt() },
+                offsetX = { (itemWidth.toPx() * lensIndex.value).roundToInt() },
             )
         }
-        Row(
-            modifier = Modifier
-                .fillMaxSize()
-                .selectableGroup(),
-        ) {
-            navItems.forEach { item ->
-                KuvioBottomNavItem(
-                    item = item,
-                    onItemClick = onNavItemClick,
-                    isSelected = item.key == navSelectedKey,
-                )
+        KuvioNavItemsRow(
+            navItems = navItems,
+            activeIndex = activeIndex,
+            itemWidth = itemWidth,
+            lensIndex = lensIndex,
+            onDragStateChange = { dragging -> isDragging = dragging },
+            onSelectItem = { item ->
+                if (item.key != navSelectedKey) {
+                    onNavItemSelect(item.key)
+                }
+            },
+        )
+    }
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun <T> KuvioNavItemsRow(
+    navItems: ImmutableList<KuvioNavigationItem<T>>,
+    activeIndex: Int,
+    itemWidth: Dp,
+    lensIndex: Animatable<Float, AnimationVector1D>,
+    onDragStateChange: (Boolean) -> Unit,
+    onSelectItem: (KuvioNavigationItem<T>) -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    val haptic = LocalHapticFeedback.current
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val itemWidthPx = with(LocalDensity.current) { itemWidth.toPx() }
+    val currentItems by rememberUpdatedState(navItems)
+    val currentOnDragStateChange by rememberUpdatedState(onDragStateChange)
+    val currentOnSelectItem by rememberUpdatedState(onSelectItem)
+
+    Row(
+        modifier = Modifier
+            .fillMaxSize()
+            .pointerInput(navItems.size, itemWidthPx, isRtl) {
+                if (currentItems.size > 1 && itemWidthPx > 0f) {
+                    detectLensDrag(
+                        itemCount = currentItems.size,
+                        itemWidthPx = itemWidthPx,
+                        isRtl = isRtl,
+                        lensIndex = lensIndex,
+                        scope = scope,
+                        haptic = haptic,
+                        onDragStateChange = { dragging -> currentOnDragStateChange(dragging) },
+                        onSelectIndex = { index ->
+                            val target = currentItems.getOrNull(index)
+                            if (target != null) currentOnSelectItem(target)
+                        },
+                    )
+                }
             }
+            .selectableGroup(),
+    ) {
+        navItems.forEachIndexed { index, item ->
+            KuvioBottomNavItem(
+                item = item,
+                onItemSelect = { onSelectItem(item) },
+                isSelected = index == activeIndex,
+            )
         }
     }
+}
+
+@Suppress("LongParameterList")
+private suspend fun PointerInputScope.detectLensDrag(
+    itemCount: Int,
+    itemWidthPx: Float,
+    isRtl: Boolean,
+    lensIndex: Animatable<Float, AnimationVector1D>,
+    scope: CoroutineScope,
+    haptic: HapticFeedback,
+    onDragStateChange: (Boolean) -> Unit,
+    onSelectIndex: (Int) -> Unit,
+) {
+    val maxIndex = (itemCount - 1).toFloat()
+    var dragIndex = lensIndex.value
+    var lastHoveredIndex = dragIndex.roundToInt()
+
+    detectHorizontalDragGestures(
+        onDragStart = {
+            onDragStateChange(true)
+            dragIndex = lensIndex.value
+            lastHoveredIndex = dragIndex.roundToInt()
+        },
+        onDragEnd = {
+            onDragStateChange(false)
+            val clampedIndex = dragIndex.roundToInt().coerceIn(
+                minimumValue = 0,
+                maximumValue = itemCount - 1,
+            )
+            onSelectIndex(clampedIndex)
+        },
+        onDragCancel = { onDragStateChange(false) },
+        onHorizontalDrag = { change, dragAmount ->
+            change.consume()
+            val direction = if (isRtl) -1f else 1f
+            dragIndex = (dragIndex + dragAmount * direction / itemWidthPx)
+                .coerceIn(minimumValue = 0f, maximumValue = maxIndex)
+            val target = dragIndex
+            scope.launch { lensIndex.snapTo(target) }
+            val hoveredIndex = dragIndex.roundToInt()
+            if (hoveredIndex != lastHoveredIndex) {
+                lastHoveredIndex = hoveredIndex
+                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+            }
+        },
+    )
 }
 
 private fun chromePillBackground(isDark: Boolean): Brush = if (isDark) {
@@ -216,7 +335,7 @@ private fun NavSelectionLens(
 @Composable
 private fun <T> RowScope.KuvioBottomNavItem(
     item: KuvioNavigationItem<T>,
-    onItemClick: (T) -> Unit,
+    onItemSelect: (T) -> Unit,
     isSelected: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -232,7 +351,7 @@ private fun <T> RowScope.KuvioBottomNavItem(
                 selected = isSelected,
                 interactionSource = null,
                 indication = null,
-                onClick = { onItemClick(item.key) },
+                onClick = { onItemSelect(item.key) },
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
@@ -282,7 +401,7 @@ private fun KuvioBottomNavBarPreview() {
             KuvioBottomNavBar(
                 navItems = items,
                 navSelectedKey = currentItem,
-                onNavItemClick = { item -> currentItem = item },
+                onNavItemSelect = { item -> currentItem = item },
                 onAddClick = {},
                 modifier = Modifier.padding(24.dp),
             )

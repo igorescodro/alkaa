@@ -1,6 +1,5 @@
 package com.escodro.designsystem.kuvio.components.surface
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -26,9 +25,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.escodro.designsystem.kuvio.modifier.KuvioCanvasDark
-import com.escodro.designsystem.kuvio.modifier.KuvioCanvasLight
-import com.escodro.designsystem.theme.AlkaaThemePreview
+import com.escodro.designsystem.kuvio.theme.KuvioColors
+import com.escodro.designsystem.kuvio.theme.KuvioTheme
+import com.escodro.designsystem.kuvio.theme.KuvioThemePreview
 
 private val BottomScrimHeight = 112.dp
 
@@ -38,20 +37,18 @@ fun KuvioScaffold(
     modifier: Modifier = Modifier,
     canvasStyle: KuvioCanvasStyle = KuvioCanvasStyle.Ambient,
     showBottomScrim: Boolean = false,
-    isDarkTheme: Boolean = isSystemInDarkTheme(),
     topBar: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
     snackbarHost: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     floatingActionButtonPosition: FabPosition = FabPosition.End,
-    contentColor: Color = MaterialTheme.colorScheme.onBackground,
+    contentColor: Color = KuvioTheme.colors.inkPrimary,
     contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     KuvioCanvasSurface(
         modifier = modifier,
         style = canvasStyle,
-        isDarkTheme = isDarkTheme,
         contentColor = contentColor,
     ) {
         Scaffold(
@@ -69,7 +66,7 @@ fun KuvioScaffold(
                 content(paddingValues)
                 if (showBottomScrim) {
                     BottomScrollScrim(
-                        baseColor = if (isDarkTheme) KuvioCanvasDark else KuvioCanvasLight,
+                        baseColor = KuvioTheme.colors.canvas,
                         modifier = Modifier.align(Alignment.BottomCenter),
                     )
                 }
@@ -104,7 +101,7 @@ private fun BottomScrollScrim(
 @Composable
 @Suppress("ComposableNestingDepth")
 private fun KuvioScaffoldAmbientPreview() {
-    AlkaaThemePreview(isDarkTheme = isSystemInDarkTheme()) {
+    KuvioThemePreview {
         KuvioScaffold(
             modifier = Modifier.size(width = 400.dp, height = 800.dp),
             canvasStyle = KuvioCanvasStyle.Ambient,
@@ -145,10 +142,10 @@ private fun KuvioScaffoldAmbientPreview() {
 @PreviewLightDark
 @Composable
 private fun KuvioScaffoldTintedPreview() {
-    AlkaaThemePreview(isDarkTheme = isSystemInDarkTheme()) {
+    KuvioThemePreview {
         KuvioScaffold(
             modifier = Modifier.size(width = 400.dp, height = 800.dp),
-            canvasStyle = KuvioCanvasStyle.Tinted(tint = Color(0xFF7E57C2)),
+            canvasStyle = KuvioCanvasStyle.Tinted(tint = KuvioColors.Category.Purple),
             showBottomScrim = true,
         ) { paddingValues ->
             Box(

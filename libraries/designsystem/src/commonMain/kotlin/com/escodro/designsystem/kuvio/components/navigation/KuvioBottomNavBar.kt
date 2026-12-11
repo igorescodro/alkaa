@@ -2,10 +2,6 @@ package com.escodro.designsystem.kuvio.components.navigation
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,10 +33,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerInputScope
@@ -77,18 +69,12 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
-private val ChromeLightTop = Color(0xFFEFF3FA)
-private val ChromeLightBottom = Color(0xFFE7EDF8)
-private val ChromeDarkTop = Color(0xFF262D3F)
-private val ChromeDarkBottom = Color(0xFF1B202E)
-private val LensLightTop = Color(0xFFFFFFFF)
-private val LensLightBottom = Color(0xFFE6F0FD)
-private val LensDarkTop = Color(0xFF474E5E)
-private val LensDarkBottom = Color(0xFF323846)
-private val LensSpring = spring<Float>(
-    dampingRatio = Spring.DampingRatioLowBouncy,
-    stiffness = Spring.StiffnessMediumLow,
-)
+private val NavBarHeight = 64.dp
+private val NavBarFabSpacing = 16.dp
+private val NavPillInnerPadding = 4.dp
+private val NavItemContentSpacing = 2.dp
+private val NavItemIconSize = 20.dp
+private val NavPillShape = CircleShape
 
 @Composable
 fun <T> KuvioBottomNavBar(
@@ -101,14 +87,14 @@ fun <T> KuvioBottomNavBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(64.dp),
+            .height(NavBarHeight),
     ) {
         KuvioNavPill(
             navItems = navItems,
             navSelectedKey = navSelectedKey,
             onNavItemSelect = onNavItemSelect,
         )
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(NavBarFabSpacing))
         KuvioFab(
             onClick = onAddClick,
             contentDescription = stringResource(Res.string.task_cd_add_task),
@@ -131,7 +117,7 @@ private fun <T> RowScope.KuvioNavPill(
         if (!isDragging && selectedIndex >= 0) {
             lensIndex.animateTo(
                 targetValue = selectedIndex.toFloat(),
-                animationSpec = LensSpring,
+                animationSpec = KuvioLensSpring,
             )
         }
     }
@@ -140,11 +126,8 @@ private fun <T> RowScope.KuvioNavPill(
         modifier = Modifier
             .fillMaxHeight()
             .weight(1f)
-            .shadow(elevation = 16.dp, shape = CircleShape)
-            .clip(shape = CircleShape)
-            .background(chromePillBackground(isDark = isDark))
-            .border(width = 1.dp, brush = chromePillBorder(isDark = isDark), shape = CircleShape)
-            .padding(4.dp),
+            .kuvioChromeSurface(isDark = isDark, shape = NavPillShape)
+            .padding(NavPillInnerPadding),
     ) {
         val itemWidth = if (navItems.isNotEmpty()) maxWidth / navItems.size else 0.dp
         val activeIndex = if (isDragging) lensIndex.value.roundToInt() else selectedIndex
@@ -266,69 +249,22 @@ private suspend fun PointerInputScope.detectLensDrag(
     )
 }
 
-private fun chromePillBackground(isDark: Boolean): Brush = if (isDark) {
-    Brush.verticalGradient(colors = listOf(ChromeDarkTop, ChromeDarkBottom))
-} else {
-    Brush.verticalGradient(colors = listOf(ChromeLightTop, ChromeLightBottom))
-}
-
-private fun chromePillBorder(isDark: Boolean): Brush = if (isDark) {
-    Brush.verticalGradient(
-        colors = listOf(
-            Color.White.copy(alpha = 0.24f),
-            Color.White.copy(alpha = 0.08f),
-        ),
-    )
-} else {
-    Brush.verticalGradient(
-        colors = listOf(
-            Color.White,
-            Color.White.copy(alpha = 0.65f),
-        ),
-    )
-}
-
 @Composable
 private fun NavSelectionLens(
     width: Dp,
     offsetX: Density.() -> Int,
 ) {
     val colors = KuvioTheme.colors
-    val lensBrush = if (colors.isDark) {
-        Brush.verticalGradient(colors = listOf(LensDarkTop, LensDarkBottom))
-    } else {
-        Brush.verticalGradient(colors = listOf(LensLightTop, LensLightBottom))
-    }
-    val borderBrush = if (colors.isDark) {
-        Brush.verticalGradient(
-            colors = listOf(
-                Color.White.copy(alpha = 0.28f),
-                Color.Transparent,
-            ),
-        )
-    } else {
-        Brush.verticalGradient(
-            colors = listOf(
-                LensLightTop,
-                colors.accent.copy(alpha = 0.14f),
-            ),
-        )
-    }
-
     Box(
         modifier = Modifier
             .offset { IntOffset(x = offsetX(), y = 0) }
             .width(width)
             .fillMaxHeight()
-            .shadow(
-                elevation = if (colors.isDark) 6.dp else 4.dp,
-                shape = CircleShape,
-                ambientColor = if (colors.isDark) Color.Black else colors.accent,
-                spotColor = if (colors.isDark) Color.Black else colors.accent,
-            )
-            .clip(CircleShape)
-            .background(lensBrush)
-            .border(width = 1.dp, brush = borderBrush, shape = CircleShape),
+            .kuvioLensSurface(
+                isDark = colors.isDark,
+                accentColor = colors.accent,
+                shape = NavPillShape,
+            ),
     )
 }
 
@@ -354,13 +290,16 @@ private fun <T> RowScope.KuvioBottomNavItem(
                 onClick = { onItemSelect(item.key) },
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(
+            space = NavItemContentSpacing,
+            alignment = Alignment.CenterVertically,
+        ),
     ) {
         Icon(
             imageVector = item.icon,
             contentDescription = null,
             tint = itemColor,
-            modifier = Modifier.size(20.dp),
+            modifier = Modifier.size(NavItemIconSize),
         )
         Text(
             text = stringResource(item.title),

@@ -18,8 +18,8 @@ import com.escodro.designsystem.kuvio.components.surface.KuvioCanvasStyle
 import com.escodro.designsystem.theme.AlkaaThemePreview
 import kotlin.math.max
 
-private val CanvasLight = Color(0xFFF3F5FA)
-private val CanvasDark = Color(0xFF0B0E14)
+internal val KuvioCanvasLight = Color(0xFFF3F5FA)
+internal val KuvioCanvasDark = Color(0xFF0B0E14)
 private val OrbBlue = Color(0xFF42A5F5)
 private val OrbPurple = Color(0xFF7E57C2)
 private val OrbTeal = Color(0xFF26A69A)
@@ -30,7 +30,7 @@ fun Modifier.kuvioCanvas(
     style: KuvioCanvasStyle,
     isDarkTheme: Boolean = isSystemInDarkTheme(),
 ): Modifier = drawWithCache {
-    val baseColor = if (isDarkTheme) CanvasDark else CanvasLight
+    val baseColor = if (isDarkTheme) KuvioCanvasDark else KuvioCanvasLight
 
     val ambientBrushes = if (style is KuvioCanvasStyle.Plain) {
         emptyList()

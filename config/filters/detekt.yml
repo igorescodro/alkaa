@@ -65,3 +65,10 @@ naming:
 exceptions:
   NotImplementedDeclaration:
     excludes: [ '**/*Fake.kt' ]
+
+Compose:
+  CompositionLocalAllowlist:
+    active: true
+    allowedCompositionLocals:
+      - 'LocalKuvioColors'
+      - 'LocalKuvioTypography'

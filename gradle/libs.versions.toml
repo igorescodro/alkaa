@@ -71,7 +71,7 @@ test_robolectric = "4.18.1"
 
 # Quality
 ktlint = "1.8.0"
-detekt = "2.0.0-alpha.7"
+detekt = "2.0.0-alpha.8"
 composerules = "0.6.10"
 
 # License

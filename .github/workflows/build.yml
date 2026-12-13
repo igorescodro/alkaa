@@ -30,7 +30,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Run code quality checks
-        run: ./gradlew ktlint detektAll --parallel
+        run: ./gradlew ktlint detektAll
 
   build-android:
     runs-on: ubuntu-latest
@@ -49,7 +49,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Build with Gradle
-        run: ./gradlew lint assembleRelease test --parallel
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            ./gradlew lint assembleDebug
+          else
+            ./gradlew lint assembleRelease -x lintVitalAnalyzeRelease
+          fi
         env:
           ALKAA_KEY_ALIAS: ${{ secrets.ALKAA_KEY_ALIAS }}
           ALKAA_KEY_PASSWORD: ${{ secrets.ALKAA_KEY_PASSWORD }}

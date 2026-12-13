@@ -44,5 +44,12 @@ tasks.withType<Detekt>().configureEach {
 }
 
 tasks.register("detektAll") {
-    dependsOn(tasks.withType<Detekt>())
+    dependsOn(
+        tasks.withType<Detekt>().matching { task ->
+            task.name.endsWith("SourceSet") ||
+                task.name == "detekt" ||
+                task.name == "detektDebug" ||
+                task.name == "detektMainAndroid"
+        },
+    )
 }

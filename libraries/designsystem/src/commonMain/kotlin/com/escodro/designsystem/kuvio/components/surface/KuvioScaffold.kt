@@ -66,7 +66,6 @@ fun KuvioScaffold(
                 content(paddingValues)
                 if (showBottomScrim) {
                     BottomScrollScrim(
-                        baseColor = KuvioTheme.colors.canvas,
                         modifier = Modifier.align(Alignment.BottomCenter),
                     )
                 }
@@ -76,9 +75,9 @@ fun KuvioScaffold(
 }
 
 @Composable
-private fun BottomScrollScrim(
-    baseColor: Color,
+internal fun BottomScrollScrim(
     modifier: Modifier = Modifier,
+    baseColor: Color = KuvioTheme.colors.canvas,
 ) {
     Box(
         modifier = modifier

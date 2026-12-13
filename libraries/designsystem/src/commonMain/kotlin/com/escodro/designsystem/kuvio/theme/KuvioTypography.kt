@@ -28,6 +28,7 @@ data class KuvioTypography(
     val cardTitle: TextStyle,
     val body: TextStyle,
     val groupHeader: TextStyle,
+    val buttonText: TextStyle,
     val label: TextStyle,
     val eyebrow: TextStyle,
 )
@@ -110,6 +111,13 @@ fun kuvioTypography(): KuvioTypography {
                 lineHeight = 18.sp,
                 letterSpacing = (-0.14).sp,
             ),
+            buttonText = TextStyle(
+                fontFamily = uiFont,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                letterSpacing = (-0.1).sp,
+            ),
             label = TextStyle(
                 fontFamily = uiFont,
                 fontWeight = FontWeight.SemiBold,
@@ -142,7 +150,7 @@ internal fun KuvioTypography.toMaterialTypography(): Typography = Typography(
     bodyLarge = body,
     bodyMedium = body,
     bodySmall = label.copy(fontWeight = FontWeight.Normal),
-    labelLarge = groupHeader,
+    labelLarge = buttonText,
     labelMedium = label,
     labelSmall = eyebrow,
 )

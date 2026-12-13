@@ -72,6 +72,18 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      - name: Extract Kotlin version
+        id: kotlin-version
+        run: echo "version=$(grep '^kotlin =' gradle/libs.versions.toml | cut -d '"' -f 2)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Kotlin/Native toolchain
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.konan
+            !~/.konan/dependencies/cache
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ steps.kotlin-version.outputs.version }}
+
       - name: Configure Gradle memory limits
         run: |
           mkdir -p ~/.gradle

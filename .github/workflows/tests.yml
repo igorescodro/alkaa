@@ -75,7 +75,7 @@ jobs:
 
   desktop-test:
     name: "Desktop"
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 80
 
     steps:
@@ -92,7 +92,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Run tests
-        run: ./gradlew desktopTest
+        run: xvfb-run --auto-servernum ./gradlew desktopTest
 
       - name: Save Test Results
         uses: actions/upload-artifact@v7

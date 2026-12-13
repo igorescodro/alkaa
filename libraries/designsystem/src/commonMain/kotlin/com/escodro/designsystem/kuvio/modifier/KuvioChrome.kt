@@ -3,12 +3,14 @@ package com.escodro.designsystem.kuvio.modifier
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
+import com.escodro.designsystem.kuvio.theme.KuvioColors
 
 private val ChromeLightTop = Color(0xFFEFF3FA)
 private val ChromeLightBottom = Color(0xFFE7EDF8)
@@ -44,6 +46,34 @@ internal fun Modifier.kuvioLensSurface(
     .border(
         width = 1.dp,
         brush = lensBorderBrush(isDark = isDark, accentColor = accentColor),
+        shape = shape,
+    )
+
+internal fun Modifier.kuvioAccentSurface(
+    colors: KuvioColors,
+    shape: Shape,
+    enabled: Boolean = true,
+): Modifier = this
+    .alpha(if (enabled) 1f else 0.5f)
+    .kuvioDropShadow(
+        shape = shape,
+        color = colors.accentGradientEnd,
+        enabled = enabled,
+    )
+    .clip(shape = shape)
+    .background(
+        Brush.verticalGradient(
+            colors = listOf(colors.accentGradientStart, colors.accentGradientEnd),
+        ),
+    )
+    .border(
+        width = 1.dp,
+        brush = Brush.verticalGradient(
+            colors = listOf(
+                Color.White.copy(alpha = 0.50f),
+                Color.Transparent,
+            ),
+        ),
         shape = shape,
     )
 

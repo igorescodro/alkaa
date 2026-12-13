@@ -14,14 +14,23 @@ tasks {
         description = "Check Kotlin code style."
         classpath = ktlint
         mainClass.set("com.pinterest.ktlint.Main")
-        val buildDir = layout.buildDirectory
-            .get()
-            .asFile.path
+        val outputFile = layout.buildDirectory.file("reports/ktlint.xml")
+        inputs.files(layout.projectDirectory.dir("src").asFileTree.matching { include("**/*.kt") })
+            .withPropertyName("sourceFiles")
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+            .ignoreEmptyDirectories()
+        inputs.file(rootProject.layout.projectDirectory.file(".editorconfig"))
+            .withPropertyName("editorconfig")
+            .withPathSensitivity(PathSensitivity.NONE)
+            .optional()
+        outputs.file(outputFile)
+            .withPropertyName("outputFile")
+        outputs.cacheIf { true }
         args(
             "src/**/*.kt",
             "--reporter=plain",
             "--reporter=checkstyle," +
-                    "output=$buildDir/reports/ktlint.xml",
+                    "output=${outputFile.get().asFile.path}",
         )
     }
 

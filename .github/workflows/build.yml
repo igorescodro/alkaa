@@ -13,8 +13,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  quality-check:
+  android:
+    name: "Android"
     runs-on: ubuntu-latest
+    timeout-minutes: 40
 
     steps:
       - name: Checkout
@@ -29,31 +31,12 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Run code quality checks
-        run: ./gradlew ktlint detektAll
-
-  build-android:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup Java
-        uses: actions/setup-java@v6
-        with:
-          java-version: '21'
-          distribution: 'zulu'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
-
-      - name: Build with Gradle
+      - name: Build, check, and test
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            ./gradlew lint assembleDebug
+            ./gradlew ktlint detektAll lint assembleDebug testAndroidHost
           else
-            ./gradlew lint assembleRelease -x lintVitalAnalyzeRelease
+            ./gradlew ktlint detektAll lint assembleRelease testAndroidHost -x lintVitalAnalyzeRelease
           fi
         env:
           ALKAA_KEY_ALIAS: ${{ secrets.ALKAA_KEY_ALIAS }}
@@ -61,8 +44,49 @@ jobs:
           ALKAA_KEY_STORE_PASSWORD: ${{ secrets.ALKAA_KEY_STORE_PASSWORD }}
           ALKAA_STORE_PATH: ${{ vars.ALKAA_STORE_PATH }}
 
-  build-ios:
+      - name: Save Test Results
+        uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: test-results-android
+          path: |
+            **/build/reports/tests/
+          retention-days: 7
+
+  desktop:
+    name: "Desktop"
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: 'zulu'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build and test
+        run: xvfb-run --auto-servernum ./gradlew desktopTest desktop-app:createDistributable
+
+      - name: Save Test Results
+        uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: test-results-desktop
+          path: |
+            **/build/reports/tests/
+          retention-days: 7
+
+  ios:
+    name: "iOS"
     runs-on: macos-26
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
@@ -100,21 +124,14 @@ jobs:
       - name: Build with Xcode
         run: xcodebuild -workspace ios-app/alkaa.xcodeproj/project.xcworkspace -configuration Debug -scheme alkaa -sdk iphonesimulator COMPILER_INDEX_STORE_ENABLE=NO
 
-  build-desktop:
-    runs-on: ubuntu-latest
+      - name: Run tests
+        run: ./gradlew iosSimulatorArm64Test
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup Java
-        uses: actions/setup-java@v6
+      - name: Save Test Results
+        uses: actions/upload-artifact@v7
+        if: ${{ always() }}
         with:
-          java-version: '21'
-          distribution: 'zulu'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
-
-      - name: Build with Gradle
-        run: ./gradlew desktop-app:createDistributable
+          name: test-results-ios
+          path: |
+            **/build/reports/tests/
+          retention-days: 7

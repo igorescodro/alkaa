@@ -1,3 +1,5 @@
+rootProject.name = "alkaa"
+
 include(":app")
 include(":desktop-app")
 include(":features:alarm-api")

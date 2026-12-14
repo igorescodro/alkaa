@@ -1,3 +1,5 @@
+rootProject.name = "plugins"
+
 pluginManagement {
     repositories {
         mavenCentral()

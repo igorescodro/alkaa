@@ -4,4 +4,8 @@ enum class KuvioNavigationLayout {
     BottomBar,
     Rail,
     Sidebar,
+    ;
+
+    val isSideNavigation: Boolean
+        get() = this != BottomBar
 }

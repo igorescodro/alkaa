@@ -1,7 +1,9 @@
+import extension.KotlinNativeLinkService
 import extension.applySdkVersion
 import extension.sdkCompile
 import extension.sdkMin
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
 
 plugins {
     kotlin("multiplatform")
@@ -47,4 +49,15 @@ kotlin {
 tasks.withType<Test> {
     // Prevent the task from failing when no tests are found for Android targets
     failOnNoDiscoveredTests = false
+}
+
+val kotlinNativeLinkService = gradle.sharedServices.registerIfAbsent(
+    "kotlinNativeLink",
+    KotlinNativeLinkService::class.java,
+) {
+    maxParallelUsages.set(1)
+}
+
+tasks.withType<KotlinNativeLink>().configureEach {
+    usesService(kotlinNativeLinkService)
 }

@@ -24,6 +24,7 @@ object KuvioIcons
 
 internal fun kuvioIcon(
     name: String,
+    autoMirror: Boolean = false,
     block: ImageVector.Builder.() -> Unit,
 ): ImageVector = ImageVector.Builder(
     name = "KuvioIcons.$name",
@@ -31,6 +32,7 @@ internal fun kuvioIcon(
     defaultHeight = 24.dp,
     viewportWidth = 24f,
     viewportHeight = 24f,
+    autoMirror = autoMirror,
 ).apply(block).build()
 
 internal fun ImageVector.Builder.kuvioPath(
@@ -77,6 +79,7 @@ private fun KuvioIconsPreview() {
                     KuvioIcons.Search,
                     KuvioIcons.Settings,
                     KuvioIcons.Add,
+                    KuvioIcons.ArrowForward,
                 ).forEach { icon ->
                     Icon(
                         imageVector = icon,

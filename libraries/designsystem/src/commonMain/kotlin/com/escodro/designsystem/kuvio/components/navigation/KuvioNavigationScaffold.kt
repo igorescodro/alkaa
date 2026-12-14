@@ -1,12 +1,19 @@
 package com.escodro.designsystem.kuvio.components.navigation
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -25,6 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,7 +40,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.escodro.designsystem.annotation.PreviewExpandedLightDark
 import com.escodro.designsystem.annotation.PreviewMediumLightDark
@@ -77,93 +84,46 @@ fun <T> KuvioNavigationScaffold(
         modifier = modifier.fillMaxSize(),
         style = style,
     ) {
+        val activeSideLayout = rememberActiveSideLayout(layout = layout)
         val navBarBottom =
             WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+        val isBottomBarVisible = showNavigation && !layout.isSideNavigation
 
-        when (layout) {
-            KuvioNavigationLayout.BottomBar -> BottomBarLayout(
-                showNavigation = showNavigation,
-                navBarBottom = navBarBottom,
-                navItems = navItems,
-                navSelectedKey = navSelectedKey,
-                onNavItemSelect = onNavItemSelect,
-                onAddClick = onAddClick,
-                content = content,
-            )
+        val animatedBottomPadding by animateDpAsState(
+            targetValue = if (isBottomBarVisible) {
+                navBarBottom + BottomBarClearance
+            } else {
+                navBarBottom
+            },
+            label = "nav_bottom_padding",
+        )
 
-            KuvioNavigationLayout.Rail -> SideNavigationLayout(
-                showNavigation = showNavigation,
-                navBarBottom = navBarBottom,
-                navigation = {
-                    KuvioNavRail(
-                        navItems = navItems,
-                        navSelectedKey = navSelectedKey,
-                        onNavItemSelect = onNavItemSelect,
-                        onAddClick = onAddClick,
-                        modifier = Modifier.sideNavigationInsets(),
-                    )
-                },
-                content = content,
-            )
-
-            KuvioNavigationLayout.Sidebar -> SideNavigationLayout(
-                showNavigation = showNavigation,
-                navBarBottom = navBarBottom,
-                navigation = {
-                    KuvioNavSidebar(
-                        navItems = navItems,
-                        navSelectedKey = navSelectedKey,
-                        onNavItemSelect = onNavItemSelect,
-                        onAddClick = onAddClick,
-                        header = sidebarHeader,
-                        footer = sidebarFooter,
-                        modifier = Modifier.sideNavigationInsets(),
-                    )
-                },
-                content = content,
-            )
-        }
-    }
-}
-
-@Suppress("LongParameterList")
-@Composable
-private fun <T> BottomBarLayout(
-    showNavigation: Boolean,
-    navBarBottom: Dp,
-    navItems: ImmutableList<KuvioNavigationItem<T>>,
-    navSelectedKey: T,
-    onNavItemSelect: (T) -> Unit,
-    onAddClick: () -> Unit,
-    content: @Composable (PaddingValues) -> Unit,
-) {
-    Box(
-        contentAlignment = Alignment.BottomCenter,
-        modifier = Modifier.fillMaxSize(),
-    ) {
-        val padding = if (showNavigation) {
-            PaddingValues(bottom = navBarBottom + BottomBarClearance)
-        } else {
-            PaddingValues(bottom = navBarBottom)
-        }
-
-        content(padding)
-
-        AnimatedVisibility(
-            visible = showNavigation,
-            enter = fadeIn() + slideInVertically { it },
-            exit = fadeOut() + slideOutVertically { it },
-        ) {
-            Box(contentAlignment = Alignment.BottomCenter) {
-                BottomScrollScrim()
-                KuvioBottomNavBar(
+        Row(modifier = Modifier.fillMaxSize()) {
+            AnimatedVisibility(
+                visible = showNavigation && layout.isSideNavigation,
+                enter = fadeIn() + expandHorizontally(),
+                exit = fadeOut() + shrinkHorizontally(),
+            ) {
+                SidebarLayout(
+                    activeSideLayout = activeSideLayout,
                     navItems = navItems,
                     navSelectedKey = navSelectedKey,
                     onNavItemSelect = onNavItemSelect,
                     onAddClick = onAddClick,
-                    modifier = Modifier
-                        .navigationBarsPadding()
-                        .padding(NavigationOuterPadding),
+                    sidebarHeader = sidebarHeader,
+                    sidebarFooter = sidebarFooter,
+                )
+            }
+
+            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                content(PaddingValues(bottom = animatedBottomPadding))
+
+                BottomBar(
+                    visible = isBottomBarVisible,
+                    navItems = navItems,
+                    navSelectedKey = navSelectedKey,
+                    onNavItemSelect = onNavItemSelect,
+                    onAddClick = onAddClick,
                 )
             }
         }
@@ -171,22 +131,82 @@ private fun <T> BottomBarLayout(
 }
 
 @Composable
-private fun SideNavigationLayout(
-    showNavigation: Boolean,
-    navBarBottom: Dp,
-    navigation: @Composable () -> Unit,
-    content: @Composable (PaddingValues) -> Unit,
+private fun rememberActiveSideLayout(layout: KuvioNavigationLayout): KuvioNavigationLayout {
+    var lastSideLayout by remember {
+        mutableStateOf(
+            if (layout.isSideNavigation) layout else KuvioNavigationLayout.Rail,
+        )
+    }
+    SideEffect {
+        if (layout.isSideNavigation) lastSideLayout = layout
+    }
+    return if (layout.isSideNavigation) layout else lastSideLayout
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun <T> SidebarLayout(
+    activeSideLayout: KuvioNavigationLayout,
+    navItems: ImmutableList<KuvioNavigationItem<T>>,
+    navSelectedKey: T,
+    onNavItemSelect: (T) -> Unit,
+    onAddClick: () -> Unit,
+    sidebarHeader: @Composable (() -> Unit)?,
+    sidebarFooter: @Composable (() -> Unit)?,
 ) {
-    Row(modifier = Modifier.fillMaxSize()) {
-        AnimatedVisibility(visible = showNavigation) {
-            navigation()
+    AnimatedContent(
+        targetState = activeSideLayout,
+        transitionSpec = {
+            fadeIn() togetherWith fadeOut() using SizeTransform(clip = false)
+        },
+        label = "nav_side_layout",
+    ) { state ->
+        if (state == KuvioNavigationLayout.Rail) {
+            KuvioNavRail(
+                navItems = navItems,
+                navSelectedKey = navSelectedKey,
+                onNavItemSelect = onNavItemSelect,
+                onAddClick = onAddClick,
+                modifier = Modifier.sideNavigationInsets(),
+            )
+        } else {
+            KuvioNavSidebar(
+                navItems = navItems,
+                navSelectedKey = navSelectedKey,
+                onNavItemSelect = onNavItemSelect,
+                onAddClick = onAddClick,
+                header = sidebarHeader,
+                footer = sidebarFooter,
+                modifier = Modifier.sideNavigationInsets(),
+            )
         }
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight(),
-        ) {
-            content(PaddingValues(bottom = navBarBottom))
+    }
+}
+
+@Composable
+private fun <T> BoxScope.BottomBar(
+    visible: Boolean,
+    navItems: ImmutableList<KuvioNavigationItem<T>>,
+    navSelectedKey: T,
+    onNavItemSelect: (T) -> Unit,
+    onAddClick: () -> Unit,
+) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn() + slideInVertically { it },
+        exit = fadeOut() + slideOutVertically { it },
+        modifier = Modifier.align(Alignment.BottomCenter),
+    ) {
+        Box(contentAlignment = Alignment.BottomCenter) {
+            BottomScrollScrim()
+            KuvioBottomNavBar(
+                navItems = navItems,
+                navSelectedKey = navSelectedKey,
+                onNavItemSelect = onNavItemSelect,
+                onAddClick = onAddClick,
+                modifier = Modifier.navigationBarsPadding()
+                    .padding(all = NavigationOuterPadding),
+            )
         }
     }
 }

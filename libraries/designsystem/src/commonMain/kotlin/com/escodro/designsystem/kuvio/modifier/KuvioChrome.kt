@@ -57,13 +57,13 @@ internal fun Modifier.kuvioAccentSurface(
     .alpha(if (enabled) 1f else 0.5f)
     .kuvioDropShadow(
         shape = shape,
-        color = colors.accentGradientEnd,
+        color = colors.primaryGradientEnd,
         enabled = enabled,
     )
     .clip(shape = shape)
     .background(
         Brush.verticalGradient(
-            colors = listOf(colors.accentGradientStart, colors.accentGradientEnd),
+            colors = listOf(colors.primaryGradientStart, colors.primaryGradientEnd),
         ),
     )
     .border(

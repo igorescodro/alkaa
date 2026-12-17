@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
@@ -38,7 +37,12 @@ internal fun <T> KuvioNavSidebarItem(
     contentSpacing: Dp = NavSidebarContentSpacing,
 ) {
     val colors = KuvioTheme.colors
-    val itemColor = if (isSelected) colors.accent else colors.inkSecondary
+    val itemColor = if (isSelected) colors.primary else colors.onSurfaceVariant
+    val labelStyle = if (isSelected) {
+        KuvioTheme.typography.titleMedium
+    } else {
+        KuvioTheme.typography.labelLarge
+    }
 
     Row(
         horizontalArrangement = Arrangement.spacedBy(
@@ -63,8 +67,7 @@ internal fun <T> KuvioNavSidebarItem(
         Text(
             text = stringResource(item.title),
             color = itemColor,
-            style = KuvioTheme.typography.buttonText,
-            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+            style = labelStyle,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

@@ -55,7 +55,7 @@ internal fun KuvioIconPreview(icon: ImageVector) {
             Icon(
                 imageVector = icon,
                 contentDescription = icon.name,
-                tint = KuvioTheme.colors.inkPrimary,
+                tint = KuvioTheme.colors.onSurface,
                 modifier = Modifier
                     .padding(16.dp)
                     .size(24.dp),
@@ -86,7 +86,7 @@ private fun KuvioIconsPreview() {
                     Icon(
                         imageVector = icon,
                         contentDescription = icon.name,
-                        tint = KuvioTheme.colors.inkPrimary,
+                        tint = KuvioTheme.colors.onSurface,
                         modifier = Modifier.size(24.dp),
                     )
                 }

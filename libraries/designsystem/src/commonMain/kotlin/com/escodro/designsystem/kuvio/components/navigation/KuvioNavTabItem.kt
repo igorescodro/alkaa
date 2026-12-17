@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
@@ -40,7 +39,12 @@ internal fun <T> KuvioNavTabItem(
     contentSpacing: Dp = NavTabContentSpacing,
 ) {
     val colors = KuvioTheme.colors
-    val itemColor = if (isSelected) colors.accent else colors.inkSecondary
+    val itemColor = if (isSelected) colors.primary else colors.onSurfaceVariant
+    val labelStyle = if (isSelected) {
+        KuvioTheme.typography.labelMedium
+    } else {
+        KuvioTheme.typography.labelSmall
+    }
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -65,8 +69,7 @@ internal fun <T> KuvioNavTabItem(
         Text(
             text = stringResource(item.title),
             color = itemColor,
-            style = KuvioTheme.typography.label,
-            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+            style = labelStyle,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

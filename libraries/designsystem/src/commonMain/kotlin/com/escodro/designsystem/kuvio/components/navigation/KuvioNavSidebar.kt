@@ -107,7 +107,7 @@ fun <T> KuvioNavSidebar(
         }
         if (footer != null) {
             Column(modifier = Modifier.fillMaxWidth()) {
-                HorizontalDivider(color = colors.hairline)
+                HorizontalDivider(color = colors.outlineVariant)
                 Box(modifier = Modifier.padding(top = SidebarFooterTopPadding)) {
                     footer()
                 }
@@ -150,7 +150,7 @@ private fun <T> KuvioNavSidebarList(
                     .height(SidebarItemHeight)
                     .kuvioLensSurface(
                         isDark = colors.isDark,
-                        accentColor = colors.accent,
+                        accentColor = colors.primary,
                         shape = SidebarLensShape,
                     ),
             )
@@ -259,21 +259,21 @@ private fun KuvioNavSidebarPreview() {
                     Column {
                         Text(
                             text = "Alkaa",
-                            style = KuvioTheme.typography.sheetTitle,
-                            color = KuvioTheme.colors.inkPrimary,
+                            style = KuvioTheme.typography.titleLarge,
+                            color = KuvioTheme.colors.onSurface,
                         )
                         Text(
                             text = "Tasks & reminders",
-                            style = KuvioTheme.typography.label,
-                            color = KuvioTheme.colors.inkTertiary,
+                            style = KuvioTheme.typography.labelSmall,
+                            color = KuvioTheme.colors.onSurfaceMuted,
                         )
                     }
                 },
                 footer = {
                     Text(
                         text = "v3.0",
-                        style = KuvioTheme.typography.label,
-                        color = KuvioTheme.colors.inkTertiary,
+                        style = KuvioTheme.typography.labelSmall,
+                        color = KuvioTheme.colors.onSurfaceMuted,
                     )
                 },
                 modifier = Modifier

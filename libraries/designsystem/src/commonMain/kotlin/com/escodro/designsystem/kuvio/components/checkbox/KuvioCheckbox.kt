@@ -123,7 +123,7 @@ fun KuvioCheckbox(
                 Icon(
                     imageVector = KuvioIcons.Check,
                     contentDescription = null,
-                    tint = KuvioTheme.colors.onAccent,
+                    tint = KuvioTheme.colors.onPrimary,
                 )
             }
         }

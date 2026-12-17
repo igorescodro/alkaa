@@ -126,7 +126,7 @@ private fun <T> KuvioNavRailCapsule(
                     .height(RailItemHeight)
                     .kuvioLensSurface(
                         isDark = colors.isDark,
-                        accentColor = colors.accent,
+                        accentColor = colors.primary,
                         shape = RailLensShape,
                     ),
             )

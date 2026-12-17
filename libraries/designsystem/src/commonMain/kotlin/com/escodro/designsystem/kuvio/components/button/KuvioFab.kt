@@ -45,7 +45,7 @@ fun KuvioFab(
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
-            tint = colors.onAccent,
+            tint = colors.onPrimary,
             modifier = Modifier.size(FabIconSize),
         )
     }

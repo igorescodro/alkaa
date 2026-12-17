@@ -248,21 +248,21 @@ private fun KuvioNavScaffoldSidebarPreview() {
             Column {
                 Text(
                     text = "Alkaa",
-                    style = KuvioTheme.typography.sheetTitle,
-                    color = KuvioTheme.colors.inkPrimary,
+                    style = KuvioTheme.typography.titleLarge,
+                    color = KuvioTheme.colors.onSurface,
                 )
                 Text(
                     text = "Tasks & reminders",
-                    style = KuvioTheme.typography.label,
-                    color = KuvioTheme.colors.inkTertiary,
+                    style = KuvioTheme.typography.labelSmall,
+                    color = KuvioTheme.colors.onSurfaceMuted,
                 )
             }
         },
         sidebarFooter = {
             Text(
                 text = "v3.0",
-                style = KuvioTheme.typography.label,
-                color = KuvioTheme.colors.inkTertiary,
+                style = KuvioTheme.typography.labelSmall,
+                color = KuvioTheme.colors.onSurfaceMuted,
             )
         },
     )

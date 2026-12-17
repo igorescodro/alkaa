@@ -20,7 +20,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -101,8 +100,8 @@ fun KuvioCategoryCard(
                     CategoryIcon(color = color, icon = icon)
                     Text(
                         text = count.toString(),
-                        style = KuvioTheme.typography.metricLarge,
-                        color = KuvioTheme.colors.inkPrimary,
+                        style = KuvioTheme.typography.headlineMedium,
+                        color = KuvioTheme.colors.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -110,9 +109,8 @@ fun KuvioCategoryCard(
                 subtitle?.let { text ->
                     Text(
                         text = text,
-                        style = KuvioTheme.typography.label,
-                        color = KuvioTheme.colors.inkSecondary,
-                        fontWeight = FontWeight.Medium,
+                        style = KuvioTheme.typography.labelSmall,
+                        color = KuvioTheme.colors.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -213,8 +211,8 @@ private fun CategoryTitle(
         )
         Text(
             text = title,
-            style = KuvioTheme.typography.groupHeader,
-            color = KuvioTheme.colors.inkPrimary,
+            style = KuvioTheme.typography.titleSmall,
+            color = KuvioTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

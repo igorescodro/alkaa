@@ -70,14 +70,14 @@ fun KuvioButton(
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = colors.onAccent,
+                    tint = colors.onPrimary,
                     modifier = Modifier.size(ButtonIconSize),
                 )
             }
             Text(
                 text = text,
-                style = KuvioTheme.typography.buttonText,
-                color = colors.onAccent,
+                style = KuvioTheme.typography.titleMedium,
+                color = colors.onPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

@@ -113,8 +113,8 @@ private fun RowScope.CategoryIndicator(
         }
         Text(
             text = supportText,
-            color = KuvioTheme.colors.inkSecondary,
-            style = KuvioTheme.typography.body,
+            color = KuvioTheme.colors.onSurfaceVariant,
+            style = KuvioTheme.typography.bodyMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -129,13 +129,13 @@ private fun CallToAction(ctaText: String) {
     ) {
         Text(
             text = ctaText,
-            color = KuvioTheme.colors.accent,
-            style = KuvioTheme.typography.buttonText,
+            color = KuvioTheme.colors.primary,
+            style = KuvioTheme.typography.titleMedium,
         )
         Icon(
             imageVector = KuvioIcons.ArrowForward,
             contentDescription = null,
-            tint = KuvioTheme.colors.accent,
+            tint = KuvioTheme.colors.primary,
             modifier = Modifier.size(CtaIconSize),
         )
     }

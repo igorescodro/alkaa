@@ -42,7 +42,7 @@ fun Modifier.kuvioCanvas(style: KuvioCanvasStyle): Modifier {
         }
 
         onDrawBehind {
-            drawRect(color = colors.canvas)
+            drawRect(color = colors.background)
             ambientBrushes.forEach { brush ->
                 drawRect(brush = brush)
             }
@@ -118,7 +118,7 @@ private fun KuvioCanvasPlainPreview() {
     KuvioThemePreview {
         Surface(
             color = Color.Transparent,
-            contentColor = KuvioTheme.colors.inkPrimary,
+            contentColor = KuvioTheme.colors.onSurface,
             modifier = Modifier
                 .size(width = 400.dp, height = 800.dp)
                 .kuvioCanvas(style = KuvioCanvasStyle.Plain),
@@ -134,7 +134,7 @@ private fun KuvioCanvasAmbientPreview() {
     KuvioThemePreview {
         Surface(
             color = Color.Transparent,
-            contentColor = KuvioTheme.colors.inkPrimary,
+            contentColor = KuvioTheme.colors.onSurface,
             modifier = Modifier
                 .size(width = 400.dp, height = 800.dp)
                 .kuvioCanvas(style = KuvioCanvasStyle.Ambient),
@@ -150,7 +150,7 @@ private fun KuvioCanvasTintedPreview() {
     KuvioThemePreview {
         Surface(
             color = Color.Transparent,
-            contentColor = KuvioTheme.colors.inkPrimary,
+            contentColor = KuvioTheme.colors.onSurface,
             modifier = Modifier
                 .size(width = 400.dp, height = 800.dp)
                 .kuvioCanvas(style = KuvioCanvasStyle.Tinted(tint = KuvioColors.Category.Purple)),

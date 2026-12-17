@@ -15,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.escodro.designsystem.kuvio.components.surface.KuvioCanvasSurface
@@ -47,21 +46,20 @@ fun KuvioScreenHeader(
             eyebrow?.let { text ->
                 Text(
                     text = text,
-                    style = KuvioTheme.typography.eyebrow,
-                    color = KuvioTheme.colors.inkTertiary,
+                    style = KuvioTheme.typography.overline,
+                    color = KuvioTheme.colors.onSurfaceMuted,
                 )
             }
             Text(
                 text = title,
-                style = KuvioTheme.typography.screenTitle,
-                color = KuvioTheme.colors.inkPrimary,
+                style = KuvioTheme.typography.headlineLarge,
+                color = KuvioTheme.colors.onSurface,
             )
             subtitle?.let { text ->
                 Text(
                     text = text,
-                    style = KuvioTheme.typography.label,
-                    color = KuvioTheme.colors.inkSecondary,
-                    fontWeight = FontWeight.Normal,
+                    style = KuvioTheme.typography.bodySmall,
+                    color = KuvioTheme.colors.onSurfaceVariant,
                 )
             }
         }
@@ -92,12 +90,12 @@ private fun KuvioScreenHeaderPreview() {
                             modifier = Modifier
                                 .size(44.dp)
                                 .clip(CircleShape)
-                                .background(KuvioTheme.colors.accentBackground),
+                                .background(KuvioTheme.colors.primaryContainer),
                         ) {
                             Icon(
                                 imageVector = KuvioIcons.Home,
                                 contentDescription = null,
-                                tint = KuvioTheme.colors.accent,
+                                tint = KuvioTheme.colors.primary,
                                 modifier = Modifier.size(20.dp),
                             )
                         }

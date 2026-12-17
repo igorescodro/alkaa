@@ -42,7 +42,7 @@ fun KuvioScaffold(
     snackbarHost: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     floatingActionButtonPosition: FabPosition = FabPosition.End,
-    contentColor: Color = KuvioTheme.colors.inkPrimary,
+    contentColor: Color = KuvioTheme.colors.onSurface,
     contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
     content: @Composable (PaddingValues) -> Unit,
 ) {
@@ -77,7 +77,7 @@ fun KuvioScaffold(
 @Composable
 internal fun BottomScrollScrim(
     modifier: Modifier = Modifier,
-    baseColor: Color = KuvioTheme.colors.canvas,
+    baseColor: Color = KuvioTheme.colors.background,
 ) {
     Box(
         modifier = modifier

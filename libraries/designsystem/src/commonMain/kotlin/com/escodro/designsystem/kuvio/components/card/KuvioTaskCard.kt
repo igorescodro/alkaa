@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -61,7 +60,7 @@ fun KuvioTaskCard(
     isSelected: Boolean = false,
     showCategoryBadge: Boolean = true,
 ) {
-    val cardBorderColor = if (isSelected) KuvioTheme.colors.accent else KuvioTheme.colors.outline
+    val cardBorderColor = if (isSelected) KuvioTheme.colors.primary else KuvioTheme.colors.outline
     val cardBorderWidth = if (isSelected) CardSelectedBorderWidth else CardDefaultBorderWidth
     val bottomPadding = if (item.isCompleted) CardCompletedBottomPadding else CardOpenBottomPadding
 
@@ -113,9 +112,8 @@ private fun RowScope.TaskContentColumn(
             item.description?.let { text ->
                 Text(
                     text = text,
-                    color = KuvioTheme.colors.inkSecondary,
-                    style = KuvioTheme.typography.label,
-                    fontWeight = FontWeight.Normal,
+                    color = KuvioTheme.colors.onSurfaceVariant,
+                    style = KuvioTheme.typography.bodySmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -134,9 +132,9 @@ private fun RowScope.TaskContentColumn(
 @Composable
 private fun TaskHeaderRow(item: KuvioTaskCardItem) {
     val titleColor = if (item.isCompleted) {
-        KuvioTheme.colors.inkSecondary
+        KuvioTheme.colors.onSurfaceVariant
     } else {
-        KuvioTheme.colors.inkPrimary
+        KuvioTheme.colors.onSurface
     }
     val titleDecoration = if (item.isCompleted) TextDecoration.LineThrough else null
     val dueLabel = item.dueLabel.takeUnless { item.isCompleted }
@@ -149,7 +147,7 @@ private fun TaskHeaderRow(item: KuvioTaskCardItem) {
         Text(
             text = item.title,
             color = titleColor,
-            style = KuvioTheme.typography.cardTitle,
+            style = KuvioTheme.typography.titleMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textDecoration = titleDecoration,
@@ -169,8 +167,8 @@ private fun TaskDueChip(
     val colors = KuvioTheme.colors
     KuvioChip(
         text = dueLabel,
-        containerColor = if (isUrgent) colors.urgentBackground else colors.chip,
-        contentColor = if (isUrgent) colors.urgent else colors.inkSecondary,
+        containerColor = if (isUrgent) colors.errorContainer else colors.surfaceVariant,
+        contentColor = if (isUrgent) colors.error else colors.onSurfaceVariant,
     )
 }
 
@@ -196,13 +194,13 @@ private fun TaskMetadataRow(
                 ?: stringResource(Res.string.tracker_name_no_category)
             val categoryColor = category?.color ?: KuvioColors.Category.NoCategory
             val chipContainerColor = if (category == null) {
-                colors.chip
+                colors.surfaceVariant
             } else {
                 categoryColor.copy(alpha = categoryAlpha)
             }
             val chipContentColor = when {
-                category == null -> colors.inkSecondary
-                colors.isDark -> colors.inkPrimary
+                category == null -> colors.onSurfaceVariant
+                colors.isDark -> colors.onSurface
                 else -> categoryColor
             }
             KuvioChip(
@@ -227,14 +225,13 @@ private fun TaskRepeatLabel(label: String) {
         Icon(
             imageVector = KuvioIcons.Repeat,
             contentDescription = null,
-            tint = KuvioTheme.colors.inkTertiary,
+            tint = KuvioTheme.colors.onSurfaceMuted,
             modifier = Modifier.size(RepeatIconSize),
         )
         Text(
             text = label,
-            color = KuvioTheme.colors.inkTertiary,
-            style = KuvioTheme.typography.label,
-            fontWeight = FontWeight.Medium,
+            color = KuvioTheme.colors.onSurfaceMuted,
+            style = KuvioTheme.typography.labelSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

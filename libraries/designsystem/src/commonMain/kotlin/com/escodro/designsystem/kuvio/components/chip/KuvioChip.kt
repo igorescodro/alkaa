@@ -34,8 +34,8 @@ private val ChipDotSize = 6.dp
 fun KuvioChip(
     text: String,
     modifier: Modifier = Modifier,
-    containerColor: Color = KuvioTheme.colors.chip,
-    contentColor: Color = KuvioTheme.colors.inkSecondary,
+    containerColor: Color = KuvioTheme.colors.surfaceVariant,
+    contentColor: Color = KuvioTheme.colors.onSurfaceVariant,
     dotColor: Color? = null,
 ) {
     Row(
@@ -61,7 +61,7 @@ fun KuvioChip(
         Text(
             text = text,
             color = contentColor,
-            style = KuvioTheme.typography.label,
+            style = KuvioTheme.typography.labelMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -86,8 +86,8 @@ private fun KuvioChipPreview() {
                     KuvioChip(text = "5")
                     KuvioChip(
                         text = "14:00",
-                        containerColor = colors.urgentBackground,
-                        contentColor = colors.urgent,
+                        containerColor = colors.errorContainer,
+                        contentColor = colors.error,
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -95,7 +95,7 @@ private fun KuvioChipPreview() {
                         text = "Work",
                         containerColor = KuvioColors.Category.Blue.copy(alpha = categoryAlpha),
                         contentColor = if (colors.isDark) {
-                            colors.inkPrimary
+                            colors.onSurface
                         } else {
                             KuvioColors.Category.Blue
                         },
@@ -105,7 +105,7 @@ private fun KuvioChipPreview() {
                         text = "Personal",
                         containerColor = KuvioColors.Category.Purple.copy(alpha = categoryAlpha),
                         contentColor = if (colors.isDark) {
-                            colors.inkPrimary
+                            colors.onSurface
                         } else {
                             KuvioColors.Category.Purple
                         },
@@ -115,7 +115,7 @@ private fun KuvioChipPreview() {
                         text = "Groceries",
                         containerColor = KuvioColors.Category.Green.copy(alpha = categoryAlpha),
                         contentColor = if (colors.isDark) {
-                            colors.inkPrimary
+                            colors.onSurface
                         } else {
                             KuvioColors.Category.Green
                         },

@@ -205,7 +205,7 @@ private fun NavSelectionLens(
             .fillMaxHeight()
             .kuvioLensSurface(
                 isDark = colors.isDark,
-                accentColor = colors.accent,
+                accentColor = colors.primary,
                 shape = NavPillShape,
             ),
     )

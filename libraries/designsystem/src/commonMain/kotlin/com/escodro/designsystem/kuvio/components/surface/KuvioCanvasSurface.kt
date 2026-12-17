@@ -20,7 +20,7 @@ import com.escodro.designsystem.kuvio.theme.KuvioThemePreview
 fun KuvioCanvasSurface(
     modifier: Modifier = Modifier,
     style: KuvioCanvasStyle = KuvioCanvasStyle.Ambient,
-    contentColor: Color = KuvioTheme.colors.inkPrimary,
+    contentColor: Color = KuvioTheme.colors.onSurface,
     content: @Composable BoxScope.() -> Unit,
 ) {
     CompositionLocalProvider(LocalContentColor provides contentColor) {

@@ -20,17 +20,19 @@ import org.jetbrains.compose.resources.Font
 @Immutable
 @Suppress("LongParameterList")
 data class KuvioTypography(
-    val displayHero: TextStyle,
-    val screenTitle: TextStyle,
-    val metricLarge: TextStyle,
-    val sectionTitle: TextStyle,
-    val sheetTitle: TextStyle,
-    val cardTitle: TextStyle,
-    val body: TextStyle,
-    val groupHeader: TextStyle,
-    val buttonText: TextStyle,
-    val label: TextStyle,
-    val eyebrow: TextStyle,
+    val displayLarge: TextStyle,
+    val headlineLarge: TextStyle,
+    val headlineMedium: TextStyle,
+    val headlineSmall: TextStyle,
+    val titleLarge: TextStyle,
+    val titleMedium: TextStyle,
+    val titleSmall: TextStyle,
+    val bodyMedium: TextStyle,
+    val bodySmall: TextStyle,
+    val labelLarge: TextStyle,
+    val labelMedium: TextStyle,
+    val labelSmall: TextStyle,
+    val overline: TextStyle,
 )
 
 @Composable
@@ -54,21 +56,21 @@ fun kuvioTypography(): KuvioTypography {
     val uiFont = interFamily()
     return remember(key1 = displayFont, key2 = uiFont) {
         KuvioTypography(
-            displayHero = TextStyle(
+            displayLarge = TextStyle(
                 fontFamily = displayFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 34.sp,
                 lineHeight = 36.sp,
                 letterSpacing = (-1.02).sp,
             ),
-            screenTitle = TextStyle(
+            headlineLarge = TextStyle(
                 fontFamily = displayFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 26.sp,
                 lineHeight = 32.sp,
                 letterSpacing = (-0.73).sp,
             ),
-            metricLarge = TextStyle(
+            headlineMedium = TextStyle(
                 fontFamily = uiFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 22.sp,
@@ -76,49 +78,56 @@ fun kuvioTypography(): KuvioTypography {
                 letterSpacing = (-0.44).sp,
                 fontFeatureSettings = "tnum",
             ),
-            sectionTitle = TextStyle(
+            headlineSmall = TextStyle(
                 fontFamily = displayFont,
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
                 lineHeight = 26.sp,
                 letterSpacing = (-0.4).sp,
             ),
-            sheetTitle = TextStyle(
+            titleLarge = TextStyle(
                 fontFamily = displayFont,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 16.sp,
                 lineHeight = 22.sp,
                 letterSpacing = (-0.24).sp,
             ),
-            cardTitle = TextStyle(
+            titleMedium = TextStyle(
                 fontFamily = uiFont,
                 fontWeight = FontWeight.SemiBold,
-                fontSize = 14.5.sp,
+                fontSize = 14.sp,
                 lineHeight = 20.sp,
-                letterSpacing = (-0.15).sp,
+                letterSpacing = (-0.14).sp,
             ),
-            body = TextStyle(
+            titleSmall = TextStyle(
+                fontFamily = uiFont,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                letterSpacing = (-0.13).sp,
+            ),
+            bodyMedium = TextStyle(
                 fontFamily = uiFont,
                 fontWeight = FontWeight.Normal,
                 fontSize = 14.sp,
                 lineHeight = 22.sp,
                 letterSpacing = 0.sp,
             ),
-            groupHeader = TextStyle(
+            bodySmall = TextStyle(
                 fontFamily = uiFont,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 13.5.sp,
-                lineHeight = 18.sp,
-                letterSpacing = (-0.14).sp,
+                fontWeight = FontWeight.Normal,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                letterSpacing = 0.sp,
             ),
-            buttonText = TextStyle(
+            labelLarge = TextStyle(
                 fontFamily = uiFont,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Medium,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
-                letterSpacing = (-0.1).sp,
+                letterSpacing = (-0.14).sp,
             ),
-            label = TextStyle(
+            labelMedium = TextStyle(
                 fontFamily = uiFont,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 12.sp,
@@ -126,7 +135,15 @@ fun kuvioTypography(): KuvioTypography {
                 letterSpacing = 0.sp,
                 fontFeatureSettings = "tnum",
             ),
-            eyebrow = TextStyle(
+            labelSmall = TextStyle(
+                fontFamily = uiFont,
+                fontWeight = FontWeight.Medium,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                letterSpacing = 0.sp,
+                fontFeatureSettings = "tnum",
+            ),
+            overline = TextStyle(
                 fontFamily = uiFont,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 12.sp,
@@ -138,19 +155,19 @@ fun kuvioTypography(): KuvioTypography {
 }
 
 internal fun KuvioTypography.toMaterialTypography(): Typography = Typography(
-    displayLarge = displayHero,
-    displayMedium = displayHero,
-    displaySmall = screenTitle,
-    headlineLarge = screenTitle,
-    headlineMedium = sectionTitle,
-    headlineSmall = sectionTitle,
-    titleLarge = sectionTitle,
-    titleMedium = sheetTitle,
-    titleSmall = cardTitle,
-    bodyLarge = body,
-    bodyMedium = body,
-    bodySmall = label.copy(fontWeight = FontWeight.Normal),
-    labelLarge = buttonText,
-    labelMedium = label,
-    labelSmall = eyebrow,
+    displayLarge = displayLarge,
+    displayMedium = displayLarge,
+    displaySmall = headlineLarge,
+    headlineLarge = headlineLarge,
+    headlineMedium = headlineMedium,
+    headlineSmall = headlineSmall,
+    titleLarge = titleLarge,
+    titleMedium = titleMedium,
+    titleSmall = titleSmall,
+    bodyLarge = bodyMedium,
+    bodyMedium = bodyMedium,
+    bodySmall = bodySmall,
+    labelLarge = labelLarge,
+    labelMedium = labelMedium,
+    labelSmall = labelSmall,
 )

@@ -61,7 +61,7 @@ fun KuvioCard(
 @Composable
 private fun cardColors(): CardColors = CardDefaults.cardColors(
     containerColor = KuvioTheme.colors.surface,
-    contentColor = KuvioTheme.colors.inkPrimary,
+    contentColor = KuvioTheme.colors.onSurface,
 )
 
 @ReadOnlyComposable
@@ -90,13 +90,13 @@ private fun KuvioCardPreview() {
                     ) {
                         Text(
                             text = "Static Card",
-                            style = KuvioTheme.typography.cardTitle,
-                            color = KuvioTheme.colors.inkPrimary,
+                            style = KuvioTheme.typography.titleMedium,
+                            color = KuvioTheme.colors.onSurface,
                         )
                         Text(
                             text = "Default 20dp surface container over the ambient canvas",
-                            style = KuvioTheme.typography.body,
-                            color = KuvioTheme.colors.inkSecondary,
+                            style = KuvioTheme.typography.bodyMedium,
+                            color = KuvioTheme.colors.onSurfaceVariant,
                         )
                     }
                 }
@@ -111,13 +111,13 @@ private fun KuvioCardPreview() {
                     ) {
                         Text(
                             text = "Clickable Card",
-                            style = KuvioTheme.typography.cardTitle,
-                            color = KuvioTheme.colors.inkPrimary,
+                            style = KuvioTheme.typography.titleMedium,
+                            color = KuvioTheme.colors.onSurface,
                         )
                         Text(
                             text = "Interactive 24dp card with clipped ripple",
-                            style = KuvioTheme.typography.body,
-                            color = KuvioTheme.colors.inkSecondary,
+                            style = KuvioTheme.typography.bodyMedium,
+                            color = KuvioTheme.colors.onSurfaceVariant,
                         )
                     }
                 }

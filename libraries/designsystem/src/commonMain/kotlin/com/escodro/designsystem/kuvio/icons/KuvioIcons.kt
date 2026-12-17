@@ -80,6 +80,7 @@ private fun KuvioIconsPreview() {
                     KuvioIcons.Settings,
                     KuvioIcons.Add,
                     KuvioIcons.ArrowForward,
+                    KuvioIcons.Check,
                 ).forEach { icon ->
                     Icon(
                         imageVector = icon,

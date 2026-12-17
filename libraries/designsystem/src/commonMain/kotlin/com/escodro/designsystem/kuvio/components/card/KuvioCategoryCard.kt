@@ -17,20 +17,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.escodro.designsystem.kuvio.components.surface.KuvioCanvasSurface
 import com.escodro.designsystem.kuvio.icons.Categories
@@ -38,6 +30,7 @@ import com.escodro.designsystem.kuvio.icons.Home
 import com.escodro.designsystem.kuvio.icons.KuvioIcons
 import com.escodro.designsystem.kuvio.icons.Search
 import com.escodro.designsystem.kuvio.icons.Settings
+import com.escodro.designsystem.kuvio.modifier.dashedBorder
 import com.escodro.designsystem.kuvio.theme.KuvioColors
 import com.escodro.designsystem.kuvio.theme.KuvioTheme
 import com.escodro.designsystem.kuvio.theme.KuvioThemePreview
@@ -60,8 +53,6 @@ private const val LightDashedBackgroundAlpha = 0.08f
 private const val DarkDashedBorderAlpha = 0.32f
 private const val LightDashedBorderAlpha = 0.38f
 private val DashedBorderWidth = 1.dp
-private val DashedBorderDashLength = 6.dp
-private val DashedBorderGapLength = 4.dp
 
 private val IconContainerSize = 32.dp
 private val IconContainerShape = RoundedCornerShape(10.dp)
@@ -173,36 +164,6 @@ private fun CategoryAccentContainer(
             .padding(all = AccentContainerPadding),
     ) {
         content()
-    }
-}
-
-private fun Modifier.dashedBorder(
-    color: Color,
-    cornerRadius: Dp,
-    strokeWidth: Dp,
-): Modifier = drawWithCache {
-    val strokePx = strokeWidth.toPx()
-    val halfStroke = strokePx / 2f
-    val insetRadius = (cornerRadius.toPx() - halfStroke).coerceAtLeast(minimumValue = 0f)
-    val stroke = Stroke(
-        width = strokePx,
-        cap = StrokeCap.Round,
-        pathEffect = PathEffect.dashPathEffect(
-            intervals = floatArrayOf(
-                DashedBorderDashLength.toPx(),
-                DashedBorderGapLength.toPx(),
-            ),
-        ),
-    )
-    onDrawWithContent {
-        drawContent()
-        drawRoundRect(
-            color = color,
-            topLeft = Offset(x = halfStroke, y = halfStroke),
-            size = Size(width = size.width - strokePx, height = size.height - strokePx),
-            cornerRadius = CornerRadius(x = insetRadius, y = insetRadius),
-            style = stroke,
-        )
     }
 }
 

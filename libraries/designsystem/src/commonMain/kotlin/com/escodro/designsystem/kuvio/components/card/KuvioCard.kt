@@ -28,6 +28,7 @@ fun KuvioCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     shape: Shape = CardDefaultShape,
+    border: BorderStroke = borderStroke(),
     content: @Composable () -> Unit,
 ) {
     Card(
@@ -35,7 +36,7 @@ fun KuvioCard(
         onClick = onClick,
         shape = shape,
         colors = cardColors(),
-        border = borderStroke(),
+        border = border,
     ) {
         content()
     }

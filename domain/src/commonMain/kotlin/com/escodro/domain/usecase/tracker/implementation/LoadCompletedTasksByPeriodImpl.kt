@@ -29,7 +29,7 @@ internal class LoadCompletedTasksByPeriodImpl(
             }
 
     private fun filterByLastMonth(task: TaskWithCategory): Boolean {
-        val lastMonth = clock.now().minus(LAST_30_DAYS.days)
+        val lastMonth = clock.now() - LAST_30_DAYS.days
         val taskDate = task.task.completedDate ?: return false
         return taskDate > lastMonth
     }

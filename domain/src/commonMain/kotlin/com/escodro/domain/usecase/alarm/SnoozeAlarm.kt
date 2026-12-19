@@ -39,7 +39,7 @@ class SnoozeAlarm(
     }
 
     private fun getSnoozedTask(instant: Instant, minutes: Int): Long {
-        val updatedCalendar = instant.plus(minutes.minutes)
+        val updatedCalendar = instant + minutes.minutes
         return updatedCalendar.toEpochMilliseconds()
     }
 

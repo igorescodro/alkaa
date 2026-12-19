@@ -15,7 +15,7 @@ internal class UpdateTaskStatusImpl(
 
     override suspend operator fun invoke(taskId: Long) {
         val task = taskRepository.findTaskById(taskId) ?: return
-        when (task.isCompleted.not()) {
+        when (!task.isCompleted) {
             true -> completeTask(task)
             false -> uncompleteTask(task)
         }

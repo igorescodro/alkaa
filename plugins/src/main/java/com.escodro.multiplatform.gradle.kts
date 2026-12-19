@@ -1,5 +1,8 @@
 import extension.KotlinNativeLinkService
 import extension.applySdkVersion
+import extension.kotlinxSerialization
+import extension.lifecycleRuntime
+import extension.lifecycleViewModel
 import extension.sdkCompile
 import extension.sdkMin
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -60,4 +63,24 @@ val kotlinNativeLinkService = gradle.sharedServices.registerIfAbsent(
 
 tasks.withType<KotlinNativeLink>().configureEach {
     usesService(kotlinNativeLinkService)
+}
+
+// Align transitive dependency versions across KMP modules so Kotlin/Native reuses a single
+// klib static cache instead of rebuilding heavy Compose libraries per module.
+val alignedLifecycleRuntimeVersion = _libs.lifecycleRuntime
+val alignedLifecycleViewModelVersion = _libs.lifecycleViewModel
+val alignedKotlinxSerializationVersion = _libs.kotlinxSerialization
+
+configurations.configureEach {
+    resolutionStrategy.eachDependency {
+        when (requested.group) {
+            "androidx.lifecycle" -> useVersion(alignedLifecycleRuntimeVersion)
+            "org.jetbrains.androidx.lifecycle" -> useVersion(alignedLifecycleViewModelVersion)
+            "org.jetbrains.kotlinx" -> {
+                if (requested.name == "kotlinx-serialization-core") {
+                    useVersion(alignedKotlinxSerializationVersion)
+                }
+            }
+        }
+    }
 }

@@ -7,3 +7,12 @@ val VersionCatalog.sdkCompile: String
 
 val VersionCatalog.sdkMin: String
     get() = findVersion("android.sdk.min").get().requiredVersion
+
+val VersionCatalog.kotlinxSerialization: String
+    get() = findVersion("kotlinx.serialization").get().requiredVersion
+
+val VersionCatalog.lifecycleViewModel: String
+    get() = findVersion("lifecycle.viewmodel").get().requiredVersion
+
+val VersionCatalog.lifecycleRuntime: String
+    get() = findVersion("lifecycle.runtime").get().requiredVersion

@@ -111,7 +111,9 @@ jobs:
           path: |
             ~/.konan
             !~/.konan/dependencies/cache
-          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ steps.kotlin-version.outputs.version }}
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ steps.kotlin-version.outputs.version }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: |
+            konan-${{ runner.os }}-${{ runner.arch }}-${{ steps.kotlin-version.outputs.version }}
 
       - name: Configure Gradle memory limits
         run: |
@@ -119,6 +121,7 @@ jobs:
           cat << 'EOF' >> ~/.gradle/gradle.properties
           org.gradle.jvmargs=-Xmx3g
           org.gradle.workers.max=2
+          kotlin.native.parallelThreads=0
           EOF
 
       - name: Build with Xcode

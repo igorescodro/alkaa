@@ -2,7 +2,6 @@ package com.escodro.task.presentation.instrumented
 
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.escodro.designsystem.theme.AlkaaThemePreview
@@ -12,15 +11,16 @@ import com.escodro.task.presentation.fake.RelativeDateTimeProviderFake
 import com.escodro.task.presentation.list.TaskItem
 import com.escodro.task.provider.RelativeDateTimeProvider
 import com.escodro.test.AlkaaTest
-import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import org.koin.compose.KoinApplication
 import org.koin.core.context.stopKoin
 import org.koin.dsl.koinConfiguration
 import org.koin.dsl.module
 import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.time.Instant
 
-@OptIn(ExperimentalTestApi::class)
 internal class TaskItemTest : AlkaaTest() {
 
     private val testModule = module {
@@ -50,7 +50,7 @@ internal class TaskItemTest : AlkaaTest() {
     fun test_dueDateIsShown() = runComposeUiTest {
         // Given a task with due date to 1993-04-15
         val taskName = "Watch movies"
-        val dueDate = LocalDateTime(year = 1993, month = 4, day = 15, hour = 12, minute = 0)
+        val dueDate = Instant.parse("1993-04-15T12:00:00Z")
         val task = Task(title = taskName, dueDate = dueDate)
         val taskWithCategory = TaskWithCategory(task)
 
@@ -58,8 +58,9 @@ internal class TaskItemTest : AlkaaTest() {
         loadItemView(taskWithCategory) {}
 
         // Assert that the due date time is shown
-        val hour = dueDate.hour.toString()
-        val minute = dueDate.minute.toString()
+        val localDateTime = dueDate.toLocalDateTime(TimeZone.UTC)
+        val hour = localDateTime.hour.toString()
+        val minute = localDateTime.minute.toString()
         onNodeWithText(text = hour, substring = true, useUnmergedTree = true)
             .assertExists()
         onNodeWithText(text = minute, substring = true, useUnmergedTree = true)

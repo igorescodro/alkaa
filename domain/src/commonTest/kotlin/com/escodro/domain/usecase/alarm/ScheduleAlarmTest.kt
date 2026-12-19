@@ -9,15 +9,11 @@ import com.escodro.domain.usecase.fake.UpdateAlarmFake
 import com.escodro.domain.usecase.task.implementation.AddTaskImpl
 import com.escodro.domain.usecase.task.implementation.LoadTaskImpl
 import kotlinx.coroutines.test.runTest
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
 internal class ScheduleAlarmTest {
 
     private val taskRepository = TaskRepositoryFake()
@@ -43,7 +39,7 @@ internal class ScheduleAlarmTest {
     @Test
     fun test_if_alarm_is_scheduled() = runTest {
         val task = Task(id = 1, title = "I need a alarm here")
-        val alarm = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+        val alarm = Clock.System.now()
         addTaskUseCase(task)
 
         scheduleAlarmUseCase(task.id, alarm)

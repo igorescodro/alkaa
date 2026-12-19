@@ -1,7 +1,6 @@
 package com.escodro.alkaa
 
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -16,15 +15,14 @@ import androidx.compose.ui.test.waitUntilExactlyOneExists
 import com.escodro.alarm.notification.IosNotificationCenter
 import com.escodro.alarm.notification.NotificationActionDelegate
 import com.escodro.alarm.notification.NotificationScheduler
+import com.escodro.alkaa.fake.ClockFake
 import com.escodro.alkaa.fake.CoroutinesDebouncerFake
-import com.escodro.alkaa.fake.DateTimeProviderFake
 import com.escodro.alkaa.fake.IosNotificationCenterFake
 import com.escodro.alkaa.fake.OpenAlarmSchedulerFake
 import com.escodro.alkaa.test.afterTest
 import com.escodro.alkaa.test.platformModule
 import com.escodro.alkaa.test.uiTest
 import com.escodro.coroutines.CoroutineDebouncer
-import com.escodro.domain.provider.DateTimeProvider
 import com.escodro.domain.usecase.alarm.UpdateAlarm
 import com.escodro.local.Task
 import com.escodro.local.dao.TaskDao
@@ -35,8 +33,7 @@ import com.escodro.task.presentation.detail.alarm.interactor.OpenAlarmScheduler
 import com.escodro.task.presentation.list.CheckboxNameKey
 import com.escodro.test.AlkaaTest
 import kotlinx.coroutines.test.runTest
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.number
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.getString
@@ -54,11 +51,11 @@ import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
+import kotlin.time.Clock
 import kotlin.time.Duration.Companion.hours
-import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
 import com.escodro.domain.model.Task as DomainTask
 
-@OptIn(ExperimentalTestApi::class, ExperimentalTime::class)
 internal class IosNotificationFlowTest : AlkaaTest(), KoinTest {
 
     private val taskDao: TaskDao by inject()
@@ -71,7 +68,7 @@ internal class IosNotificationFlowTest : AlkaaTest(), KoinTest {
 
     private val notificationCenterFake = IosNotificationCenterFake()
 
-    private val dateTimeProvider = DateTimeProviderFake()
+    private val clock = ClockFake()
 
     @BeforeTest
     fun setup() {
@@ -80,7 +77,7 @@ internal class IosNotificationFlowTest : AlkaaTest(), KoinTest {
         declare<IosNotificationCenter> { notificationCenterFake }
         declare<OpenAlarmScheduler> { OpenAlarmSchedulerFake() }
         declare<CoroutineDebouncer> { CoroutinesDebouncerFake() }
-        declare<DateTimeProvider> { dateTimeProvider }
+        declare<Clock> { clock }
 
         runTest {
             taskDao.cleanTable()
@@ -131,6 +128,7 @@ internal class IosNotificationFlowTest : AlkaaTest(), KoinTest {
         assertFalse(trigger.repeats)
 
         val dueDate = assertNotNull(task.task_due_date)
+            .toLocalDateTime(TimeZoneContext.System.currentTimeZone())
         val components = trigger.dateComponents
         assertEquals(expected = dueDate.year.toLong(), actual = components.year)
         assertEquals(expected = dueDate.month.number.toLong(), actual = components.month)
@@ -163,7 +161,7 @@ internal class IosNotificationFlowTest : AlkaaTest(), KoinTest {
         val taskId = 501L
         val originalTitle = "Old iOS title"
         val updatedTitle = "Updated iOS title"
-        insertTaskWithAlarm(id = taskId, title = originalTitle, dueDate = futureLocalDateTime(hours = 2))
+        insertTaskWithAlarm(id = taskId, title = originalTitle, dueDate = futureInstant(hours = 2))
 
         waitUntilAtLeastOneExists(hasText(originalTitle))
         onNodeWithText(text = originalTitle, useUnmergedTree = true).performClick()
@@ -184,7 +182,7 @@ internal class IosNotificationFlowTest : AlkaaTest(), KoinTest {
     fun remove_alarm_cancels_pending_notification_request() = uiTest {
         val taskId = 502L
         val taskName = "Cancel iOS alarm"
-        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureLocalDateTime(hours = 2))
+        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureInstant(hours = 2))
         assertEquals(expected = 1, actual = notificationCenterFake.pendingRequests.size)
 
         waitUntilAtLeastOneExists(hasText(taskName))
@@ -203,7 +201,7 @@ internal class IosNotificationFlowTest : AlkaaTest(), KoinTest {
     fun complete_task_from_list_cancels_pending_and_dismisses_delivered_notification() = uiTest {
         val taskId = 503L
         val taskName = "Complete iOS task from list"
-        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureLocalDateTime(hours = 2))
+        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureInstant(hours = 2))
 
         waitUntilAtLeastOneExists(hasText(taskName))
         onNode(SemanticsMatcher.expectValue(CheckboxNameKey, taskName)).performClick()
@@ -226,7 +224,7 @@ internal class IosNotificationFlowTest : AlkaaTest(), KoinTest {
             insertTaskWithAlarm(
                 id = taskId,
                 title = taskName,
-                dueDate = futureLocalDateTime(hours = 2),
+                dueDate = futureInstant(hours = 2),
             )
 
             waitUntilAtLeastOneExists(hasText(taskName))
@@ -252,7 +250,7 @@ internal class IosNotificationFlowTest : AlkaaTest(), KoinTest {
     fun unsupported_notification_action_does_not_complete_task() = uiTest {
         val taskId = 505L
         val taskName = "Keep uncompleted on unknown action"
-        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureLocalDateTime(hours = 2))
+        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureInstant(hours = 2))
 
         waitUntilAtLeastOneExists(hasText(taskName))
 
@@ -272,7 +270,7 @@ internal class IosNotificationFlowTest : AlkaaTest(), KoinTest {
     private suspend fun insertTaskWithAlarm(
         id: Long,
         title: String,
-        dueDate: LocalDateTime,
+        dueDate: Instant,
     ): Task {
         val task = Task(
             task_id = id,
@@ -297,10 +295,8 @@ internal class IosNotificationFlowTest : AlkaaTest(), KoinTest {
         return task
     }
 
-    private fun futureLocalDateTime(hours: Int): LocalDateTime =
-        dateTimeProvider.getCurrentInstant()
-            .plus(hours.hours)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+    private fun futureInstant(hours: Int): Instant =
+        clock.now().plus(hours.hours)
 
     private fun ComposeUiTest.addAndOpenTask(taskName: String) {
         onNodeWithContentDescription("Add task").performClick()

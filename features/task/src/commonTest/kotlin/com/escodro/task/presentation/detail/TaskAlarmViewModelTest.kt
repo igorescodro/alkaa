@@ -11,15 +11,11 @@ import com.escodro.task.presentation.fake.UpdateAlarmFake
 import com.escodro.test.rule.CoroutinesTestDispatcher
 import com.escodro.test.rule.CoroutinesTestDispatcherImpl
 import kotlinx.coroutines.test.runTest
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
 internal class TaskAlarmViewModelTest : CoroutinesTestDispatcher by CoroutinesTestDispatcherImpl() {
 
     private val updateAlarm = UpdateAlarmFake()
@@ -39,7 +35,7 @@ internal class TaskAlarmViewModelTest : CoroutinesTestDispatcher by CoroutinesTe
     fun `test if alarm is set`() = runTest {
         // Given the alarm to be set
         val taskId = 123L
-        val alarm = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+        val alarm = Clock.System.now()
         val task = TaskFactory.createTask(id = taskId, dueDate = null)
         loadTask.taskToBeReturned = task
 
@@ -73,7 +69,7 @@ internal class TaskAlarmViewModelTest : CoroutinesTestDispatcher by CoroutinesTe
     fun `test if alarm is removed`() = runTest {
         // Given the alarm to be removed
         val taskId = 123L
-        val dueDate = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+        val dueDate = Clock.System.now()
         val task = TaskFactory.createTask(id = taskId, dueDate = dueDate)
         loadTask.taskToBeReturned = task
 

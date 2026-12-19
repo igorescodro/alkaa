@@ -26,8 +26,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.escodro.task.model.TaskWithCategory
 import com.escodro.task.provider.RelativeDateTimeProvider
-import kotlinx.datetime.LocalDateTime
 import org.koin.compose.koinInject
+import kotlin.time.Instant
 
 /**
  * Alkaa Task Item.
@@ -96,7 +96,7 @@ internal fun CardRibbon(colorInt: Int?, modifier: Modifier = Modifier) {
 
 @Composable
 internal fun RelativeDateText(
-    calendar: LocalDateTime,
+    calendar: Instant,
     relativeDateTimeProvider: RelativeDateTimeProvider = koinInject(),
 ) {
     Text(

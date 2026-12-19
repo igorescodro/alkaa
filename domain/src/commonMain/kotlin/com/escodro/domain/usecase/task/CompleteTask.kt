@@ -3,8 +3,8 @@ package com.escodro.domain.usecase.task
 import com.escodro.domain.interactor.AlarmInteractor
 import com.escodro.domain.interactor.NotificationInteractor
 import com.escodro.domain.model.Task
-import com.escodro.domain.provider.DateTimeProvider
 import com.escodro.domain.repository.TaskRepository
+import kotlin.time.Clock
 
 /**
  * Use case to set a task as completed in the database.
@@ -13,7 +13,7 @@ class CompleteTask(
     private val taskRepository: TaskRepository,
     private val alarmInteractor: AlarmInteractor,
     private val notificationInteractor: NotificationInteractor,
-    private val dateTimeProvider: DateTimeProvider,
+    private val clock: Clock,
 ) {
 
     /**
@@ -43,5 +43,5 @@ class CompleteTask(
     }
 
     private fun updateTaskAsCompleted(task: Task) =
-        task.copy(isCompleted = true, completedDate = dateTimeProvider.getCurrentLocalDateTime())
+        task.copy(isCompleted = true, completedDate = clock.now())
 }

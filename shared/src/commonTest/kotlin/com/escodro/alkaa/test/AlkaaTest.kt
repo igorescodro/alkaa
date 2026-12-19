@@ -2,7 +2,6 @@ package com.escodro.alkaa.test
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -46,7 +45,6 @@ fun afterTest() {
  *
  * @param block the test to be executed
  */
-@OptIn(ExperimentalTestApi::class)
 fun uiTest(block: suspend ComposeUiTest.() -> Unit) = runComposeUiTest {
     setContent {
         CompositionLocalProvider(
@@ -64,7 +62,6 @@ fun uiTest(block: suspend ComposeUiTest.() -> Unit) = runComposeUiTest {
  * @param times the maximum number of times the test should be executed (initial attempt plus retries)
  * @param block the test to be executed
  */
-@OptIn(ExperimentalTestApi::class)
 fun flakyUiTest(
     times: Int = 5,
     block: suspend ComposeUiTest.() -> Unit,

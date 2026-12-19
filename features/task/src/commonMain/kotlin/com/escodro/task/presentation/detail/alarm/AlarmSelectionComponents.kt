@@ -34,21 +34,21 @@ import com.escodro.resources.task_detail_cd_icon_repeat_alarm
 import com.escodro.task.extension.format
 import com.escodro.task.model.AlarmInterval
 import com.escodro.task.presentation.detail.TaskDetailSectionContent
-import kotlinx.datetime.LocalDateTime
 import org.jetbrains.compose.resources.stringResource
+import kotlin.time.Instant
 
 @Composable
 internal fun AlarmInfo(
-    date: LocalDateTime?,
+    instant: Instant?,
     onRemoveDate: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
-        if (date == null) {
+        if (instant == null) {
             NoAlarmSet()
         } else {
             AlarmSet(
-                date = date,
+                instant = instant,
                 onRemoveClick = onRemoveDate,
             )
         }
@@ -57,12 +57,12 @@ internal fun AlarmInfo(
 
 @Composable
 internal fun AlarmIntervalSelection(
-    date: LocalDateTime?,
+    instant: Instant?,
     alarmInterval: AlarmInterval?,
     onIntervalSelect: (AlarmInterval) -> Unit,
 ) {
     val (showDialog, setDialogValue) = remember { mutableStateOf(false) }
-    if (date != null) {
+    if (instant != null) {
         AlarmIntervalDialog(
             showDialog = showDialog,
             setDialogValue = setDialogValue,
@@ -87,10 +87,10 @@ internal fun AlarmIntervalSelection(
 }
 
 @Composable
-private fun AlarmSet(date: LocalDateTime?, onRemoveClick: () -> Unit) {
+private fun AlarmSet(instant: Instant?, onRemoveClick: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = date?.format().orEmpty(),
+            text = instant?.format().orEmpty(),
             color = MaterialTheme.colorScheme.outline,
         )
         IconButton(onClick = onRemoveClick) {
@@ -167,7 +167,7 @@ private fun AlarmListItem(
 private fun AlarmInfoNoAlarmPreview() {
     AlkaaThemePreview {
         AlarmInfo(
-            date = null,
+            instant = null,
             onRemoveDate = { },
             modifier = Modifier.fillMaxWidth().padding(16.dp),
         )
@@ -179,7 +179,7 @@ private fun AlarmInfoNoAlarmPreview() {
 private fun AlarmInfoWithAlarmPreview() {
     AlkaaThemePreview {
         AlarmInfo(
-            date = LocalDateTime(year = 2024, month = 12, day = 25, hour = 9, minute = 0),
+            instant = Instant.parse("2024-12-25T09:00:00Z"),
             onRemoveDate = { },
             modifier = Modifier.fillMaxWidth().padding(16.dp),
         )
@@ -193,7 +193,7 @@ private fun AlarmIntervalSelectionPreview() {
 
     AlkaaThemePreview {
         AlarmIntervalSelection(
-            date = LocalDateTime(year = 2024, month = 12, day = 25, hour = 9, minute = 0),
+            instant = Instant.parse("2024-12-25T09:00:00Z"),
             alarmInterval = interval,
             onIntervalSelect = { interval = it },
         )

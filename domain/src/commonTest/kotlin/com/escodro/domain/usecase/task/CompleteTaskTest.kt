@@ -2,7 +2,7 @@ package com.escodro.domain.usecase.task
 
 import com.escodro.domain.model.Task
 import com.escodro.domain.usecase.fake.AlarmInteractorFake
-import com.escodro.domain.usecase.fake.DateTimeProviderFake
+import com.escodro.domain.usecase.fake.ClockFake
 import com.escodro.domain.usecase.fake.GlanceInteractorFake
 import com.escodro.domain.usecase.fake.NotificationInteractorFake
 import com.escodro.domain.usecase.fake.TaskRepositoryFake
@@ -29,7 +29,7 @@ internal class CompleteTaskTest {
 
     private val notificationInteractor = NotificationInteractorFake()
 
-    private val calendarProvider = DateTimeProviderFake()
+    private val clock = ClockFake()
 
     private val addTaskUseCase = AddTaskImpl(taskRepository, updateAlarm, glanceInteractor)
 
@@ -37,7 +37,7 @@ internal class CompleteTaskTest {
         taskRepository = taskRepository,
         alarmInteractor = alarmInteractor,
         notificationInteractor = notificationInteractor,
-        dateTimeProvider = calendarProvider,
+        clock = clock,
     )
 
     private val uncompleteTaskUseCase = UncompleteTask(taskRepository)

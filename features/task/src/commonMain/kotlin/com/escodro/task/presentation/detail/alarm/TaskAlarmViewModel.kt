@@ -7,7 +7,7 @@ import com.escodro.domain.usecase.task.LoadTask
 import com.escodro.task.mapper.AlarmIntervalMapper
 import com.escodro.task.model.AlarmInterval
 import com.escodro.task.presentation.detail.main.TaskId
-import kotlinx.datetime.LocalDateTime
+import kotlin.time.Instant
 
 @Suppress("LabeledExpression")
 internal class TaskAlarmViewModel(
@@ -17,7 +17,7 @@ internal class TaskAlarmViewModel(
     private val alarmIntervalMapper: AlarmIntervalMapper,
 ) : ViewModel() {
 
-    fun updateAlarm(taskId: TaskId, alarm: LocalDateTime?) = applicationScope.launch {
+    fun updateAlarm(taskId: TaskId, alarm: Instant?) = applicationScope.launch {
         val task = loadTask(taskId.value) ?: return@launch
         val updatedTask = task.copy(dueDate = alarm)
         updateAlarm(updatedTask)

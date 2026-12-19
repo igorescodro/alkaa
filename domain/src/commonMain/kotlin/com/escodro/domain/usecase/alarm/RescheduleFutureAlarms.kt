@@ -2,22 +2,18 @@ package com.escodro.domain.usecase.alarm
 
 import com.escodro.domain.interactor.AlarmInteractor
 import com.escodro.domain.model.Task
-import com.escodro.domain.provider.DateTimeProvider
 import com.escodro.domain.repository.TaskRepository
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
 import mu.KotlinLogging
-import kotlin.time.ExperimentalTime
+import kotlin.time.Clock
+import kotlin.time.Instant
 
 /**
  * Use case to reschedule tasks scheduled in the future or missing repeating.
  */
-@OptIn(ExperimentalTime::class)
 class RescheduleFutureAlarms(
     private val taskRepository: TaskRepository,
     private val alarmInteractor: AlarmInteractor,
-    private val dateTimeProvider: DateTimeProvider,
+    private val clock: Clock,
     private val scheduleNextAlarm: ScheduleNextAlarm,
 ) {
 
@@ -35,25 +31,20 @@ class RescheduleFutureAlarms(
         missedRepeating.forEach { rescheduleRepeatingTask(it) }
     }
 
-    private fun isInFuture(localDateTime: LocalDateTime?): Boolean {
-        val currentTime = dateTimeProvider.getCurrentInstant()
-        val givenTime = localDateTime?.toInstant(TimeZone.currentSystemDefault()) ?: return false
+    private fun isInFuture(dueDate: Instant?): Boolean {
+        val currentTime = clock.now()
+        val givenTime = dueDate ?: return false
         return givenTime > currentTime
     }
 
     private fun isMissedRepeating(task: Task): Boolean {
-        val currentTime = dateTimeProvider.getCurrentInstant()
-        val givenTime = task.dueDate?.toInstant(TimeZone.currentSystemDefault()) ?: return false
+        val currentTime = clock.now()
+        val givenTime = task.dueDate ?: return false
         return task.isRepeating && currentTime > givenTime
     }
 
     private fun rescheduleFutureTask(task: Task) {
-        val futureTime = task.dueDate
-            ?.run {
-                toInstant(TimeZone.currentSystemDefault())
-                    .toEpochMilliseconds()
-            }
-            ?: return
+        val futureTime = task.dueDate?.toEpochMilliseconds() ?: return
         alarmInteractor.schedule(task, futureTime)
         logger.debug { "Task '${task.title} rescheduled to '${task.dueDate}" }
     }

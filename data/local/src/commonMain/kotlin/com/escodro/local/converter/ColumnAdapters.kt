@@ -2,25 +2,17 @@ package com.escodro.local.converter
 
 import app.cash.sqldelight.ColumnAdapter
 import com.escodro.local.model.AlarmInterval
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
-import kotlinx.datetime.toLocalDateTime
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 /**
- * Converts between [LocalDateTime] and [Long] to be stored in the database.
+ * Converts between [Instant] and [Long] to be stored in the database.
  */
-@OptIn(ExperimentalTime::class)
-val dateTimeAdapter = object : ColumnAdapter<LocalDateTime, Long> {
-    override fun decode(databaseValue: Long): LocalDateTime =
-        Instant
-            .fromEpochMilliseconds(databaseValue)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+val dateTimeAdapter = object : ColumnAdapter<Instant, Long> {
+    override fun decode(databaseValue: Long): Instant =
+        Instant.fromEpochMilliseconds(databaseValue)
 
-    override fun encode(value: LocalDateTime): Long =
-        value.toInstant(TimeZone.currentSystemDefault()).toEpochMilliseconds()
+    override fun encode(value: Instant): Long =
+        value.toEpochMilliseconds()
 }
 
 /**

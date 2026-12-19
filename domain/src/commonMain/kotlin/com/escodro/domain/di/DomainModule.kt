@@ -1,7 +1,5 @@
 package com.escodro.domain.di
 
-import com.escodro.domain.provider.DateTimeProvider
-import com.escodro.domain.provider.DateTimeProviderImpl
 import com.escodro.domain.usecase.alarm.CancelAlarm
 import com.escodro.domain.usecase.alarm.RescheduleFutureAlarms
 import com.escodro.domain.usecase.alarm.ScheduleAlarm
@@ -50,9 +48,11 @@ import com.escodro.domain.usecase.taskwithcategory.LoadUncompletedTasks
 import com.escodro.domain.usecase.taskwithcategory.implementation.LoadUncompletedTasksImpl
 import com.escodro.domain.usecase.tracker.LoadCompletedTasksByPeriod
 import com.escodro.domain.usecase.tracker.implementation.LoadCompletedTasksByPeriodImpl
+import kotlinx.datetime.TimeZoneContext
 import org.koin.core.module.dsl.factoryOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
+import kotlin.time.Clock
 
 /**
  * Domain dependency injection module.
@@ -122,6 +122,7 @@ val domainModule = module {
     factoryOf(::UpdateAppTheme)
     factoryOf(::LoadAppTheme)
 
-    // Providers
-    factoryOf(::DateTimeProviderImpl) bind DateTimeProvider::class
+    // Time providers
+    single<Clock> { Clock.System }
+    single<TimeZoneContext> { TimeZoneContext.System }
 }

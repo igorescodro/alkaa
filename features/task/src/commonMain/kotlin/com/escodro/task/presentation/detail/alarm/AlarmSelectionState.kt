@@ -7,13 +7,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.escodro.permission.api.PermissionController
 import com.escodro.task.model.AlarmInterval
-import kotlinx.datetime.LocalDateTime
+import kotlin.time.Instant
 
 /**
  * State holder for the [AlarmSelection] composable.
  */
 class AlarmSelectionState(
-    calendar: LocalDateTime?,
+    instant: Instant?,
     alarmInterval: AlarmInterval?,
     permissionsController: PermissionController,
 ) {
@@ -26,7 +26,7 @@ class AlarmSelectionState(
     /**
      * The alarm date, if set.
      */
-    var date by mutableStateOf(calendar)
+    var date by mutableStateOf(instant)
 
     /**
      * The alarm data, if set.
@@ -56,13 +56,13 @@ class AlarmSelectionState(
 
 @Composable
 internal fun rememberAlarmSelectionState(
-    calendar: LocalDateTime?,
+    instant: Instant?,
     alarmInterval: AlarmInterval?,
     permissionsController: PermissionController,
 ): AlarmSelectionState =
     remember {
         AlarmSelectionState(
-            calendar = calendar,
+            instant = instant,
             alarmInterval = alarmInterval,
             permissionsController = permissionsController,
         )

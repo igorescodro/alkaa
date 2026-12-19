@@ -7,12 +7,8 @@ import com.escodro.domain.usecase.tracker.LoadCompletedTasksByPeriod
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
 internal class LoadCompletedTasksByPeriodFake : LoadCompletedTasksByPeriod {
 
     private var returnList: List<TaskWithCategory> = emptyList()
@@ -24,7 +20,7 @@ internal class LoadCompletedTasksByPeriodFake : LoadCompletedTasksByPeriod {
     }
 
     fun returnDefaultValues() {
-        val currentTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+        val currentTime = Clock.System.now()
         val task1 = Task(title = "Buy milk", dueDate = null)
         val task2 = Task(title = "Call Mark", dueDate = currentTime)
         val task3 = Task(title = "Watch Moonlight", dueDate = currentTime)

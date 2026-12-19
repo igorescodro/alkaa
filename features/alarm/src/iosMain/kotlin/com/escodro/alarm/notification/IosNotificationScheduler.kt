@@ -4,8 +4,6 @@ import com.escodro.alarm.model.Task
 import com.escodro.resources.Res
 import com.escodro.resources.notification_action_completed
 import kotlinx.coroutines.runBlocking
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
 import org.jetbrains.compose.resources.getString
 import platform.Foundation.NSCalendar
 import platform.Foundation.NSCalendarUnitDay
@@ -22,9 +20,7 @@ import platform.UserNotifications.UNNotificationAction
 import platform.UserNotifications.UNNotificationActionOptionNone
 import platform.UserNotifications.UNNotificationCategory
 import platform.UserNotifications.UNNotificationRequest
-import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
 internal class IosNotificationScheduler(
     private val notificationCenter: IosNotificationCenter,
 ) : NotificationScheduler {
@@ -89,12 +85,7 @@ internal class IosNotificationScheduler(
 
     override fun updateTaskNotification(task: Task) {
         NSLog("Updating notification with id '${task.title}'")
-        val time = task.dueDate
-            ?.toInstant(
-                TimeZone.currentSystemDefault(),
-            )
-            ?.toEpochMilliseconds()
-            ?: return
+        val time = task.dueDate?.toEpochMilliseconds() ?: return
 
         scheduleTaskNotification(task, time)
     }

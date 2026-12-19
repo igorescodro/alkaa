@@ -7,7 +7,7 @@ import com.escodro.domain.usecase.task.AddTask
 import com.escodro.task.mapper.AlarmIntervalMapper
 import com.escodro.task.model.AlarmInterval
 import com.escodro.task.presentation.detail.main.CategoryId
-import kotlinx.datetime.LocalDateTime
+import kotlin.time.Instant
 
 internal class AddTaskViewModel(
     private val addTaskUseCase: AddTask,
@@ -18,7 +18,7 @@ internal class AddTaskViewModel(
     fun addTask(
         title: String,
         categoryId: CategoryId?,
-        dueDate: LocalDateTime?,
+        dueDate: Instant?,
         alarmInterval: AlarmInterval = AlarmInterval.NEVER,
     ) {
         if (title.isBlank()) return

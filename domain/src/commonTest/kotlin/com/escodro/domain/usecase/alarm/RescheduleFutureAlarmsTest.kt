@@ -3,22 +3,19 @@ package com.escodro.domain.usecase.alarm
 import com.escodro.domain.model.AlarmInterval
 import com.escodro.domain.model.Task
 import com.escodro.domain.usecase.fake.AlarmInteractorFake
-import com.escodro.domain.usecase.fake.DateTimeProviderFake
+import com.escodro.domain.usecase.fake.ClockFake
 import com.escodro.domain.usecase.fake.GlanceInteractorFake
 import com.escodro.domain.usecase.fake.TaskRepositoryFake
 import com.escodro.domain.usecase.fake.UpdateAlarmFake
 import com.escodro.domain.usecase.task.implementation.AddTaskImpl
 import kotlinx.coroutines.test.runTest
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
+import kotlinx.datetime.TimeZoneContext
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.days
-import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
 internal class RescheduleFutureAlarmsTest {
 
     private val taskRepository = TaskRepositoryFake()
@@ -29,18 +26,18 @@ internal class RescheduleFutureAlarmsTest {
 
     private val glanceInteractor = GlanceInteractorFake()
 
-    private val dateTimeProvider = DateTimeProviderFake()
+    private val clock = ClockFake()
 
     private val addTaskUseCase = AddTaskImpl(taskRepository, updateAlarm, glanceInteractor)
 
     private val scheduleNextAlarmUseCase =
-        ScheduleNextAlarm(taskRepository, alarmInteractor, dateTimeProvider)
+        ScheduleNextAlarm(taskRepository, alarmInteractor, clock, TimeZoneContext.System)
 
     private val rescheduleAlarmsUseCase =
         RescheduleFutureAlarms(
             taskRepository = taskRepository,
             alarmInteractor = alarmInteractor,
-            dateTimeProvider = dateTimeProvider,
+            clock = clock,
             scheduleNextAlarm = scheduleNextAlarmUseCase,
         )
 
@@ -52,10 +49,7 @@ internal class RescheduleFutureAlarmsTest {
 
     @Test
     fun test_if_future_alarms_are_rescheduled() = runTest {
-        val futureCalendar = dateTimeProvider
-            .getCurrentInstant()
-            .plus(15.days)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+        val futureCalendar = clock.now().plus(15.days)
 
         val task1 = Task(id = 1, title = "Task 1", dueDate = futureCalendar)
         val task2 = Task(id = 2, title = "Task 2")
@@ -76,10 +70,7 @@ internal class RescheduleFutureAlarmsTest {
 
     @Test
     fun test_if_completed_tasks_are_not_rescheduled() = runTest {
-        val futureCalendar = dateTimeProvider
-            .getCurrentInstant()
-            .plus(15.days)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+        val futureCalendar = clock.now().plus(15.days)
 
         val task1 = Task(id = 1, isCompleted = true, title = "Task 1", dueDate = futureCalendar)
         val task2 = Task(id = 2, isCompleted = true, title = "Task 2", dueDate = futureCalendar)
@@ -100,15 +91,9 @@ internal class RescheduleFutureAlarmsTest {
 
     @Test
     fun test_if_uncompleted_tasks_on_the_past_are_ignored() = runTest {
-        val pastCalendar = dateTimeProvider
-            .getCurrentInstant()
-            .minus(15.days)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+        val pastCalendar = clock.now().minus(15.days)
 
-        val futureCalendar = dateTimeProvider
-            .getCurrentInstant()
-            .plus(15.days)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+        val futureCalendar = clock.now().plus(15.days)
 
         val task1 = Task(id = 1, title = "Title", dueDate = pastCalendar)
         val task2 = Task(id = 2, title = "Title", dueDate = pastCalendar)
@@ -129,10 +114,7 @@ internal class RescheduleFutureAlarmsTest {
 
     @Test
     fun test_if_missed_repeating_alarms_are_rescheduled() = runTest {
-        val pastCalendar = dateTimeProvider
-            .getCurrentInstant()
-            .minus(1.days)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+        val pastCalendar = clock.now().minus(1.days)
 
         val task = Task(
             id = 1,

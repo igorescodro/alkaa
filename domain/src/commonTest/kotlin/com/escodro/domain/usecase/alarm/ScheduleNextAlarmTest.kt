@@ -3,7 +3,7 @@ package com.escodro.domain.usecase.alarm
 import com.escodro.domain.model.AlarmInterval
 import com.escodro.domain.model.Task
 import com.escodro.domain.usecase.fake.AlarmInteractorFake
-import com.escodro.domain.usecase.fake.DateTimeProviderFake
+import com.escodro.domain.usecase.fake.ClockFake
 import com.escodro.domain.usecase.fake.GlanceInteractorFake
 import com.escodro.domain.usecase.fake.TaskRepositoryFake
 import com.escodro.domain.usecase.fake.UpdateAlarmFake
@@ -11,19 +11,15 @@ import com.escodro.domain.usecase.task.implementation.AddTaskImpl
 import com.escodro.domain.usecase.task.implementation.LoadTaskImpl
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.DateTimePeriod
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.plus
-import kotlinx.datetime.toInstant
-import kotlinx.datetime.toLocalDateTime
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
-import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
 internal class ScheduleNextAlarmTest {
 
     private val taskRepository = TaskRepositoryFake()
@@ -34,14 +30,16 @@ internal class ScheduleNextAlarmTest {
 
     private val glanceInteractor = GlanceInteractorFake()
 
-    private val datetimeProvider = DateTimeProviderFake()
+    private val clock = ClockFake()
+
+    private val timeZoneContext = TimeZoneContext.System
 
     private val addTaskUseCase = AddTaskImpl(taskRepository, updateAlarm, glanceInteractor)
 
     private val getTaskUseCase = LoadTaskImpl(taskRepository)
 
     private val scheduleNextAlarmUseCase =
-        ScheduleNextAlarm(taskRepository, alarmInteractor, datetimeProvider)
+        ScheduleNextAlarm(taskRepository, alarmInteractor, clock, timeZoneContext)
 
     private val baseTask = Task(1, title = "alarm task")
 
@@ -64,7 +62,7 @@ internal class ScheduleNextAlarmTest {
     fun test_if_fails_if_not_repeating_with_valid_due_date() = runTest {
         val task = baseTask.copy(
             isRepeating = false,
-            dueDate = datetimeProvider.getCurrentLocalDateTime(),
+            dueDate = clock.now(),
         )
         assertFailsWith<IllegalArgumentException> {
             scheduleNextAlarmUseCase(task)
@@ -97,7 +95,7 @@ internal class ScheduleNextAlarmTest {
 
     @Test
     fun test_if_alarm_is_updated_to_next_hour() = runTest {
-        val calendar = datetimeProvider.getCurrentLocalDateTime()
+        val calendar = clock.now()
         val task = baseTask.copy(
             dueDate = calendar,
             isRepeating = true,
@@ -109,17 +107,14 @@ internal class ScheduleNextAlarmTest {
 
         requireNotNull(result)
 
-        val assertCalendar = calendar
-            .toInstant(TimeZone.currentSystemDefault())
-            .plus(1.hours)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+        val assertCalendar = calendar.plus(1.hours)
 
         assertEquals(expected = assertCalendar, actual = result.dueDate)
     }
 
     @Test
     fun test_if_alarm_is_updated_to_next_day() = runTest {
-        val calendar = datetimeProvider.getCurrentLocalDateTime()
+        val calendar = clock.now()
         val task = baseTask.copy(
             dueDate = calendar,
             isRepeating = true,
@@ -132,16 +127,14 @@ internal class ScheduleNextAlarmTest {
         requireNotNull(result)
 
         val assertCalendar = calendar
-            .toInstant(TimeZone.currentSystemDefault())
-            .plus(DateTimePeriod(days = 1), TimeZone.currentSystemDefault())
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+            .plus(DateTimePeriod(days = 1), timeZoneContext.currentTimeZone())
 
         assertEquals(expected = assertCalendar, actual = result.dueDate)
     }
 
     @Test
     fun test_if_alarm_is_updated_to_next_week() = runTest {
-        val calendar = datetimeProvider.getCurrentLocalDateTime()
+        val calendar = clock.now()
         val task = baseTask.copy(
             dueDate = calendar,
             isRepeating = true,
@@ -154,16 +147,14 @@ internal class ScheduleNextAlarmTest {
         requireNotNull(result)
 
         val assertCalendar = calendar
-            .toInstant(TimeZone.currentSystemDefault())
-            .plus(DateTimePeriod(days = 7), TimeZone.currentSystemDefault())
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+            .plus(DateTimePeriod(days = 7), timeZoneContext.currentTimeZone())
 
         assertEquals(expected = assertCalendar, actual = result.dueDate)
     }
 
     @Test
     fun test_if_alarm_is_updated_to_next_month() = runTest {
-        val calendar = datetimeProvider.getCurrentLocalDateTime()
+        val calendar = clock.now()
         val task = baseTask.copy(
             dueDate = calendar,
             isRepeating = true,
@@ -176,16 +167,14 @@ internal class ScheduleNextAlarmTest {
         requireNotNull(result)
 
         val assertCalendar = calendar
-            .toInstant(TimeZone.currentSystemDefault())
-            .plus(DateTimePeriod(months = 1), TimeZone.currentSystemDefault())
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+            .plus(DateTimePeriod(months = 1), timeZoneContext.currentTimeZone())
 
         assertEquals(expected = assertCalendar, actual = result.dueDate)
     }
 
     @Test
     fun test_if_alarm_is_updated_to_next_year() = runTest {
-        val calendar = datetimeProvider.getCurrentLocalDateTime()
+        val calendar = clock.now()
         val task = baseTask.copy(
             dueDate = calendar,
             isRepeating = true,
@@ -198,9 +187,7 @@ internal class ScheduleNextAlarmTest {
         requireNotNull(result)
 
         val assertCalendar = calendar
-            .toInstant(TimeZone.currentSystemDefault())
-            .plus(DateTimePeriod(years = 1), TimeZone.currentSystemDefault())
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+            .plus(DateTimePeriod(years = 1), timeZoneContext.currentTimeZone())
 
         assertEquals(expected = assertCalendar, actual = result.dueDate)
     }
@@ -209,7 +196,7 @@ internal class ScheduleNextAlarmTest {
     fun test_if_new_alarm_is_scheduled() = runTest {
         val task = baseTask.copy(
             isRepeating = true,
-            dueDate = datetimeProvider.getCurrentLocalDateTime(),
+            dueDate = clock.now(),
             alarmInterval = AlarmInterval.DAILY,
         )
 
@@ -221,10 +208,7 @@ internal class ScheduleNextAlarmTest {
 
     @Test
     fun test_if_missed_repeating_alarm_is_set_on_future() = runTest {
-        val pastCalendar = datetimeProvider
-            .getCurrentInstant()
-            .minus(5.hours)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+        val pastCalendar = clock.now().minus(5.hours)
 
         val task = baseTask.copy(
             dueDate = pastCalendar,
@@ -239,10 +223,7 @@ internal class ScheduleNextAlarmTest {
 
         requireNotNull(result)
 
-        val assertCalendar = pastCalendar
-            .toInstant(TimeZone.currentSystemDefault())
-            .plus(5.hours)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+        val assertCalendar = pastCalendar.plus(5.hours)
 
         assertEquals(expected = assertCalendar, actual = result.dueDate)
     }

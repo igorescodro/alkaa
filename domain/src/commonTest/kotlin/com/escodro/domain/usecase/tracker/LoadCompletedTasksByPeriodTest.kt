@@ -4,20 +4,16 @@ import com.escodro.domain.model.Category
 import com.escodro.domain.model.Task
 import com.escodro.domain.model.TaskWithCategory
 import com.escodro.domain.usecase.fake.CategoryRepositoryFake
+import com.escodro.domain.usecase.fake.ClockFake
 import com.escodro.domain.usecase.fake.TaskRepositoryFake
 import com.escodro.domain.usecase.fake.TaskWithCategoryRepositoryFake
 import com.escodro.domain.usecase.tracker.implementation.LoadCompletedTasksByPeriodImpl
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
-import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
 internal class LoadCompletedTasksByPeriodTest {
 
     private val taskRepository = TaskRepositoryFake()
@@ -27,7 +23,10 @@ internal class LoadCompletedTasksByPeriodTest {
     private val taskWithCategoryRepository =
         TaskWithCategoryRepositoryFake(taskRepository, categoryRepository)
 
-    private val loadTrackerUseCase = LoadCompletedTasksByPeriodImpl(taskWithCategoryRepository)
+    private val clock = ClockFake()
+
+    private val loadTrackerUseCase =
+        LoadCompletedTasksByPeriodImpl(taskWithCategoryRepository, clock)
 
     @Test
     fun test_if_completed_tasks_are_returned_in_group() = runTest {
@@ -37,9 +36,9 @@ internal class LoadCompletedTasksByPeriodTest {
         val categoryList = listOf(category1, category2, category3)
         categoryList.forEach { categoryRepository.insertCategory(it) }
 
-        val instant = Clock.System.now()
-        val calendarIn = instant.minus(15.days).toLocalDateTime(TimeZone.currentSystemDefault())
-        val calendarOut = instant.minus(90.days).toLocalDateTime(TimeZone.currentSystemDefault())
+        val instant = clock.now()
+        val calendarIn = instant.minus(15.days)
+        val calendarOut = instant.minus(90.days)
 
         val t1 = Task(
             id = 1,
@@ -105,8 +104,8 @@ internal class LoadCompletedTasksByPeriodTest {
         val categoryList = listOf(category1, category2)
         categoryList.forEach { categoryRepository.insertCategory(it) }
 
-        val instant = Clock.System.now()
-        val calendarIn = instant.minus(15.days).toLocalDateTime(TimeZone.currentSystemDefault())
+        val instant = clock.now()
+        val calendarIn = instant.minus(15.days)
 
         val t1 = Task(
             id = 1,
@@ -152,8 +151,8 @@ internal class LoadCompletedTasksByPeriodTest {
 
     @Test
     fun test_if_completed_tasks_without_category_are_considered() = runTest {
-        val instant = Clock.System.now()
-        val calendarIn = instant.minus(10.days).toLocalDateTime(TimeZone.currentSystemDefault())
+        val instant = clock.now()
+        val calendarIn = instant.minus(10.days)
         val task = Task(id = 3, isCompleted = true, title = "Lonely", completedDate = calendarIn)
         taskRepository.insertTask(task)
 

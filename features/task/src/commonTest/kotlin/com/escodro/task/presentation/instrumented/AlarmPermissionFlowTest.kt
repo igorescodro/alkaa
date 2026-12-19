@@ -1,7 +1,6 @@
 package com.escodro.task.presentation.instrumented
 
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -19,13 +18,12 @@ import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-@OptIn(ExperimentalTestApi::class)
 internal class AlarmPermissionFlowTest : AlkaaTest() {
 
     private val permissionsController = PermissionControllerFake()
 
     private val state = AlarmSelectionState(
-        calendar = null,
+        instant = null,
         alarmInterval = null,
         permissionsController = permissionsController,
     )

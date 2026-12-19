@@ -154,7 +154,7 @@ private fun TaskDetailContent(
                 onDescriptionChange = actions.onDescriptionChange,
             )
             AlarmSelection(
-                calendar = task.dueDate,
+                instant = task.dueDate,
                 interval = task.alarmInterval,
                 onAlarmUpdate = actions.onAlarmChange,
                 onIntervalSelect = actions.onIntervalChange,

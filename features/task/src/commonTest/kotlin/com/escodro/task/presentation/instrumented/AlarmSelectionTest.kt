@@ -1,7 +1,6 @@
 package com.escodro.task.presentation.instrumented
 
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -9,7 +8,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.escodro.designsystem.theme.AlkaaThemePreview
-import com.escodro.domain.provider.DateTimeProvider
 import com.escodro.permission.api.PermissionController
 import com.escodro.resources.Res
 import com.escodro.resources.task_alarm_permission_dialog_title
@@ -20,11 +18,11 @@ import com.escodro.task.model.AlarmInterval
 import com.escodro.task.presentation.detail.alarm.AlarmSelection
 import com.escodro.task.presentation.detail.alarm.interactor.OpenAlarmScheduler
 import com.escodro.task.presentation.detail.alarm.interactor.OpenAlarmSchedulerImpl
-import com.escodro.task.presentation.fake.DateTimeProviderFake
+import com.escodro.task.presentation.fake.ClockFake
 import com.escodro.task.presentation.fake.PermissionControllerFake
 import com.escodro.test.AlkaaTest
 import com.escodro.test.annotation.IgnoreOnDesktop
-import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZoneContext
 import org.jetbrains.compose.resources.getString
 import org.koin.compose.KoinApplication
 import org.koin.core.context.stopKoin
@@ -32,14 +30,16 @@ import org.koin.dsl.koinConfiguration
 import org.koin.dsl.module
 import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.time.Clock
+import kotlin.time.Instant
 
-@OptIn(ExperimentalTestApi::class)
 internal class AlarmSelectionTest : AlkaaTest() {
 
     private val testModule = module {
         single<PermissionController> { PermissionControllerFake() }
         single<OpenAlarmScheduler> { OpenAlarmSchedulerImpl() }
-        single<DateTimeProvider> { DateTimeProviderFake() }
+        single<Clock> { ClockFake() }
+        single<TimeZoneContext> { TimeZoneContext.System }
     }
 
     @AfterTest
@@ -65,9 +65,8 @@ internal class AlarmSelectionTest : AlkaaTest() {
     @Test
     fun test_addAndRemoveAlarm() = runComposeUiTest {
         // Load the alarm section component (with a preset date to test removal)
-        val localDateTime =
-            LocalDateTime(year = 2021, month = 4, day = 15, hour = 17, minute = 0)
-        loadAlarmSelection(localDateTime, AlarmInterval.NEVER)
+        val dueDate = Instant.parse("2021-04-15T12:00:00Z")
+        loadAlarmSelection(dueDate, AlarmInterval.NEVER)
 
         // Click to remove the alarm
         val removeAlarmCd = getString(Res.string.task_detail_cd_icon_remove_alarm)
@@ -84,8 +83,8 @@ internal class AlarmSelectionTest : AlkaaTest() {
     @Test
     fun test_allAlarmIntervalsCanBeSelected() = runComposeUiTest {
         // Load the alarm section component with a preset date
-        val localDateTime = LocalDateTime(year = 2021, month = 4, day = 15, hour = 17, minute = 0)
-        loadAlarmSelection(localDateTime, AlarmInterval.NEVER)
+        val dueDate = Instant.parse("2021-04-15T12:00:00Z")
+        loadAlarmSelection(dueDate, AlarmInterval.NEVER)
 
         // Assert that when clicking in each option, it is shown as selected
         val repeatIconCd = getString(Res.string.task_detail_cd_icon_repeat_alarm)
@@ -100,9 +99,9 @@ internal class AlarmSelectionTest : AlkaaTest() {
     @Test
     fun test_alarmAlreadySetLoadsCorrectly() = runComposeUiTest {
         // Load the alarm section with preset values (2021-04-15 - 17:00:00)
-        val localDateTime = LocalDateTime(year = 2021, month = 4, day = 15, hour = 17, minute = 0)
+        val dueDate = Instant.parse("2021-04-15T12:00:00Z")
         val alarmInterval = AlarmInterval.MONTHLY
-        loadAlarmSelection(localDateTime, alarmInterval)
+        loadAlarmSelection(dueDate, alarmInterval)
 
         val alarmString = getString(alarmInterval.title)
 
@@ -136,7 +135,7 @@ internal class AlarmSelectionTest : AlkaaTest() {
             KoinApplication(configuration = koinConfiguration { modules(testModule) }) {
                 AlkaaThemePreview {
                     AlarmSelection(
-                        calendar = null,
+                        instant = null,
                         interval = AlarmInterval.NEVER,
                         onAlarmUpdate = {},
                         onIntervalSelect = {},
@@ -150,14 +149,14 @@ internal class AlarmSelectionTest : AlkaaTest() {
     }
 
     private fun ComposeUiTest.loadAlarmSelection(
-        calendar: LocalDateTime,
+        calendar: Instant,
         alarmInterval: AlarmInterval,
     ) {
         setContent {
             KoinApplication(configuration = koinConfiguration { modules(testModule) }) {
                 AlkaaThemePreview {
                     AlarmSelection(
-                        calendar = calendar,
+                        instant = calendar,
                         interval = alarmInterval,
                         onAlarmUpdate = {},
                         onIntervalSelect = {},

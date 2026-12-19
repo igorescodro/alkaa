@@ -3,13 +3,14 @@ package com.escodro.domain.usecase.alarm
 import com.escodro.domain.model.AlarmInterval
 import com.escodro.domain.model.Task
 import com.escodro.domain.usecase.fake.AlarmInteractorFake
-import com.escodro.domain.usecase.fake.DateTimeProviderFake
+import com.escodro.domain.usecase.fake.ClockFake
 import com.escodro.domain.usecase.fake.GlanceInteractorFake
 import com.escodro.domain.usecase.fake.NotificationInteractorFake
 import com.escodro.domain.usecase.fake.TaskRepositoryFake
 import com.escodro.domain.usecase.fake.UpdateAlarmFake
 import com.escodro.domain.usecase.task.implementation.AddTaskImpl
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.TimeZoneContext
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertFalse
@@ -27,12 +28,12 @@ internal class ShowAlarmTest {
 
     private val notificationInteractor = NotificationInteractorFake()
 
-    private val datetimeProvider = DateTimeProviderFake()
+    private val clock = ClockFake()
 
     private val addTaskUseCase = AddTaskImpl(taskRepository, updateAlarm, glanceInteractor)
 
     private val scheduleNextAlarmUseCase =
-        ScheduleNextAlarm(taskRepository, alarmInteractor, datetimeProvider)
+        ScheduleNextAlarm(taskRepository, alarmInteractor, clock, TimeZoneContext.System)
 
     private val showAlarmUseCase =
         ShowAlarm(taskRepository, notificationInteractor, scheduleNextAlarmUseCase)
@@ -66,7 +67,7 @@ internal class ShowAlarmTest {
 
     @Test
     fun test_if_next_alarm_is_scheduled_when_task_is_repeating() = runTest {
-        val calendar = datetimeProvider.getCurrentLocalDateTime()
+        val calendar = clock.now()
         val task = Task(
             id = 3,
             title = "should repeat",

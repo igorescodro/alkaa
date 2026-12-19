@@ -6,9 +6,9 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import androidx.core.app.AlarmManagerCompat
-import com.escodro.domain.provider.DateTimeProvider
 import logcat.LogPriority
 import logcat.logcat
+import kotlin.time.Clock
 
 /**
  * Sets a alarm using [AlarmManagerCompat] to be triggered based on the given parameter.
@@ -21,17 +21,17 @@ import logcat.logcat
  * @param triggerAtMillis time in milliseconds that the alarm should go off, using the
  * appropriate clock (depending on the alarm type).
  * @param operation action to perform when the alarm goes off
- * @param dateTimeProvider provider to get the current date and time
+ * @param clock clock to get the current instant
  * @param type type to define how the alarm will behave
  */
 @Suppress("ReturnCount")
 fun Context.setExactAlarm(
     triggerAtMillis: Long,
     operation: PendingIntent?,
-    dateTimeProvider: DateTimeProvider,
+    clock: Clock,
     type: Int = AlarmManager.RTC_WAKEUP,
 ) {
-    val currentTime = dateTimeProvider.getCurrentInstant().toEpochMilliseconds()
+    val currentTime = clock.now().toEpochMilliseconds()
     if (triggerAtMillis <= currentTime) {
         logcat(LogPriority.WARN) { "It is not possible to set alarm in the past" }
         return

@@ -7,7 +7,6 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -19,14 +18,13 @@ import androidx.compose.ui.test.waitUntilAtLeastOneExists
 import androidx.compose.ui.test.waitUntilDoesNotExist
 import androidx.compose.ui.test.waitUntilExactlyOneExists
 import androidx.test.core.app.ApplicationProvider
+import com.escodro.alkaa.fake.ClockFake
 import com.escodro.alkaa.fake.CoroutinesDebouncerFake
-import com.escodro.alkaa.fake.DateTimeProviderFake
 import com.escodro.alkaa.fake.OpenAlarmSchedulerFake
 import com.escodro.alkaa.test.afterTest
 import com.escodro.alkaa.test.platformModule
 import com.escodro.alkaa.test.uiTest
 import com.escodro.coroutines.CoroutineDebouncer
-import com.escodro.domain.provider.DateTimeProvider
 import com.escodro.domain.usecase.alarm.UpdateAlarm
 import com.escodro.local.Task
 import com.escodro.local.dao.TaskDao
@@ -41,10 +39,6 @@ import com.escodro.task.presentation.detail.alarm.interactor.OpenAlarmScheduler
 import com.escodro.task.presentation.list.CheckboxNameKey
 import com.escodro.test.AlkaaTest
 import kotlinx.coroutines.test.runTest
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
-import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.getString
 import org.koin.core.context.startKoin
 import org.koin.test.KoinTest
@@ -61,21 +55,21 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
-import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
 import com.escodro.domain.model.AlarmInterval as DomainAlarmInterval
 import com.escodro.domain.model.Task as DomainTask
 
-@OptIn(ExperimentalTestApi::class, ExperimentalTime::class)
 internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
 
     private val taskDao: TaskDao by inject()
 
     private val updateAlarm: UpdateAlarm by inject()
 
-    private val dateTimeProvider = DateTimeProviderFake()
+    private val clock = ClockFake()
 
     private val context: Context
         get() = ApplicationProvider.getApplicationContext()
@@ -94,7 +88,7 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
         startKoin { modules(platformModule + appModules) }
         declare<OpenAlarmScheduler> { OpenAlarmSchedulerFake() }
         declare<CoroutineDebouncer> { CoroutinesDebouncerFake() }
-        declare<DateTimeProvider> { dateTimeProvider }
+        declare<Clock> { clock }
 
         shadowNotificationManager.setNotificationsEnabled(true)
 
@@ -127,7 +121,7 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
         assertEquals(expected = ALARM_ACTION, actual = savedIntent.action)
         assertTrue(
             scheduledAlarm.getTriggerAtMs() >
-                dateTimeProvider.getCurrentInstant().toEpochMilliseconds(),
+                clock.now().toEpochMilliseconds(),
         )
     }
 
@@ -149,9 +143,7 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
 
     @Test
     fun past_alarm_is_not_scheduled_in_alarm_manager() = uiTest {
-        val pastTime = dateTimeProvider.getCurrentInstant()
-            .minus(1.hours)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+        val pastTime = clock.now().minus(1.hours)
         insertTaskWithAlarm(id = 101L, title = "Past task", dueDate = pastTime)
 
         ShadowLooper.idleMainLooper()
@@ -163,7 +155,7 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
     fun trigger_non_repeating_alarm_posts_notification_with_snooze_and_done_actions() = uiTest {
         val taskId = 201L
         val taskName = "Buy coffee beans"
-        val dueDate = futureLocalDateTime(hours = 2)
+        val dueDate = futureInstant(hours = 2)
         insertTaskWithAlarm(id = taskId, title = taskName, dueDate = dueDate)
 
         waitUntilCondition { shadowAlarmManager.scheduledAlarms.size == 1 }
@@ -204,7 +196,7 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
     fun trigger_repeating_alarm_posts_snooze_only_notification_and_schedules_next_alarm() = uiTest {
         val taskId = 202L
         val taskName = "Daily standup"
-        val dueDate = futureLocalDateTime(hours = 1)
+        val dueDate = futureInstant(hours = 1)
         insertTaskWithAlarm(
             id = taskId,
             title = taskName,
@@ -225,7 +217,6 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
         assertEquals(expected = expectedSnooze, actual = notification.actions.single().title)
 
         val expectedNextTrigger = dueDate
-            .toInstant(TimeZone.currentSystemDefault())
             .plus(1.days)
             .toEpochMilliseconds()
 
@@ -242,7 +233,7 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
     fun complete_task_via_notification_done_action_updates_db_ui_and_dismisses() = uiTest {
         val taskId = 203L
         val taskName = "Complete from notification"
-        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureLocalDateTime(hours = 2))
+        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureInstant(hours = 2))
 
         waitUntilAtLeastOneExists(hasText(taskName))
         waitUntilCondition { shadowAlarmManager.scheduledAlarms.size == 1 }
@@ -267,7 +258,7 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
     fun snooze_task_via_notification_dismisses_and_reschedules_for_15_minutes() = uiTest {
         val taskId = 204L
         val taskName = "Snooze me"
-        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureLocalDateTime(hours = 2))
+        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureInstant(hours = 2))
 
         waitUntilCondition { shadowAlarmManager.scheduledAlarms.size == 1 }
 
@@ -279,7 +270,7 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
         context.sendBroadcast(snoozeIntent)
         ShadowLooper.idleMainLooper()
 
-        val expectedSnoozeTime = dateTimeProvider.getCurrentInstant()
+        val expectedSnoozeTime = clock.now()
             .plus(15.minutes)
             .toEpochMilliseconds()
 
@@ -301,7 +292,7 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
         val task = insertTaskWithAlarm(
             id = taskId,
             title = taskName,
-            dueDate = futureLocalDateTime(hours = 2),
+            dueDate = futureInstant(hours = 2),
         )
         waitUntilCondition { shadowAlarmManager.scheduledAlarms.size == 1 }
 
@@ -319,7 +310,7 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
         val taskId = 206L
         val taskName = "Muted notification"
         shadowNotificationManager.setNotificationsEnabled(false)
-        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureLocalDateTime(hours = 2))
+        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureInstant(hours = 2))
 
         waitUntilCondition { shadowAlarmManager.scheduledAlarms.size == 1 }
 
@@ -336,12 +327,12 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
         insertTaskWithAlarm(
             id = firstTaskId,
             title = "First concurrent task",
-            dueDate = futureLocalDateTime(hours = 1),
+            dueDate = futureInstant(hours = 1),
         )
         insertTaskWithAlarm(
             id = secondTaskId,
             title = "Second concurrent task",
-            dueDate = futureLocalDateTime(hours = 2),
+            dueDate = futureInstant(hours = 2),
         )
         waitUntilCondition { shadowAlarmManager.scheduledAlarms.size == 2 }
 
@@ -391,7 +382,7 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
     fun complete_task_from_list_cancels_alarm_and_dismisses_active_notification() = uiTest {
         val taskId = 207L
         val taskName = "Complete from list"
-        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureLocalDateTime(hours = 2))
+        insertTaskWithAlarm(id = taskId, title = taskName, dueDate = futureInstant(hours = 2))
 
         waitUntilAtLeastOneExists(hasText(taskName))
         waitUntilCondition { shadowAlarmManager.scheduledAlarms.size == 1 }
@@ -410,10 +401,8 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
 
     @Test
     fun boot_completed_and_exact_alarm_permission_broadcasts_reschedule_eligible_alarms() = uiTest {
-        val futureDate = futureLocalDateTime(hours = 3)
-        val pastDate = dateTimeProvider.getCurrentInstant()
-            .minus(2.hours)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+        val futureDate = futureInstant(hours = 3)
+        val pastDate = clock.now().minus(2.hours)
 
         val futureTask = createTask(id = 401L, title = "Future task", dueDate = futureDate)
         val missedRepeatingTask = createTask(
@@ -460,7 +449,7 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
     private suspend fun insertTaskWithAlarm(
         id: Long,
         title: String,
-        dueDate: LocalDateTime,
+        dueDate: Instant,
         alarmInterval: AlarmInterval? = null,
     ): Task {
         val task = createTask(
@@ -485,7 +474,7 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
     private fun createTask(
         id: Long,
         title: String,
-        dueDate: LocalDateTime?,
+        dueDate: Instant?,
         isCompleted: Boolean = false,
         alarmInterval: AlarmInterval? = null,
     ): Task = Task(
@@ -501,10 +490,8 @@ internal class AndroidNotificationFlowTest : AlkaaTest(), KoinTest {
         task_alarm_interval = alarmInterval,
     )
 
-    private fun futureLocalDateTime(hours: Int): LocalDateTime =
-        dateTimeProvider.getCurrentInstant()
-            .plus(hours.hours)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+    private fun futureInstant(hours: Int): Instant =
+        clock.now().plus(hours.hours)
 
     private fun triggerScheduledAlarm(taskId: Long) {
         val alarm = shadowAlarmManager.scheduledAlarms.first {

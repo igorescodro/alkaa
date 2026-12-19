@@ -1,6 +1,6 @@
 import com.escodro.local.model.AlarmInterval;
 import kotlin.Boolean;
-import kotlinx.datetime.LocalDateTime;
+import kotlin.time.Instant;
 
 CREATE TABLE IF NOT EXISTS Task (
 `task_id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -8,9 +8,9 @@ CREATE TABLE IF NOT EXISTS Task (
 `task_title` TEXT NOT NULL,
 `task_description` TEXT,
 `task_category_id` INTEGER,
-`task_due_date` INTEGER AS LocalDateTime,
-`task_creation_date` INTEGER AS LocalDateTime,
-`task_completed_date` INTEGER AS LocalDateTime,
+`task_due_date` INTEGER AS Instant,
+`task_creation_date` INTEGER AS Instant,
+`task_completed_date` INTEGER AS Instant,
 `task_is_repeating` INTEGER AS Boolean NOT NULL,
 `task_alarm_interval` INTEGER AS AlarmInterval,
 FOREIGN KEY(`task_category_id`) REFERENCES `Category`(`category_id`) ON UPDATE NO ACTION ON DELETE CASCADE

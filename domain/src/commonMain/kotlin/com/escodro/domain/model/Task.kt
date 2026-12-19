@@ -1,6 +1,6 @@
 package com.escodro.domain.model
 
-import kotlinx.datetime.LocalDateTime
+import kotlin.time.Instant
 
 /**
  * Data class to represent a Task.
@@ -22,9 +22,9 @@ data class Task(
     val title: String,
     val description: String? = null,
     val categoryId: Long? = null,
-    val dueDate: LocalDateTime? = null,
-    val creationDate: LocalDateTime? = null,
-    val completedDate: LocalDateTime? = null,
+    val dueDate: Instant? = null,
+    val creationDate: Instant? = null,
+    val completedDate: Instant? = null,
     val isRepeating: Boolean = false,
     val alarmInterval: AlarmInterval? = null,
 )

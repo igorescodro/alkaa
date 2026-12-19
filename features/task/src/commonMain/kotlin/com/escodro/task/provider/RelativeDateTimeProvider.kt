@@ -1,6 +1,6 @@
 package com.escodro.task.provider
 
-import kotlinx.datetime.LocalDateTime
+import kotlin.time.Instant
 
 /**
  * Provides the relative date time string using the platform implementation.
@@ -8,11 +8,11 @@ import kotlinx.datetime.LocalDateTime
 internal interface RelativeDateTimeProvider {
 
     /**
-     * Converts the [dateTime] to a relative date time string.
+     * Converts the [instant] to a relative date time string.
      *
-     * @param dateTime the date time to be converted
+     * @param instant the date time to be converted
      *
      * @return the relative date time string
      */
-    fun toRelativeDateTimeString(dateTime: LocalDateTime): String
+    fun toRelativeDateTimeString(instant: Instant): String
 }

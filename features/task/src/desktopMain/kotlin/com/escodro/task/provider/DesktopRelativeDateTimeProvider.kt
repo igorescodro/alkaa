@@ -9,20 +9,20 @@ import com.escodro.resources.relative_date_time_one_hour
 import com.escodro.resources.relative_date_time_one_minute
 import com.escodro.resources.relative_date_time_yesterday
 import kotlinx.coroutines.runBlocking
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.getString
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
 
-@OptIn(ExperimentalTime::class)
-internal class DesktopRelativeDateTimeProvider : RelativeDateTimeProvider {
+internal class DesktopRelativeDateTimeProvider(
+    private val clock: Clock,
+    private val timeZoneContext: TimeZoneContext,
+) : RelativeDateTimeProvider {
 
-    override fun toRelativeDateTimeString(dateTime: LocalDateTime): String {
-        val currentTime = Clock.System.now()
-        val targetInstant = dateTime.toInstant(TimeZone.currentSystemDefault())
-        val duration = currentTime - targetInstant
+    override fun toRelativeDateTimeString(instant: Instant): String {
+        val currentTime = clock.now()
+        val duration = currentTime - instant
 
         return runBlocking {
             when {
@@ -55,7 +55,7 @@ internal class DesktopRelativeDateTimeProvider : RelativeDateTimeProvider {
                 }
 
                 else -> {
-                    dateTime.toString()
+                    instant.toLocalDateTime(timeZoneContext.currentTimeZone()).toString()
                 }
             }
         }

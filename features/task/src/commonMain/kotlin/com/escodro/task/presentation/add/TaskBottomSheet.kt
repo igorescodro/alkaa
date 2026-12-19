@@ -40,13 +40,8 @@ import com.escodro.task.presentation.detail.alarm.AlarmSelection
 import com.escodro.task.presentation.detail.main.CategoryId
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
-import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -119,9 +114,9 @@ internal fun AddTaskBottomSheetContent(
         )
 
         AlarmSelection(
-            calendar = getLocalDateTimeFromEpoch(taskDueDate),
+            instant = getInstantFromEpoch(taskDueDate),
             interval = alarmInterval,
-            onAlarmUpdate = { dateTime -> taskDueDate = getEpochFromLocalDateTime(dateTime) },
+            onAlarmUpdate = { dateTime -> taskDueDate = getEpochFromInstant(dateTime) },
             onIntervalSelect = { interval -> alarmInterval = interval },
             hasExactAlarmPermission = { alarmPermission.hasExactAlarmPermission() },
             openExactAlarmPermissionScreen = { alarmPermission.openExactAlarmPermissionScreen() },
@@ -137,7 +132,7 @@ internal fun AddTaskBottomSheetContent(
                 addTaskViewModel.addTask(
                     title = taskInputText,
                     categoryId = currentCategory,
-                    dueDate = getLocalDateTimeFromEpoch(taskDueDate),
+                    dueDate = getInstantFromEpoch(taskDueDate),
                     alarmInterval = alarmInterval,
                 )
                 taskInputText = ""
@@ -152,14 +147,10 @@ internal fun AddTaskBottomSheetContent(
     }
 }
 
-@OptIn(ExperimentalTime::class)
-private fun getLocalDateTimeFromEpoch(epoch: Long?): LocalDateTime? = epoch?.let {
-    Instant.fromEpochMilliseconds(it).toLocalDateTime(TimeZone.currentSystemDefault())
+private fun getInstantFromEpoch(epoch: Long?): Instant? = epoch?.let {
+    Instant.fromEpochMilliseconds(it)
 }
 
-@OptIn(ExperimentalTime::class)
-private fun getEpochFromLocalDateTime(dateTime: LocalDateTime?): Long? = dateTime?.let {
-    dateTime.toInstant(TimeZone.currentSystemDefault()).toEpochMilliseconds()
-}
+private fun getEpochFromInstant(dateTime: Instant?): Long? = dateTime?.toEpochMilliseconds()
 
 private const val FocusDelay = 500L

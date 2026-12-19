@@ -1,6 +1,6 @@
 package com.escodro.alarm.model
 
-import kotlinx.datetime.LocalDateTime
+import kotlin.time.Instant
 
 /**
  * Data class to represent a View Task.
@@ -13,6 +13,6 @@ import kotlinx.datetime.LocalDateTime
 data class Task(
     val id: Long,
     val title: String,
-    val dueDate: LocalDateTime?,
+    val dueDate: Instant?,
     val isCompleted: Boolean,
 )

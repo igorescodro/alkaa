@@ -1,10 +1,7 @@
-@file:OptIn(ExperimentalTestApi::class)
-
 package com.escodro.alkaa
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText

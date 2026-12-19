@@ -8,25 +8,22 @@ import com.escodro.domain.model.AlarmInterval.MONTHLY
 import com.escodro.domain.model.AlarmInterval.WEEKLY
 import com.escodro.domain.model.AlarmInterval.YEARLY
 import com.escodro.domain.model.Task
-import com.escodro.domain.provider.DateTimeProvider
 import com.escodro.domain.repository.TaskRepository
 import kotlinx.datetime.DateTimePeriod
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.plus
-import kotlinx.datetime.toInstant
-import kotlinx.datetime.toLocalDateTime
 import mu.KotlinLogging
-import kotlin.time.ExperimentalTime
+import kotlin.time.Clock
 import kotlin.time.Instant
 
 /**
  * Schedules the next alarm entry or the missing ones in a repeating alarm.
  */
-@OptIn(ExperimentalTime::class)
 class ScheduleNextAlarm(
     private val taskRepository: TaskRepository,
     private val alarmInteractor: AlarmInteractor,
-    private val dateTimeProvider: DateTimeProvider,
+    private val clock: Clock,
+    private val timeZoneContext: TimeZoneContext,
 ) {
 
     private val logger = KotlinLogging.logger {}
@@ -38,17 +35,15 @@ class ScheduleNextAlarm(
      */
     suspend operator fun invoke(task: Task) {
         require(task.isRepeating) { "Task is not repeating" }
-        requireNotNull(task.dueDate) { "Task has no due date" }
-        requireNotNull(task.alarmInterval) { "Task has no alarm interval" }
+        var taskTime = requireNotNull(task.dueDate) { "Task has no due date" }
+        val alarmInterval = requireNotNull(task.alarmInterval) { "Task has no alarm interval" }
 
-        val currentTime = dateTimeProvider.getCurrentInstant()
-        var taskTime = task.dueDate.toInstant(TimeZone.currentSystemDefault())
+        val currentTime = clock.now()
         do {
-            taskTime = updatedAlarmTime(taskTime, task.alarmInterval)
+            taskTime = updatedAlarmTime(taskTime, alarmInterval)
         } while (currentTime > taskTime)
 
-        val updatedTask =
-            task.copy(dueDate = taskTime.toLocalDateTime(TimeZone.currentSystemDefault()))
+        val updatedTask = task.copy(dueDate = taskTime)
 
         taskRepository.updateTask(updatedTask)
         alarmInteractor.schedule(updatedTask, taskTime.toEpochMilliseconds())
@@ -56,7 +51,7 @@ class ScheduleNextAlarm(
     }
 
     private fun updatedAlarmTime(instant: Instant, alarmInterval: AlarmInterval): Instant {
-        val timeZone = TimeZone.currentSystemDefault()
+        val timeZone = timeZoneContext.currentTimeZone()
         val period = when (alarmInterval) {
             HOURLY -> DateTimePeriod(hours = 1)
             DAILY -> DateTimePeriod(days = 1)

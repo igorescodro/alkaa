@@ -1,7 +1,6 @@
 package com.escodro.alkaa
 
 import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -32,7 +31,6 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class)
 internal class HomeScreenTest : AlkaaTest(), KoinTest {
 
     private val taskDao: TaskDao by inject()

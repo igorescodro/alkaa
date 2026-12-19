@@ -14,45 +14,47 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.escodro.domain.provider.DateTimeProvider
 import com.escodro.resources.Res
 import com.escodro.resources.dialog_picker_confirm
 import com.escodro.resources.dialog_picker_next
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
+import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 /**
  * Composable to show a date and time picker.
  *
- * @param initialDateTime a pre-existing value set by user
+ * @param initialInstant a pre-existing value set by user
  * @param isDialogOpen if the dialog should be open
  * @param onCloseDialog callback called when the dialog is closed
  * @param onDateChange callback called when the date is changed
- * @param dateTimeProvider provider to get the current date and time
+ * @param clock clock to get the current instant
+ * @param timeZoneContext context to get the current time zone
  */
-@Suppress("LongMethod")
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalTime::class)
+@Suppress("LongMethod", "LongParameterList")
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DateTimerPicker(
-    initialDateTime: LocalDateTime?,
+    initialInstant: Instant?,
     isDialogOpen: Boolean,
     onCloseDialog: () -> Unit,
-    onDateChange: (LocalDateTime) -> Unit,
-    dateTimeProvider: DateTimeProvider = koinInject(),
+    onDateChange: (Instant) -> Unit,
+    clock: Clock = koinInject(),
+    timeZoneContext: TimeZoneContext = koinInject(),
 ) {
-    val now: Instant = dateTimeProvider.getCurrentInstant()
-    val displayTime: LocalDateTime = initialDateTime ?: now
-        .plus(duration = 1.days)
-        .toLocalDateTime(TimeZone.currentSystemDefault())
+    val timeZone = timeZoneContext.currentTimeZone()
+    val displayTime: LocalDateTime = (initialInstant ?: clock.now().plus(duration = 1.days))
+        .toLocalDateTime(timeZone)
 
-    val initialSelectedDate = displayTime.toInstant(TimeZone.currentSystemDefault())
+    val initialSelectedDate = displayTime.toInstant(TimeZone.UTC)
     val datePickerState = rememberDatePickerState(
         initialSelectedDateMillis = initialSelectedDate.toEpochMilliseconds(),
     )
@@ -78,7 +80,7 @@ fun DateTimerPicker(
             hour = timePickerState.hour,
             minute = timePickerState.minute,
         )
-        onDateChange(localDateTime)
+        onDateChange(localDateTime.toInstant(timeZone, TransitionHandler.USE_OFFSET_BEFORE))
         onCloseDialog()
     }
 

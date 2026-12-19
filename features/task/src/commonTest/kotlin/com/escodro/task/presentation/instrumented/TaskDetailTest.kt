@@ -1,13 +1,11 @@
 package com.escodro.task.presentation.instrumented
 
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.escodro.categoryapi.presentation.CategoryState
 import com.escodro.designsystem.theme.AlkaaThemePreview
-import com.escodro.domain.provider.DateTimeProvider
 import com.escodro.permission.api.PermissionController
 import com.escodro.resources.Res
 import com.escodro.resources.task_detail_cd_error
@@ -17,11 +15,12 @@ import com.escodro.task.presentation.detail.TaskDetailActions
 import com.escodro.task.presentation.detail.alarm.interactor.OpenAlarmScheduler
 import com.escodro.task.presentation.detail.main.TaskDetailRouter
 import com.escodro.task.presentation.detail.main.TaskDetailState
-import com.escodro.task.presentation.fake.DateTimeProviderFake
+import com.escodro.task.presentation.fake.ClockFake
 import com.escodro.task.presentation.fake.OpenAlarmSchedulerFake
 import com.escodro.task.presentation.fake.PermissionControllerFake
 import com.escodro.test.AlkaaTest
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.datetime.TimeZoneContext
 import org.jetbrains.compose.resources.getString
 import org.koin.compose.KoinApplication
 import org.koin.core.context.stopKoin
@@ -29,14 +28,15 @@ import org.koin.dsl.koinConfiguration
 import org.koin.dsl.module
 import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.time.Clock
 
-@OptIn(ExperimentalTestApi::class)
 internal class TaskDetailTest : AlkaaTest() {
 
     private val testModule = module {
         single<PermissionController> { PermissionControllerFake() }
         single<OpenAlarmScheduler> { OpenAlarmSchedulerFake() }
-        single<DateTimeProvider> { DateTimeProviderFake() }
+        single<Clock> { ClockFake() }
+        single<TimeZoneContext> { TimeZoneContext.System }
     }
 
     @AfterTest

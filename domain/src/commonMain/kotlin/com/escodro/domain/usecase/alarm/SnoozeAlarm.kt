@@ -2,20 +2,18 @@ package com.escodro.domain.usecase.alarm
 
 import com.escodro.domain.interactor.AlarmInteractor
 import com.escodro.domain.interactor.NotificationInteractor
-import com.escodro.domain.provider.DateTimeProvider
 import com.escodro.domain.usecase.task.LoadTask
 import mu.KotlinLogging
+import kotlin.time.Clock
 import kotlin.time.Duration.Companion.minutes
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 /**
  * Use case to snooze a task from the database.
  */
-@OptIn(ExperimentalTime::class)
 class SnoozeAlarm(
     private val loadTask: LoadTask,
-    private val dateTimeProvider: DateTimeProvider,
+    private val clock: Clock,
     private val notificationInteractor: NotificationInteractor,
     private val alarmInteractor: AlarmInteractor,
 ) {
@@ -34,7 +32,7 @@ class SnoozeAlarm(
         require(minutes > 0) { "The delay minutes must be positive" }
         val task = loadTask(taskId = taskId) ?: return
 
-        val snoozedTime = getSnoozedTask(dateTimeProvider.getCurrentInstant(), minutes)
+        val snoozedTime = getSnoozedTask(clock.now(), minutes)
         alarmInteractor.schedule(task, snoozedTime)
         notificationInteractor.dismiss(task)
         logger.debug { "Task snoozed in $minutes minutes" }

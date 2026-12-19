@@ -2,20 +2,16 @@ package com.escodro.domain.usecase.alarm
 
 import com.escodro.domain.model.Task
 import com.escodro.domain.usecase.fake.AlarmInteractorFake
-import com.escodro.domain.usecase.fake.DateTimeProviderFake
+import com.escodro.domain.usecase.fake.ClockFake
 import com.escodro.domain.usecase.fake.NotificationInteractorFake
 import com.escodro.domain.usecase.fake.TaskRepositoryFake
 import com.escodro.domain.usecase.task.implementation.LoadTaskImpl
 import kotlinx.coroutines.test.runTest
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
-import kotlinx.datetime.toLocalDateTime
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.time.Duration.Companion.minutes
-import kotlin.time.ExperimentalTime
 
 internal class SnoozeAlarmTest {
 
@@ -23,7 +19,7 @@ internal class SnoozeAlarmTest {
 
     private val loadTask = LoadTaskImpl(taskRepository = taskRepository)
 
-    private val calendarProvider = DateTimeProviderFake()
+    private val clock = ClockFake()
 
     private val notificationInteractor = NotificationInteractorFake()
 
@@ -31,7 +27,7 @@ internal class SnoozeAlarmTest {
 
     private val snoozeAlarmUseCase = SnoozeAlarm(
         loadTask = loadTask,
-        dateTimeProvider = calendarProvider,
+        clock = clock,
         notificationInteractor = notificationInteractor,
         alarmInteractor = alarmInteractor,
     )
@@ -45,20 +41,14 @@ internal class SnoozeAlarmTest {
         taskRepository.insertTask(baseTask)
     }
 
-    @OptIn(ExperimentalTime::class)
     @Test
     fun test_if_task_is_snoozed() = runTest {
         val snoozeTime = 15
 
         snoozeAlarmUseCase(baseTask.id, snoozeTime)
 
-        val calendarAssert = calendarProvider
-            .getCurrentInstant()
-            .plus(snoozeTime.minutes)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
-
         val result = alarmInteractor.getAlarmTime(baseTask.id)
-        val assert = calendarAssert.toInstant(TimeZone.currentSystemDefault()).toEpochMilliseconds()
+        val assert = clock.now().plus(snoozeTime.minutes).toEpochMilliseconds()
         assertEquals(expected = assert, actual = result)
     }
 

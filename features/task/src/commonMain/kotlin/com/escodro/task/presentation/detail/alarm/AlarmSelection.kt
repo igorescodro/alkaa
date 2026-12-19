@@ -15,9 +15,9 @@ import com.escodro.resources.task_detail_cd_icon_alarm
 import com.escodro.task.model.AlarmInterval
 import com.escodro.task.presentation.detail.TaskDetailSectionContent
 import com.escodro.task.presentation.detail.alarm.interactor.OpenAlarmScheduler
-import kotlinx.datetime.LocalDateTime
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
+import kotlin.time.Instant
 
 /**
  * Render the Alarm Section, including the alarm set and the alarm interval.
@@ -25,9 +25,9 @@ import org.koin.compose.koinInject
 @Suppress("LongParameterList", "NewApi")
 @Composable
 internal fun AlarmSelection(
-    calendar: LocalDateTime?,
+    instant: Instant?,
     interval: AlarmInterval?,
-    onAlarmUpdate: (LocalDateTime?) -> Unit,
+    onAlarmUpdate: (Instant?) -> Unit,
     onIntervalSelect: (AlarmInterval) -> Unit,
     hasExactAlarmPermission: () -> Boolean,
     openExactAlarmPermissionScreen: () -> Unit,
@@ -36,14 +36,14 @@ internal fun AlarmSelection(
 ) {
     val alarmSelectionState =
         rememberAlarmSelectionState(
-            calendar = calendar,
+            instant = instant,
             alarmInterval = interval,
             permissionsController = permissionsController,
         )
 
     // Date Time Picker dialog
     DateTimerPicker(
-        initialDateTime = alarmSelectionState.date,
+        initialInstant = alarmSelectionState.date,
         isDialogOpen = alarmSelectionState.isDateTimePickerDialogOpen,
         onCloseDialog = { alarmSelectionState.isDateTimePickerDialogOpen = false },
         onDateChange = { dateTime ->
@@ -86,7 +86,7 @@ internal fun AlarmSelection(
 internal fun AlarmSelectionContent(
     alarmSelectionState: AlarmSelectionState,
     hasExactAlarmPermission: () -> Boolean,
-    onAlarmUpdate: (LocalDateTime?) -> Unit,
+    onAlarmUpdate: (Instant?) -> Unit,
     onIntervalSelect: (AlarmInterval) -> Unit,
     openAlarmScheduler: OpenAlarmScheduler = koinInject(), // iOS instrumented tests
 ) {
@@ -106,7 +106,7 @@ internal fun AlarmSelectionContent(
             contentDescription = stringResource(Res.string.task_detail_cd_icon_alarm),
         ) {
             AlarmInfo(
-                date = alarmSelectionState.date,
+                instant = alarmSelectionState.date,
                 onRemoveDate = {
                     alarmSelectionState.date = null
                     onAlarmUpdate(null)
@@ -114,7 +114,7 @@ internal fun AlarmSelectionContent(
             )
         }
         AlarmIntervalSelection(
-            date = alarmSelectionState.date,
+            instant = alarmSelectionState.date,
             alarmInterval = alarmSelectionState.alarmInterval,
             onIntervalSelect = { interval ->
                 alarmSelectionState.alarmInterval = interval

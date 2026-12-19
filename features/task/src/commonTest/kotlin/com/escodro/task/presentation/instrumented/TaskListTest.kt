@@ -3,7 +3,6 @@ package com.escodro.task.presentation.instrumented
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -25,7 +24,6 @@ import kotlinx.collections.immutable.toImmutableList
 import org.jetbrains.compose.resources.getString
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class)
 internal class TaskListTest : AlkaaTest() {
 
     @Test

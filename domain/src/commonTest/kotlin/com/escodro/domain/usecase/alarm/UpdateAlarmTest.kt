@@ -7,15 +7,11 @@ import com.escodro.domain.usecase.fake.CancelAlarmFake
 import com.escodro.domain.usecase.fake.ScheduleAlarmFake
 import com.escodro.domain.usecase.fake.UpdateTaskAsRepeatingFake
 import kotlinx.coroutines.test.runTest
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
 internal class UpdateAlarmTest {
 
     private val scheduleAlarm = ScheduleAlarmFake()
@@ -34,7 +30,7 @@ internal class UpdateAlarmTest {
     fun `test if alarm is set`() = runTest {
         // Given the alarm to be set
         val taskId = 123L
-        val alarm = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+        val alarm = Clock.System.now()
         val task = TaskFactory.createTask().copy(id = taskId, dueDate = alarm)
 
         // When the function to set the alarm is called
@@ -80,7 +76,7 @@ internal class UpdateAlarmTest {
     fun `test if alarm and interval are set`() = runTest {
         // Given the alarm and interval to be set
         val taskId = 123L
-        val alarm = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+        val alarm = Clock.System.now()
         val alarmInterval = AlarmInterval.WEEKLY
         val task = TaskFactory
             .createTask()

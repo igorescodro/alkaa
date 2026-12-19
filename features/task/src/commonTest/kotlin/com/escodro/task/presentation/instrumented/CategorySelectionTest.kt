@@ -2,7 +2,6 @@ package com.escodro.task.presentation.instrumented
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onNodeWithText
@@ -21,7 +20,6 @@ import kotlinx.collections.immutable.toImmutableList
 import org.jetbrains.compose.resources.getString
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class)
 internal class CategorySelectionTest : AlkaaTest() {
 
     @Test

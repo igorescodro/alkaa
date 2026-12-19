@@ -7,11 +7,11 @@ import com.escodro.task.presentation.detail.main.CategoryId
 import com.escodro.task.presentation.fake.AddTaskFake
 import com.escodro.test.rule.CoroutinesTestDispatcher
 import com.escodro.test.rule.CoroutinesTestDispatcherImpl
-import kotlinx.datetime.LocalDateTime
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.time.Instant
 
 internal class AddTaskViewModelTest : CoroutinesTestDispatcher by CoroutinesTestDispatcherImpl() {
 
@@ -61,7 +61,7 @@ internal class AddTaskViewModelTest : CoroutinesTestDispatcher by CoroutinesTest
     @Test
     fun `test if due date is created in the task`() {
         val taskTitle = "Voulez-vous?"
-        val dueDate = LocalDateTime(year = 2022, month = 1, day = 1, hour = 12, minute = 0)
+        val dueDate = Instant.parse("2022-01-01T12:00:00Z")
 
         viewModel.addTask(
             title = taskTitle,

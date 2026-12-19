@@ -8,7 +8,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.escodro.appstate.AlkaaAppState
 import com.escodro.appstate.rememberAlkaaAppState
+import com.escodro.designsystem.kuvio.theme.KuvioTheme
 import com.escodro.designsystem.theme.AlkaaTheme
+import com.escodro.home.kuvio.featuregate.KuvioFeatureGate
+import com.escodro.home.kuvio.presentation.HomeScreenV2
 import com.escodro.home.presentation.Home
 import com.escodro.shared.model.AppThemeOptions
 import org.koin.compose.koinInject
@@ -18,11 +21,20 @@ fun AlkaaMultiplatformApp(
     modifier: Modifier = Modifier,
     appState: AlkaaAppState = rememberAlkaaAppState(),
 ) {
-    AlkaaTheme(isDarkTheme = rememberIsDarkTheme()) {
-        Home(
-            appState = appState,
-            modifier = modifier,
-        )
+    if (KuvioFeatureGate.IS_ENABLED) {
+        KuvioTheme(isDarkTheme = rememberIsDarkTheme()) {
+            HomeScreenV2(
+                appState = appState,
+                modifier = modifier,
+            )
+        }
+    } else {
+        AlkaaTheme(isDarkTheme = rememberIsDarkTheme()) {
+            Home(
+                appState = appState,
+                modifier = modifier,
+            )
+        }
     }
 }
 

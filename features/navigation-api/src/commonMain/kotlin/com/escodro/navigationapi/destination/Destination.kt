@@ -25,6 +25,19 @@ val TopLevelDestinations: Set<TopLevel> = setOf(
     HomeDestination.Preferences,
 )
 
+val TopLevelDestinationsCompact: Set<TopLevel> = setOf(
+    HomeDestination.TaskList,
+    HomeDestination.Search,
+    HomeDestination.Preferences,
+)
+
+val TopLevelDestinationsExpanded: Set<TopLevel> = setOf(
+    HomeDestination.TaskList,
+    HomeDestination.CategoryList,
+    HomeDestination.Search,
+    HomeDestination.Preferences,
+)
+
 /**
  * All destinations that should show the top app bar.
  */

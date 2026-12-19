@@ -35,3 +35,5 @@
 -dontwarn androidx.test.platform.app.InstrumentationRegistry
 
 -dontwarn com.google.auto.service.AutoService
+
+-dontwarn java.time.zone.ZoneRulesProvider

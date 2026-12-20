@@ -22,7 +22,9 @@ import com.escodro.domain.usecase.category.implementation.DeleteCategoryImpl
 import com.escodro.domain.usecase.category.implementation.LoadAllCategoriesImpl
 import com.escodro.domain.usecase.category.implementation.LoadCategoryImpl
 import com.escodro.domain.usecase.category.implementation.UpdateCategoryImpl
+import com.escodro.domain.usecase.overview.GetOverviewCategorySection
 import com.escodro.domain.usecase.overview.GetOverviewHeader
+import com.escodro.domain.usecase.overview.implementation.GetOverviewCategorySectionImpl
 import com.escodro.domain.usecase.overview.implementation.GetOverviewHeaderImpl
 import com.escodro.domain.usecase.preferences.LoadAppTheme
 import com.escodro.domain.usecase.preferences.UpdateAppTheme
@@ -122,6 +124,7 @@ val domainModule = module {
 
     // Overview Use Cases
     factoryOf(::GetOverviewHeaderImpl) bind GetOverviewHeader::class
+    factoryOf(::GetOverviewCategorySectionImpl) bind GetOverviewCategorySection::class
 
     // Preferences Use Cases
     factoryOf(::UpdateAppTheme)

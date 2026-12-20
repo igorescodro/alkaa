@@ -1,5 +1,6 @@
 package com.escodro.domain.usecase.overview.implementation
 
+import com.escodro.domain.extension.isToday
 import com.escodro.domain.model.GreetingPeriod
 import com.escodro.domain.model.OverviewHeader
 import com.escodro.domain.model.TaskWithCategory
@@ -7,14 +8,11 @@ import com.escodro.domain.repository.TaskWithCategoryRepository
 import com.escodro.domain.usecase.overview.GetOverviewHeader
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
-import kotlinx.datetime.TimeZone
 import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
-import kotlin.time.Instant
 
 internal class GetOverviewHeaderImpl(
     private val taskWithCategoryRepository: TaskWithCategoryRepository,
@@ -57,12 +55,6 @@ internal class GetOverviewHeaderImpl(
                 timeZone = timeZoneContext.currentTimeZone(),
             ) && task.isCompleted
         }
-
-    private fun Instant?.isToday(
-        currentDate: LocalDate,
-        timeZone: TimeZone,
-    ): Boolean =
-        this?.run { toLocalDateTime(timeZone).date } == currentDate
 
     private fun getCurrentLocalDateTime(): LocalDateTime {
         val timeZone = timeZoneContext.currentTimeZone()

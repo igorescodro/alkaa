@@ -22,6 +22,8 @@ import com.escodro.domain.usecase.category.implementation.DeleteCategoryImpl
 import com.escodro.domain.usecase.category.implementation.LoadAllCategoriesImpl
 import com.escodro.domain.usecase.category.implementation.LoadCategoryImpl
 import com.escodro.domain.usecase.category.implementation.UpdateCategoryImpl
+import com.escodro.domain.usecase.overview.GetOverviewHeader
+import com.escodro.domain.usecase.overview.implementation.GetOverviewHeaderImpl
 import com.escodro.domain.usecase.preferences.LoadAppTheme
 import com.escodro.domain.usecase.preferences.UpdateAppTheme
 import com.escodro.domain.usecase.search.SearchTasksByName
@@ -117,6 +119,9 @@ val domainModule = module {
 
     // Tracker Use Cases
     factoryOf(::LoadCompletedTasksByPeriodImpl) bind LoadCompletedTasksByPeriod::class
+
+    // Overview Use Cases
+    factoryOf(::GetOverviewHeaderImpl) bind GetOverviewHeader::class
 
     // Preferences Use Cases
     factoryOf(::UpdateAppTheme)

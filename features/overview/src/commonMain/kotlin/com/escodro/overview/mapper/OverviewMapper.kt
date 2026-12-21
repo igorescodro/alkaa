@@ -10,6 +10,7 @@ import com.escodro.domain.model.OverviewCategory
 import com.escodro.domain.model.OverviewHeader
 import com.escodro.domain.model.TaskWithCategory
 import com.escodro.overview.presentation.OverviewData
+import com.escodro.overview.provider.OverviewDateProvider
 import com.escodro.resources.Res
 import com.escodro.resources.overview_greeting_afternoon_good
 import com.escodro.resources.overview_greeting_afternoon_halfway
@@ -28,7 +29,10 @@ import com.escodro.resources.overview_greeting_one_task
 import com.escodro.resources.overview_greeting_ready
 import com.escodro.resources.overview_greeting_welcome_back
 import com.escodro.resources.overview_greeting_whats_ahead
+import com.escodro.resources.overview_header_subtitle
+import com.escodro.resources.overview_header_subtitle_empty
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDateTime
@@ -76,6 +80,7 @@ private val EveningGreetings = listOf(
 internal class OverviewMapper(
     private val clock: Clock,
     private val timeZoneContext: TimeZoneContext,
+    private val dateProvider: OverviewDateProvider,
 ) {
 
     /**
@@ -106,11 +111,26 @@ internal class OverviewMapper(
      */
     fun toHeader(header: OverviewHeader): OverviewData.Header =
         OverviewData.Header(
-            date = header.date,
+            date = dateProvider.formatHeaderDate(header.date),
             greeting = pickGreeting(header.greetingPeriod),
-            dueTodayCount = header.dueTodayCount,
-            doneTodayCount = header.doneTodayCount,
+            subtitle = toHeaderSubtitle(
+                dueTodayCount = header.dueTodayCount,
+                doneTodayCount = header.doneTodayCount,
+            ),
         )
+
+    private fun toHeaderSubtitle(
+        dueTodayCount: Int,
+        doneTodayCount: Int,
+    ): OverviewData.TextResource =
+        if (dueTodayCount == 0 && doneTodayCount == 0) {
+            OverviewData.TextResource(res = Res.string.overview_header_subtitle_empty)
+        } else {
+            OverviewData.TextResource(
+                res = Res.string.overview_header_subtitle,
+                args = persistentListOf(dueTodayCount, doneTodayCount),
+            )
+        }
 
     /**
      * Maps a list of [OverviewCategory] to an immutable list of [OverviewData.Category].

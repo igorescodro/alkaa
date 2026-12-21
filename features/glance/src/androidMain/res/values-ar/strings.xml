@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="glance_list_description">يعرض أحدث مهامك</string>
+    <string name="glance_list_loading">جارٍ التحميل</string>
+    <string name="glance_list_preview_item_1">شراء الحليب</string>
+    <string name="glance_list_preview_item_2">مشاهدة فيلم Ponyo</string>
+    <string name="glance_list_preview_item_3">الاستماع إلى Local Natives</string>
+    <string name="glance_heading">مهامك</string>
+    <string name="glance_no_tasks">لا توجد مهام</string>
+    <string name="glance_app_icon_content_description">أيقونة التطبيق</string>
+    <string name="glance_no_tasks_content_description">قائمة مهام فارغة</string>
+</resources>

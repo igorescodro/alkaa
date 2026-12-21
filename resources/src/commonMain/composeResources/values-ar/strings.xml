@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources>
+
+    <!-- Home -->
+    <string name="home_title_tasks">المهام</string>
+    <string name="home_title_search">البحث</string>
+    <string name="home_title_categories">التصنيفات</string>
+    <string name="home_title_settings">المزيد</string>
+
+    <!-- Tasks -->
+    <string name="task_cd_add_task">إضافة مهمة</string>
+    <string name="task_list_header_empty">رائع! اكتملت جميع المهام!</string>
+    <string name="task_list_cd_empty_list">لا شيء معلّق</string>
+    <string name="task_list_header_error">عذرًا… هذا محرج…</string>
+    <string name="task_list_cd_error">حدث خطأ ما</string>
+    <string name="task_detail_header_error">هذه المهمة لم تعد متاحة</string>
+    <string name="task_detail_cd_error">لم يتم العثور على المهمة</string>
+
+    <string name="task_detail_cd_icon_category">التصنيفات</string>
+    <string name="task_detail_cd_icon_description">الوصف</string>
+    <string name="task_detail_cd_icon_alarm">المنبّه</string>
+    <string name="task_detail_cd_icon_remove_alarm">إزالة المنبّه</string>
+    <string name="task_detail_cd_icon_repeat_alarm">منبّه متكرر</string>
+
+    <string name="task_detail_category_empty_list">لا توجد تصنيفات</string>
+
+    <string name="task_detail_alarm_no_alarm">لا يوجد منبّه</string>
+
+    <string name="task_detail_pane_title">اختر مهمة لعرض تفاصيلها</string>
+
+    <string name="task_alarm_repeating_never">أبدًا</string>
+    <string name="task_alarm_repeating_hourly">كل ساعة</string>
+    <string name="task_alarm_repeating_daily">كل يوم</string>
+    <string name="task_alarm_repeating_weekly">كل أسبوع</string>
+    <string name="task_alarm_repeating_monthly">كل شهر</string>
+    <string name="task_alarm_repeating_yearly">كل سنة</string>
+
+    <string name="task_add_save">إضافة</string>
+    <string name="task_add_label">المهمة</string>
+
+    <string name="task_snackbar_message_complete">اكتملت المهمة</string>
+    <string name="task_snackbar_button_undo">تراجع</string>
+
+    <string name="task_alarm_permission_dialog_title">المنبّهات والتذكيرات</string>
+    <string name="task_alarm_permission_dialog_text">لكي تعمل المنبّهات، يحتاج Alkaa إلى إذن لضبط المنبّهات والتذكيرات. إذا لم يُمنح هذا الإذن، فلن تعمل المنبّهات الموجودة أيضًا.</string>
+    <string name="task_alarm_permission_dialog_confirm">منح الإذن</string>
+    <string name="task_alarm_permission_dialog_cancel">ليس الآن</string>
+
+    <string name="task_notification_permission_dialog_title">الإشعارات</string>
+    <string name="task_notification_permission_dialog_text">لعرض إشعارات المنبّهات، يحتاج Alkaa إلى إذن. إذا لم يُمنح هذا الإذن، فلن تعمل المنبّهات الموجودة أيضًا.</string>
+    <string name="task_notification_permission_dialog_confirm">منح الإذن</string>
+    <string name="task_notification_permission_dialog_cancel">ليس الآن</string>
+
+    <string name="task_notification_rationale_dialog_title">الإشعارات</string>
+    <string name="task_notification_rationale_dialog_text">لا يمكن ضبط المنبّهات دون إذن الإشعارات. إذا أردت استخدام هذه الميزة، فانتقل إلى إعدادات التطبيق وامنح الإذن يدويًا.</string>
+    <string name="task_notification_rationale_dialog_confirm">انتقل إلى الإعدادات</string>
+    <string name="task_notification_rationale_dialog_cancel">تجاهل</string>
+
+    <!-- Category -->
+    <string name="category_list_header_empty">لا توجد تصنيفات</string>
+    <string name="category_list_cd_empty_list">لا توجد تصنيفات متاحة</string>
+    <string name="category_icon_cd">التصنيف</string>
+    <string name="category_sheet_save">حفظ</string>
+    <string name="category_cd_add_category">إضافة تصنيف</string>
+    <string name="category_add_label">التصنيف</string>
+
+    <string name="category_dialog_remove_title">إزالة التصنيف</string>
+    <string name="category_dialog_remove_text">هل أنت متأكد من أنك تريد إزالة هذا التصنيف؟\nستؤدي إزالة "%1$s" إلى إزالة جميع المهام ضمن هذا التصنيف أيضًا.</string>
+    <string name="category_dialog_remove_confirm">إزالة</string>
+    <string name="category_dialog_remove_cancel">إلغاء</string>
+    <string name="category_cd_remove_category">إزالة</string>
+
+    <!-- Search -->
+    <string name="search_cd_icon">البحث</string>
+    <string name="search_cd_empty_list">لا توجد مهام</string>
+    <string name="search_header_empty">لم يتم العثور على مهام</string>
+
+    <!-- Preferences -->
+    <string name="preference_title_about">حول</string>
+    <string name="preference_title_version">الإصدار</string>
+    <string name="preference_title_tracker">متتبع المهام</string>
+
+    <string name="about_title">Alkaa</string>
+    <string name="about_description">Alkaa (كلمة فنلندية تعني "يبدأ" أو "ينطلق") هو تطبيق قائمة مهام بسيط لتسهيل حياتك.\n\nبدأ كل شيء عندما أنشأت مشروعًا لأتعلم وأواكب أحدث مكونات ومكتبات أندرويد. وهو الآن متاح على منصات متعددة بفضل Kotlin وCompose Multiplatform! إذا كنت مطورًا أو مهتمًا، فيمكنك الاطلاع على الشيفرة المفتوحة المصدر ونسخها وتحديثها.\n\nشكرًا جزيلًا لاستخدامك تطبيقي!</string>
+    <string name="about_button_project">زيارة المشروع على GitHub</string>
+    <string name="about_cd_github">GitHub</string>
+    <string name="preference_title_app_theme">سمة التطبيق</string>
+    <string name="preference_light_theme">السمة الفاتحة</string>
+    <string name="preference_dark_theme">السمة الداكنة</string>
+    <string name="preference_system_default_theme">افتراضي النظام</string>
+    <string name="preference_title_features">الميزات</string>
+    <string name="preference_title_settings">الإعدادات</string>
+    <string name="preference_title_open_source">تراخيص المصادر المفتوحة</string>
+
+    <!-- Database -->
+    <string name="category_default_personal">شخصي</string>
+    <string name="category_default_work">العمل</string>
+    <string name="category_default_shopping">قائمة التسوق</string>
+
+    <!-- Tracker -->
+    <string name="tracker_name_no_category">بلا تصنيف</string>
+    <string name="tracker_cp_item_icon">عنصر مكتمل</string>
+
+    <string name="tracker_message_description">في آخر 30 يومًا</string>
+    <string name="tracker_cp_info_icon">المهام المكتملة</string>
+
+    <string name="tracker_cd_empty">لا توجد مهام مكتملة</string>
+    <string name="tracker_header_empty">لا توجد لديك مهام مكتملة في آخر 30 يومًا</string>
+    <string name="tracker_header_error">عذرًا… هذا محرج…</string>
+    <string name="tracker_cd_error">حدث خطأ ما</string>
+
+    <!-- Alarm -->
+    <string name="content_app_name">Alkaa</string>
+
+    <string name="channel_task_name">منبّهات المهام</string>
+    <string name="channel_task_description">إشعارات التذكيرات</string>
+
+    <string name="notification_action_completed">تم</string>
+    <string name="notification_action_snooze">بعد 15 دقيقة</string>
+
+    <string name="dialog_picker_next">التالي</string>
+    <string name="dialog_picker_confirm">تأكيد</string>
+
+    <string name="default_ok">موافق</string>
+
+    <!-- Relative Date -->
+    <string name="relative_date_time_just_now">الآن</string>
+    <string name="relative_date_time_one_minute">قبل دقيقة</string>
+    <string name="relative_date_time_minutes">قبل %d دقيقة</string>
+    <string name="relative_date_time_one_hour">قبل ساعة</string>
+    <string name="relative_date_time_hours">قبل %d ساعة</string>
+    <string name="relative_date_time_yesterday">أمس</string>
+    <string name="relative_date_time_days">قبل %d يومًا</string>
+
+</resources>

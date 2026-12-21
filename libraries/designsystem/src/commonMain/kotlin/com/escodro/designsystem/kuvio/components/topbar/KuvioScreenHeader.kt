@@ -45,7 +45,7 @@ fun KuvioScreenHeader(
         ) {
             eyebrow?.let { text ->
                 Text(
-                    text = text,
+                    text = text.uppercase(),
                     style = KuvioTheme.typography.overline,
                     color = KuvioTheme.colors.onSurfaceMuted,
                 )
@@ -82,7 +82,7 @@ private fun KuvioScreenHeaderPreview() {
             ) {
                 KuvioScreenHeader(
                     title = "Welcome back",
-                    eyebrow = "THU, DEC 10",
+                    eyebrow = "Thu, Dec 10",
                     subtitle = "4 open · 2 due today",
                     trailingContent = {
                         Box(

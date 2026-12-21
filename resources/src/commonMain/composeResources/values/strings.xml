@@ -152,5 +152,8 @@
     <string name="overview_greeting_evening_calm">Calm finish ahead</string>
     <string name="overview_header_subtitle">%1$d due today · %2$d done</string>
     <string name="overview_header_subtitle_empty">Nothing due today</string>
+    <string name="overview_category_due_today">%1$d due today</string>
+    <string name="overview_categories_more">+%1$d more</string>
+    <string name="overview_categories_all_cta">View all</string>
 
 </resources>

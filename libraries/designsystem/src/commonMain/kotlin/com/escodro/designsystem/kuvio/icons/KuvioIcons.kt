@@ -76,6 +76,7 @@ private fun KuvioIconsPreview() {
                 listOf(
                     KuvioIcons.Home,
                     KuvioIcons.Categories,
+                    KuvioIcons.Bookmark,
                     KuvioIcons.Search,
                     KuvioIcons.Settings,
                     KuvioIcons.Add,

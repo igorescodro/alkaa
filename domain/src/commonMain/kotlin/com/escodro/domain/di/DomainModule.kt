@@ -24,8 +24,10 @@ import com.escodro.domain.usecase.category.implementation.LoadCategoryImpl
 import com.escodro.domain.usecase.category.implementation.UpdateCategoryImpl
 import com.escodro.domain.usecase.overview.GetOverviewCategorySection
 import com.escodro.domain.usecase.overview.GetOverviewHeader
+import com.escodro.domain.usecase.overview.GetTasksWithDueDate
 import com.escodro.domain.usecase.overview.implementation.GetOverviewCategorySectionImpl
 import com.escodro.domain.usecase.overview.implementation.GetOverviewHeaderImpl
+import com.escodro.domain.usecase.overview.implementation.GetTasksWithDueDateImpl
 import com.escodro.domain.usecase.preferences.LoadAppTheme
 import com.escodro.domain.usecase.preferences.UpdateAppTheme
 import com.escodro.domain.usecase.search.SearchTasksByName
@@ -125,6 +127,7 @@ val domainModule = module {
     // Overview Use Cases
     factoryOf(::GetOverviewHeaderImpl) bind GetOverviewHeader::class
     factoryOf(::GetOverviewCategorySectionImpl) bind GetOverviewCategorySection::class
+    factoryOf(::GetTasksWithDueDateImpl) bind GetTasksWithDueDate::class
 
     // Preferences Use Cases
     factoryOf(::UpdateAppTheme)

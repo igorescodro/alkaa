@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Color
 import com.escodro.designsystem.extensions.toArgbColor
 import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCardItem
 import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCategory
+import com.escodro.designsystem.kuvio.theme.KuvioColors
 import com.escodro.domain.model.Category
 import com.escodro.domain.model.GreetingPeriod
 import com.escodro.domain.model.OverviewCategory
@@ -12,6 +13,8 @@ import com.escodro.domain.model.TaskWithCategory
 import com.escodro.overview.presentation.OverviewData
 import com.escodro.overview.provider.OverviewDateProvider
 import com.escodro.resources.Res
+import com.escodro.resources.overview_categories_more
+import com.escodro.resources.overview_category_due_today
 import com.escodro.resources.overview_greeting_afternoon_good
 import com.escodro.resources.overview_greeting_afternoon_halfway
 import com.escodro.resources.overview_greeting_afternoon_momentum
@@ -31,7 +34,6 @@ import com.escodro.resources.overview_greeting_welcome_back
 import com.escodro.resources.overview_greeting_whats_ahead
 import com.escodro.resources.overview_header_subtitle
 import com.escodro.resources.overview_header_subtitle_empty
-import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.datetime.DatePeriod
@@ -44,6 +46,7 @@ import kotlin.time.Clock
 
 private const val TimePaddingLength = 2
 private const val TimePaddingChar = '0'
+private const val MaxHighlightedCategories = 4
 
 private val CommonGreetings = listOf(
     Res.string.overview_greeting_welcome_back,
@@ -98,7 +101,7 @@ internal class OverviewMapper(
         tasks: List<TaskWithCategory>,
     ): OverviewData = OverviewData(
         header = toHeader(header),
-        categories = toCategories(categories),
+        categories = toCategorySection(categories),
         tasks = toGroupedTasks(tasks),
     )
 
@@ -133,22 +136,63 @@ internal class OverviewMapper(
         }
 
     /**
-     * Maps a list of [OverviewCategory] to an immutable list of [OverviewData.Category].
+     * Maps a list of [OverviewCategory] into [OverviewData.CategorySection], keeping at most 4
+     * highlighted cards (with uncategorized placed last) and summarizing overflow categories.
      *
      * @param categories domain category summary list
      *
-     * @return the converted list of [OverviewData.Category]
+     * @return the converted [OverviewData.CategorySection]
      */
-    fun toCategories(categories: List<OverviewCategory>): ImmutableList<OverviewData.Category> =
-        categories.map { category ->
-            OverviewData.Category(
-                id = category.id,
-                name = category.name,
-                color = category.color?.let { hex -> Color(hex.toArgbColor()) },
-                taskCount = category.taskCount,
-                dueTodayCount = category.dueTodayCount,
-            )
-        }.toImmutableList()
+    fun toCategorySection(categories: List<OverviewCategory>): OverviewData.CategorySection {
+        val (regular, uncategorized) = categories.partition { category -> category.id != null }
+        val noCategory = uncategorized.firstOrNull()
+        val regularLimit = if (noCategory != null) {
+            MaxHighlightedCategories - 1
+        } else {
+            MaxHighlightedCategories
+        }
+
+        val highlighted = (regular.take(regularLimit) + listOfNotNull(noCategory))
+            .map { category -> category.toOverviewCategory() }
+            .toImmutableList()
+        val remaining = regular.drop(regularLimit)
+        val remainingColors = remaining
+            .map { category -> category.resolveColor() }
+            .toImmutableList()
+        val moreText = remaining.size
+            .takeIf { count -> count > 0 }
+            ?.let { count ->
+                OverviewData.TextResource(
+                    res = Res.string.overview_categories_more,
+                    args = persistentListOf(count),
+                )
+            }
+
+        return OverviewData.CategorySection(
+            highlighted = highlighted,
+            remainingColors = remainingColors,
+            moreText = moreText,
+        )
+    }
+
+    private fun OverviewCategory.toOverviewCategory(): OverviewData.Category =
+        OverviewData.Category(
+            id = id,
+            name = name,
+            color = resolveColor(),
+            taskCount = taskCount,
+            subtitle = dueTodayCount
+                .takeIf { count -> count > 0 }
+                ?.let { count ->
+                    OverviewData.TextResource(
+                        res = Res.string.overview_category_due_today,
+                        args = persistentListOf(count),
+                    )
+                },
+        )
+
+    private fun OverviewCategory.resolveColor(): Color =
+        color?.let { hex -> Color(hex.toArgbColor()) } ?: KuvioColors.Category.NoCategory
 
     /**
      * Maps and groups [TaskWithCategory] items by timeframe relative to the current local date.

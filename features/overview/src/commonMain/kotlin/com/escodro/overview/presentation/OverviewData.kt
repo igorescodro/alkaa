@@ -11,13 +11,13 @@ import org.jetbrains.compose.resources.StringResource
  * UI representation of the Overview screen data.
  *
  * @property header header summary information
- * @property categories ordered list of category summaries
+ * @property categories category section summary with highlighted cards and overflow info
  * @property tasks upcoming and overdue tasks grouped by timeframe
  */
 @Immutable
 internal data class OverviewData(
     val header: Header,
-    val categories: ImmutableList<Category>,
+    val categories: CategorySection,
     val tasks: GroupedTasks,
 ) {
 
@@ -48,21 +48,35 @@ internal data class OverviewData(
     )
 
     /**
+     * UI representation of the overview category section.
+     *
+     * @property highlighted up to 4 featured category cards (with uncategorized last if present)
+     * @property remainingColors colors of the overflow categories for the summary banner
+     * @property moreText overflow count text resource (e.g. "+2 more"), or `null` when all fit
+     */
+    @Immutable
+    internal data class CategorySection(
+        val highlighted: ImmutableList<Category>,
+        val remainingColors: ImmutableList<Color>,
+        val moreText: TextResource?,
+    )
+
+    /**
      * UI representation of an overview category card.
      *
      * @property id category id, or `null` for uncategorized tasks
      * @property name category name, or `null` for uncategorized tasks
-     * @property color parsed category color, or `null` for uncategorized tasks
+     * @property color resolved category color
      * @property taskCount number of uncompleted tasks in this category
-     * @property dueTodayCount number of uncompleted tasks due today in this category
+     * @property subtitle localized due-today summary, or `null` when none are due today
      */
     @Immutable
     internal data class Category(
         val id: Long?,
         val name: String?,
-        val color: Color?,
+        val color: Color,
         val taskCount: Int,
-        val dueTodayCount: Int,
+        val subtitle: TextResource?,
     )
 
     /**

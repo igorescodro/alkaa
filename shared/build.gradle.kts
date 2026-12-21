@@ -35,6 +35,7 @@ kotlin {
             implementation(projects.features.search)
             implementation(projects.features.preference)
             implementation(projects.features.tracker)
+            implementation(projects.features.overview)
 
             implementation(projects.resources)
 

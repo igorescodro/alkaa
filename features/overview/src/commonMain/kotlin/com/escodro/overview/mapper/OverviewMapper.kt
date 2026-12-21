@@ -1,0 +1,209 @@
+package com.escodro.overview.mapper
+
+import androidx.compose.ui.graphics.Color
+import com.escodro.designsystem.extensions.toArgbColor
+import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCardItem
+import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCategory
+import com.escodro.domain.model.Category
+import com.escodro.domain.model.GreetingPeriod
+import com.escodro.domain.model.OverviewCategory
+import com.escodro.domain.model.OverviewHeader
+import com.escodro.domain.model.TaskWithCategory
+import com.escodro.overview.presentation.OverviewData
+import com.escodro.resources.Res
+import com.escodro.resources.overview_greeting_afternoon_good
+import com.escodro.resources.overview_greeting_afternoon_halfway
+import com.escodro.resources.overview_greeting_afternoon_momentum
+import com.escodro.resources.overview_greeting_afternoon_steady
+import com.escodro.resources.overview_greeting_evening_calm
+import com.escodro.resources.overview_greeting_evening_good
+import com.escodro.resources.overview_greeting_evening_winding
+import com.escodro.resources.overview_greeting_evening_wrapping
+import com.escodro.resources.overview_greeting_get_things_done
+import com.escodro.resources.overview_greeting_morning_focus
+import com.escodro.resources.overview_greeting_morning_fresh
+import com.escodro.resources.overview_greeting_morning_good
+import com.escodro.resources.overview_greeting_morning_rise
+import com.escodro.resources.overview_greeting_one_task
+import com.escodro.resources.overview_greeting_ready
+import com.escodro.resources.overview_greeting_welcome_back
+import com.escodro.resources.overview_greeting_whats_ahead
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
+import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.plus
+import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.compose.resources.StringResource
+import kotlin.time.Clock
+
+private const val TimePaddingLength = 2
+private const val TimePaddingChar = '0'
+
+private val CommonGreetings = listOf(
+    Res.string.overview_greeting_welcome_back,
+    Res.string.overview_greeting_get_things_done,
+    Res.string.overview_greeting_one_task,
+    Res.string.overview_greeting_ready,
+    Res.string.overview_greeting_whats_ahead,
+)
+
+private val MorningGreetings = listOf(
+    Res.string.overview_greeting_morning_good,
+    Res.string.overview_greeting_morning_rise,
+    Res.string.overview_greeting_morning_fresh,
+    Res.string.overview_greeting_morning_focus,
+)
+
+private val AfternoonGreetings = listOf(
+    Res.string.overview_greeting_afternoon_good,
+    Res.string.overview_greeting_afternoon_momentum,
+    Res.string.overview_greeting_afternoon_halfway,
+    Res.string.overview_greeting_afternoon_steady,
+)
+
+private val EveningGreetings = listOf(
+    Res.string.overview_greeting_evening_good,
+    Res.string.overview_greeting_evening_winding,
+    Res.string.overview_greeting_evening_wrapping,
+    Res.string.overview_greeting_evening_calm,
+)
+
+/**
+ * Maps Overview models between Domain and Presentation.
+ */
+internal class OverviewMapper(
+    private val clock: Clock,
+    private val timeZoneContext: TimeZoneContext,
+) {
+
+    /**
+     * Maps the domain overview components into a single [OverviewData] instance.
+     *
+     * @param header domain header model
+     * @param categories domain category summary list
+     * @param tasks domain tasks with category within the overview window
+     *
+     * @return the converted [OverviewData]
+     */
+    fun toOverviewData(
+        header: OverviewHeader,
+        categories: List<OverviewCategory>,
+        tasks: List<TaskWithCategory>,
+    ): OverviewData = OverviewData(
+        header = toHeader(header),
+        categories = toCategories(categories),
+        tasks = toGroupedTasks(tasks),
+    )
+
+    /**
+     * Maps [OverviewHeader] to [OverviewData.Header].
+     *
+     * @param header domain header model
+     *
+     * @return the converted [OverviewData.Header]
+     */
+    fun toHeader(header: OverviewHeader): OverviewData.Header =
+        OverviewData.Header(
+            date = header.date,
+            greeting = pickGreeting(header.greetingPeriod),
+            dueTodayCount = header.dueTodayCount,
+            doneTodayCount = header.doneTodayCount,
+        )
+
+    /**
+     * Maps a list of [OverviewCategory] to an immutable list of [OverviewData.Category].
+     *
+     * @param categories domain category summary list
+     *
+     * @return the converted list of [OverviewData.Category]
+     */
+    fun toCategories(categories: List<OverviewCategory>): ImmutableList<OverviewData.Category> =
+        categories.map { category ->
+            OverviewData.Category(
+                id = category.id,
+                name = category.name,
+                color = category.color?.let { hex -> Color(hex.toArgbColor()) },
+                taskCount = category.taskCount,
+                dueTodayCount = category.dueTodayCount,
+            )
+        }.toImmutableList()
+
+    /**
+     * Maps and groups [TaskWithCategory] items by timeframe relative to the current local date.
+     *
+     * @param tasks domain tasks with category
+     *
+     * @return the converted [OverviewData.GroupedTasks]
+     */
+    fun toGroupedTasks(tasks: List<TaskWithCategory>): OverviewData.GroupedTasks {
+        val timeZone = timeZoneContext.currentTimeZone()
+        val today = clock.now().toLocalDateTime(timeZone).date
+        val tomorrow = today + DatePeriod(days = 1)
+
+        val overdue = mutableListOf<OverviewData.TaskItem>()
+        val todayTasks = mutableListOf<OverviewData.TaskItem>()
+        val tomorrowTasks = mutableListOf<OverviewData.TaskItem>()
+        val upcoming = mutableListOf<OverviewData.TaskItem>()
+
+        for (item in tasks) {
+            val dueDateTime = item.task.dueDate?.toLocalDateTime(timeZone) ?: continue
+            val taskItem = toTaskItem(
+                taskWithCategory = item,
+                dueDateTime = dueDateTime,
+                isUrgent = dueDateTime.date < today,
+            )
+            when {
+                dueDateTime.date < today -> overdue.add(taskItem)
+                dueDateTime.date == today -> todayTasks.add(taskItem)
+                dueDateTime.date == tomorrow -> tomorrowTasks.add(taskItem)
+                else -> upcoming.add(taskItem)
+            }
+        }
+
+        return OverviewData.GroupedTasks(
+            overdue = overdue.toImmutableList(),
+            today = todayTasks.toImmutableList(),
+            tomorrow = tomorrowTasks.toImmutableList(),
+            upcoming = upcoming.toImmutableList(),
+        )
+    }
+
+    private fun toTaskItem(
+        taskWithCategory: TaskWithCategory,
+        dueDateTime: LocalDateTime,
+        isUrgent: Boolean,
+    ): OverviewData.TaskItem = OverviewData.TaskItem(
+        id = taskWithCategory.task.id,
+        card = KuvioTaskCardItem(
+            title = taskWithCategory.task.title,
+            description = taskWithCategory.task.description,
+            isCompleted = taskWithCategory.task.isCompleted,
+            dueLabel = formatTime(dueDateTime),
+            isUrgent = isUrgent,
+            category = taskWithCategory.category?.toTaskCategory(),
+        ),
+    )
+
+    private fun Category.toTaskCategory(): KuvioTaskCategory =
+        KuvioTaskCategory(
+            name = name,
+            color = Color(color.toArgbColor()),
+        )
+
+    private fun formatTime(dateTime: LocalDateTime): String {
+        val hour = dateTime.hour.toString().padStart(TimePaddingLength, TimePaddingChar)
+        val minute = dateTime.minute.toString().padStart(TimePaddingLength, TimePaddingChar)
+        return "$hour:$minute"
+    }
+
+    private fun pickGreeting(period: GreetingPeriod): StringResource {
+        val periodGreetings = when (period) {
+            GreetingPeriod.Morning -> MorningGreetings
+            GreetingPeriod.Afternoon -> AfternoonGreetings
+            GreetingPeriod.Evening -> EveningGreetings
+        }
+        return (CommonGreetings + periodGreetings).random()
+    }
+}

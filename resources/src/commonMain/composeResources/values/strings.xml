@@ -132,4 +132,23 @@
     <string name="relative_date_time_yesterday">yesterday</string>
     <string name="relative_date_time_days">%d days ago</string>
 
+    <!-- Overview -->
+    <string name="overview_greeting_welcome_back">Welcome back</string>
+    <string name="overview_greeting_get_things_done">Let\'s get things done</string>
+    <string name="overview_greeting_one_task">One task at a time</string>
+    <string name="overview_greeting_ready">Ready when you are</string>
+    <string name="overview_greeting_whats_ahead">Here\'s what\'s ahead</string>
+    <string name="overview_greeting_morning_good">Good morning</string>
+    <string name="overview_greeting_morning_rise">Rise and shine</string>
+    <string name="overview_greeting_morning_fresh">Fresh start today</string>
+    <string name="overview_greeting_morning_focus">Morning focus</string>
+    <string name="overview_greeting_afternoon_good">Good afternoon</string>
+    <string name="overview_greeting_afternoon_momentum">Keep the momentum</string>
+    <string name="overview_greeting_afternoon_halfway">Halfway through</string>
+    <string name="overview_greeting_afternoon_steady">Steady progress</string>
+    <string name="overview_greeting_evening_good">Good evening</string>
+    <string name="overview_greeting_evening_winding">Winding down</string>
+    <string name="overview_greeting_evening_wrapping">Wrapping up the day</string>
+    <string name="overview_greeting_evening_calm">Calm finish ahead</string>
+
 </resources>

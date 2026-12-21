@@ -27,8 +27,9 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
 
             implementation(libs.kotlinx.collections.immutable)
-            implementation(libs.koin.compose)
             implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.kotlinx.datetime)
+            implementation(libs.koin.compose)
             implementation(libs.androidx.lifecycle.viewmodel)
         }
 

@@ -1,0 +1,85 @@
+package com.escodro.overview.presentation
+
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.graphics.Color
+import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCardItem
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.StringResource
+
+/**
+ * UI representation of the Overview screen data.
+ *
+ * @property header header summary information
+ * @property categories ordered list of category summaries
+ * @property tasks upcoming and overdue tasks grouped by timeframe
+ */
+@Immutable
+internal data class OverviewData(
+    val header: Header,
+    val categories: ImmutableList<Category>,
+    val tasks: GroupedTasks,
+) {
+
+    /**
+     * UI representation of the overview header.
+     *
+     * @property date current local date
+     * @property greeting randomized greeting string resource for the time of day
+     * @property dueTodayCount number of uncompleted tasks due today
+     * @property doneTodayCount number of tasks completed today
+     */
+    @Immutable
+    internal data class Header(
+        val date: LocalDate,
+        val greeting: StringResource,
+        val dueTodayCount: Int,
+        val doneTodayCount: Int,
+    )
+
+    /**
+     * UI representation of an overview category card.
+     *
+     * @property id category id, or `null` for uncategorized tasks
+     * @property name category name, or `null` for uncategorized tasks
+     * @property color parsed category color, or `null` for uncategorized tasks
+     * @property taskCount number of uncompleted tasks in this category
+     * @property dueTodayCount number of uncompleted tasks due today in this category
+     */
+    @Immutable
+    internal data class Category(
+        val id: Long?,
+        val name: String?,
+        val color: Color?,
+        val taskCount: Int,
+        val dueTodayCount: Int,
+    )
+
+    /**
+     * UI representation of tasks grouped by due timeframe.
+     *
+     * @property overdue tasks due before today
+     * @property today tasks due today
+     * @property tomorrow tasks due tomorrow
+     * @property upcoming tasks due after tomorrow within the loaded window
+     */
+    @Immutable
+    internal data class GroupedTasks(
+        val overdue: ImmutableList<TaskItem>,
+        val today: ImmutableList<TaskItem>,
+        val tomorrow: ImmutableList<TaskItem>,
+        val upcoming: ImmutableList<TaskItem>,
+    )
+
+    /**
+     * Wrapper associating a task ID with its [KuvioTaskCardItem].
+     *
+     * @property id unique task identifier
+     * @property card UI card model for the task
+     */
+    @Immutable
+    internal data class TaskItem(
+        val id: Long,
+        val card: KuvioTaskCardItem,
+    )
+}

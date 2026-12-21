@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCardItem
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.datetime.LocalDate
+import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.StringResource
 
 /**
@@ -24,17 +24,27 @@ internal data class OverviewData(
     /**
      * UI representation of the overview header.
      *
-     * @property date current local date
+     * @property date formatted current local date
      * @property greeting randomized greeting string resource for the time of day
-     * @property dueTodayCount number of uncompleted tasks due today
-     * @property doneTodayCount number of tasks completed today
+     * @property subtitle localized resource and arguments for the header summary
      */
     @Immutable
     internal data class Header(
-        val date: LocalDate,
+        val date: String,
         val greeting: StringResource,
-        val dueTodayCount: Int,
-        val doneTodayCount: Int,
+        val subtitle: TextResource,
+    )
+
+    /**
+     * String resource paired with format arguments for presentation rendering.
+     *
+     * @property res compose string resource
+     * @property args positional format arguments
+     */
+    @Immutable
+    internal data class TextResource(
+        val res: StringResource,
+        val args: ImmutableList<Any> = persistentListOf(),
     )
 
     /**

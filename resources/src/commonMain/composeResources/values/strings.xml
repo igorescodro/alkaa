@@ -150,5 +150,7 @@
     <string name="overview_greeting_evening_winding">Winding down</string>
     <string name="overview_greeting_evening_wrapping">Wrapping up the day</string>
     <string name="overview_greeting_evening_calm">Calm finish ahead</string>
+    <string name="overview_header_subtitle">%1$d due today · %2$d done</string>
+    <string name="overview_header_subtitle_empty">Nothing due today</string>
 
 </resources>

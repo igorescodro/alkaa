@@ -13,13 +13,20 @@ import com.escodro.designsystem.theme.AlkaaTheme
 import com.escodro.home.kuvio.featuregate.KuvioFeatureGate
 import com.escodro.home.kuvio.presentation.HomeScreenV2
 import com.escodro.home.presentation.Home
+import com.escodro.navigationapi.destination.HomeDestination
 import com.escodro.shared.model.AppThemeOptions
 import org.koin.compose.koinInject
 
 @Composable
 fun AlkaaMultiplatformApp(
     modifier: Modifier = Modifier,
-    appState: AlkaaAppState = rememberAlkaaAppState(),
+    appState: AlkaaAppState = rememberAlkaaAppState(
+        startDestination = if (KuvioFeatureGate.IS_ENABLED) {
+            HomeDestination.Overview
+        } else {
+            HomeDestination.TaskList
+        },
+    ),
 ) {
     if (KuvioFeatureGate.IS_ENABLED) {
         KuvioTheme(isDarkTheme = rememberIsDarkTheme()) {

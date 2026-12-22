@@ -23,6 +23,7 @@ import com.escodro.navigationapi.controller.NavEventController
 import com.escodro.navigationapi.destination.TopLevelDestinationsCompact
 import com.escodro.navigationapi.destination.TopLevelDestinationsExpanded
 import com.escodro.navigationapi.event.HomeEvent
+import com.escodro.navigationapi.event.TaskEvent
 import com.escodro.navigationapi.extension.getKuvioWindowSize
 import com.escodro.navigationapi.marker.TopLevel
 import kotlinx.collections.immutable.ImmutableList
@@ -65,7 +66,7 @@ private fun HomeScreenV2Loader(
         windowSize = windowSize,
         navItems = navItems,
         onNavItemSelect = setCurrentDestination,
-        onAddClick = {},
+        onAddClick = { navEventController.sendEvent(TaskEvent.OnNewTaskClick) },
         modifier = modifier,
     )
 }

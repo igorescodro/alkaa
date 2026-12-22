@@ -22,6 +22,7 @@ internal fun OverviewGroupedTasks(
     tasks: ImmutableList<TaskItem>,
     title: StringResource,
     windowSize: KuvioWindowSize,
+    onTaskCheckedChange: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -45,7 +46,7 @@ internal fun OverviewGroupedTasks(
                 KuvioTaskCard(
                     item = item.card,
                     onClick = {},
-                    onCheckedChange = {},
+                    onCheckedChange = { onTaskCheckedChange(item.id) },
                     isSelected = false,
                     showCategoryBadge = true,
                     modifier = Modifier.weight(1f),

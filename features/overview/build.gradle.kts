@@ -16,6 +16,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(projects.domain)
+            implementation(projects.libraries.coroutines)
             implementation(projects.libraries.designsystem)
             implementation(projects.resources)
             implementation(projects.features.navigationApi)

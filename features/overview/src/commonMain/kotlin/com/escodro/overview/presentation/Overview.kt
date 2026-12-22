@@ -49,13 +49,24 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 @NonRestartableComposable
 fun OverviewSection(
+    onTaskClick: (Long) -> Unit,
+    onCategoryClick: (Long?) -> Unit,
+    onAllCategoriesClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    OverviewLoader(modifier = modifier)
+    OverviewLoader(
+        onTaskClick = onTaskClick,
+        onCategoryClick = onCategoryClick,
+        onAllCategoriesClick = onAllCategoriesClick,
+        modifier = modifier,
+    )
 }
 
 @Composable
 private fun OverviewLoader(
+    onTaskClick: (Long) -> Unit,
+    onCategoryClick: (Long?) -> Unit,
+    onAllCategoriesClick: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: OverviewViewModel = koinViewModel(),
 ) {
@@ -66,16 +77,23 @@ private fun OverviewLoader(
     OverviewScaffold(
         state = state,
         windowSize = windowSize,
+        onTaskClick = onTaskClick,
         onTaskCheckedChange = viewModel::updateTaskStatus,
+        onCategoryClick = onCategoryClick,
+        onAllCategoriesClick = onAllCategoriesClick,
         modifier = modifier,
     )
 }
 
+@Suppress("LongParameterList")
 @Composable
 private fun OverviewScaffold(
     state: OverviewViewState,
     windowSize: KuvioWindowSize,
+    onTaskClick: (Long) -> Unit,
     onTaskCheckedChange: (Long) -> Unit,
+    onCategoryClick: (Long?) -> Unit,
+    onAllCategoriesClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     KuvioScaffold(
@@ -105,7 +123,10 @@ private fun OverviewScaffold(
                     OverviewLoadedContent(
                         data = targetState.data,
                         windowSize = windowSize,
+                        onTaskClick = onTaskClick,
                         onTaskCheckedChange = onTaskCheckedChange,
+                        onCategoryClick = onCategoryClick,
+                        onAllCategoriesClick = onAllCategoriesClick,
                         contentPadding = paddingValues + 16.dp,
                         modifier = Modifier.fillMaxSize(),
                     )
@@ -115,11 +136,15 @@ private fun OverviewScaffold(
     }
 }
 
+@Suppress("LongParameterList")
 @Composable
 private fun OverviewLoadedContent(
     data: OverviewData,
     windowSize: KuvioWindowSize,
+    onTaskClick: (Long) -> Unit,
     onTaskCheckedChange: (Long) -> Unit,
+    onCategoryClick: (Long?) -> Unit,
+    onAllCategoriesClick: () -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
@@ -135,7 +160,7 @@ private fun OverviewLoadedContent(
             OverviewCategoryGrid(
                 categories = data.categories.highlighted,
                 windowSize = windowSize,
-                onCategoryClick = {},
+                onCategoryClick = onCategoryClick,
             )
         }
         data.categories.moreText?.let { text ->
@@ -144,7 +169,7 @@ private fun OverviewLoadedContent(
                     categoryColors = data.categories.remainingColors,
                     supportText = text.asString(),
                     ctaText = stringResource(Res.string.overview_categories_all_cta),
-                    onClick = {},
+                    onClick = onAllCategoriesClick,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -153,6 +178,7 @@ private fun OverviewLoadedContent(
         upcomingTaskList(
             data = data,
             windowSize = windowSize,
+            onTaskClick = onTaskClick,
             onTaskCheckedChange = onTaskCheckedChange,
         )
     }
@@ -161,6 +187,7 @@ private fun OverviewLoadedContent(
 private fun LazyListScope.upcomingTaskList(
     data: OverviewData,
     windowSize: KuvioWindowSize,
+    onTaskClick: (Long) -> Unit,
     onTaskCheckedChange: (Long) -> Unit,
 ) {
     with(data.tasks) {
@@ -182,6 +209,7 @@ private fun LazyListScope.upcomingTaskList(
                     tasks = overdue,
                     title = Res.string.overview_tasks_overdue,
                     windowSize = windowSize,
+                    onTaskClick = onTaskClick,
                     onTaskCheckedChange = onTaskCheckedChange,
                 )
             }
@@ -193,6 +221,7 @@ private fun LazyListScope.upcomingTaskList(
                     tasks = today,
                     title = Res.string.overview_tasks_today,
                     windowSize = windowSize,
+                    onTaskClick = onTaskClick,
                     onTaskCheckedChange = onTaskCheckedChange,
                 )
             }
@@ -204,6 +233,7 @@ private fun LazyListScope.upcomingTaskList(
                     tasks = tomorrow,
                     title = Res.string.overview_tasks_tomorrow,
                     windowSize = windowSize,
+                    onTaskClick = onTaskClick,
                     onTaskCheckedChange = onTaskCheckedChange,
                 )
             }
@@ -215,6 +245,7 @@ private fun LazyListScope.upcomingTaskList(
                     tasks = upcoming,
                     title = Res.string.overview_tasks_next_days,
                     windowSize = windowSize,
+                    onTaskClick = onTaskClick,
                     onTaskCheckedChange = onTaskCheckedChange,
                 )
             }
@@ -246,7 +277,10 @@ private fun OverviewPreviewContent(windowSize: KuvioWindowSize) {
         OverviewScaffold(
             state = OverviewViewState.Loaded(data = OverviewPreviewData),
             windowSize = windowSize,
+            onTaskClick = {},
             onTaskCheckedChange = {},
+            onCategoryClick = {},
+            onAllCategoriesClick = {},
         )
     }
 }

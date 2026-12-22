@@ -26,13 +26,13 @@ val TopLevelDestinations: Set<TopLevel> = setOf(
 )
 
 val TopLevelDestinationsCompact: Set<TopLevel> = setOf(
-    HomeDestination.TaskList,
+    HomeDestination.Overview,
     HomeDestination.Search,
     HomeDestination.Preferences,
 )
 
 val TopLevelDestinationsExpanded: Set<TopLevel> = setOf(
-    HomeDestination.TaskList,
+    HomeDestination.Overview,
     HomeDestination.CategoryList,
     HomeDestination.Search,
     HomeDestination.Preferences,

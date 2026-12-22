@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.dp
 import com.escodro.designsystem.kuvio.components.card.KuvioCategoryCard
 import com.escodro.designsystem.kuvio.icons.Bookmark
 import com.escodro.designsystem.kuvio.icons.KuvioIcons
+import com.escodro.designsystem.kuvio.layout.KuvioWindowSize
 import com.escodro.overview.extension.asString
 import com.escodro.overview.presentation.OverviewData
 import com.escodro.resources.Res
@@ -19,12 +20,12 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun OverviewCategoryGrid(
     categories: ImmutableList<OverviewData.Category>,
-    isSinglePane: Boolean,
+    windowSize: KuvioWindowSize,
     onCategoryClick: (Long?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     FlowRow(
-        maxItemsInEachRow = if (isSinglePane) 2 else 4,
+        maxItemsInEachRow = if (windowSize.isCompact) 2 else 4,
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),

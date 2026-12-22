@@ -93,7 +93,10 @@ internal data class OverviewData(
         val today: ImmutableList<TaskItem>,
         val tomorrow: ImmutableList<TaskItem>,
         val upcoming: ImmutableList<TaskItem>,
-    )
+    ) {
+        val areAllTaskGroupsEmpty: Boolean =
+            overdue.isEmpty() && today.isEmpty() && tomorrow.isEmpty() && upcoming.isEmpty()
+    }
 
     /**
      * Wrapper associating a task ID with its [KuvioTaskCardItem].

@@ -155,5 +155,10 @@
     <string name="overview_category_due_today">%1$d due today</string>
     <string name="overview_categories_more">+%1$d more</string>
     <string name="overview_categories_all_cta">View all</string>
+    <string name="overview_tasks_overdue">Overdue</string>
+    <string name="overview_tasks_today">Today</string>
+    <string name="overview_tasks_tomorrow">Tomorrow</string>
+    <string name="overview_tasks_upcoming">Upcoming</string>
+    <string name="overview_tasks_next_days">In the next days</string>
 
 </resources>

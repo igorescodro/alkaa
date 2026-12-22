@@ -15,15 +15,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.escodro.appstate.AlkaaAppState
 import com.escodro.designsystem.kuvio.components.navigation.KuvioNavigationItem
-import com.escodro.designsystem.kuvio.components.navigation.KuvioNavigationLayout
 import com.escodro.designsystem.kuvio.components.navigation.KuvioNavigationScaffold
-import com.escodro.home.kuvio.extension.getKuvioLayout
+import com.escodro.designsystem.kuvio.layout.KuvioWindowSize
 import com.escodro.home.kuvio.extension.toKuvioNavigationList
 import com.escodro.navigation.compose.Navigation
 import com.escodro.navigationapi.controller.NavEventController
 import com.escodro.navigationapi.destination.TopLevelDestinationsCompact
 import com.escodro.navigationapi.destination.TopLevelDestinationsExpanded
 import com.escodro.navigationapi.event.HomeEvent
+import com.escodro.navigationapi.extension.getKuvioWindowSize
 import com.escodro.navigationapi.marker.TopLevel
 import kotlinx.collections.immutable.ImmutableList
 import org.koin.compose.koinInject
@@ -46,8 +46,8 @@ private fun HomeScreenV2Loader(
     modifier: Modifier = Modifier,
     navEventController: NavEventController = koinInject(),
 ) {
-    val layout = currentWindowAdaptiveInfoV2().windowSizeClass.getKuvioLayout()
-    val isSideNavigation = layout.isSideNavigation
+    val windowSize = currentWindowAdaptiveInfoV2().windowSizeClass.getKuvioWindowSize()
+    val isSideNavigation = windowSize.isSideNavigation
 
     val destinations = if (isSideNavigation) {
         TopLevelDestinationsExpanded
@@ -62,7 +62,7 @@ private fun HomeScreenV2Loader(
 
     HomeScreenScaffold(
         appState = appState,
-        layout = layout,
+        windowSize = windowSize,
         navItems = navItems,
         onNavItemSelect = setCurrentDestination,
         onAddClick = {},
@@ -74,14 +74,14 @@ private fun HomeScreenV2Loader(
 @Composable
 private fun HomeScreenScaffold(
     appState: AlkaaAppState,
-    layout: KuvioNavigationLayout,
+    windowSize: KuvioWindowSize,
     navItems: ImmutableList<KuvioNavigationItem<TopLevel>>,
     onNavItemSelect: (TopLevel) -> Unit,
     onAddClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     KuvioNavigationScaffold(
-        layout = layout,
+        windowSize = windowSize,
         navItems = navItems,
         navSelectedKey = appState.navBackStack.topLevelKey as TopLevel,
         onNavItemSelect = onNavItemSelect,

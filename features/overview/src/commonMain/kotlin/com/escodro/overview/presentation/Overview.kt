@@ -4,7 +4,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.NonRestartableComposable
@@ -17,14 +20,22 @@ import com.escodro.designsystem.annotation.PreviewExpandedLightDark
 import com.escodro.designsystem.annotation.PreviewMediumLightDark
 import com.escodro.designsystem.kuvio.components.card.KuvioAllCategoriesCard
 import com.escodro.designsystem.kuvio.components.surface.KuvioScaffold
+import com.escodro.designsystem.kuvio.layout.KuvioWindowSize
+import com.escodro.designsystem.kuvio.theme.KuvioTheme
 import com.escodro.designsystem.kuvio.theme.KuvioThemePreview
-import com.escodro.navigationapi.extension.isSinglePane
+import com.escodro.navigationapi.extension.getKuvioWindowSize
 import com.escodro.overview.extension.asString
 import com.escodro.overview.extension.plus
 import com.escodro.overview.presentation.components.OverviewCategoryGrid
+import com.escodro.overview.presentation.components.OverviewGroupedTasks
 import com.escodro.overview.presentation.components.OverviewHeader
 import com.escodro.resources.Res
 import com.escodro.resources.overview_categories_all_cta
+import com.escodro.resources.overview_tasks_next_days
+import com.escodro.resources.overview_tasks_overdue
+import com.escodro.resources.overview_tasks_today
+import com.escodro.resources.overview_tasks_tomorrow
+import com.escodro.resources.overview_tasks_upcoming
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -47,11 +58,11 @@ private fun OverviewLoader(
     val state by viewModel.loadOverview()
         .collectAsStateWithLifecycle(initialValue = OverviewViewState.Loading)
 
-    val isSinglePane = currentWindowAdaptiveInfoV2().windowSizeClass.isSinglePane()
+    val windowSize = currentWindowAdaptiveInfoV2().windowSizeClass.getKuvioWindowSize()
 
     OverviewScaffold(
         state = state,
-        isSinglePane = isSinglePane,
+        windowSize = windowSize,
         modifier = modifier,
     )
 }
@@ -59,7 +70,7 @@ private fun OverviewLoader(
 @Composable
 private fun OverviewScaffold(
     state: OverviewViewState,
-    isSinglePane: Boolean,
+    windowSize: KuvioWindowSize,
     modifier: Modifier = Modifier,
 ) {
     KuvioScaffold(
@@ -78,7 +89,7 @@ private fun OverviewScaffold(
             is OverviewViewState.Loaded -> {
                 OverviewLoadedContent(
                     data = state.data,
-                    isSinglePane = isSinglePane,
+                    windowSize = windowSize,
                     contentPadding = paddingValues + 16.dp,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -94,7 +105,7 @@ private fun OverviewScaffold(
 @Composable
 private fun OverviewLoadedContent(
     data: OverviewData,
-    isSinglePane: Boolean,
+    windowSize: KuvioWindowSize,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
@@ -109,7 +120,7 @@ private fun OverviewLoadedContent(
         item {
             OverviewCategoryGrid(
                 categories = data.categories.highlighted,
-                isSinglePane = isSinglePane,
+                windowSize = windowSize,
                 onCategoryClick = {},
             )
         }
@@ -124,33 +135,94 @@ private fun OverviewLoadedContent(
                 )
             }
         }
+
+        upcomingTaskList(data = data, windowSize = windowSize)
+    }
+}
+
+private fun LazyListScope.upcomingTaskList(
+    data: OverviewData,
+    windowSize: KuvioWindowSize,
+) {
+    with(data.tasks) {
+        item {
+            if (areAllTaskGroupsEmpty) {
+                // TODO render an empty section
+            } else {
+                Text(
+                    text = stringResource(Res.string.overview_tasks_upcoming),
+                    style = KuvioTheme.typography.headlineMedium,
+                    modifier = Modifier.padding(vertical = 16.dp),
+                )
+            }
+        }
+
+        if (overdue.isNotEmpty()) {
+            item {
+                OverviewGroupedTasks(
+                    tasks = overdue,
+                    title = Res.string.overview_tasks_overdue,
+                    windowSize = windowSize,
+                )
+            }
+        }
+
+        if (today.isNotEmpty()) {
+            item {
+                OverviewGroupedTasks(
+                    tasks = today,
+                    title = Res.string.overview_tasks_today,
+                    windowSize = windowSize,
+                )
+            }
+        }
+
+        if (tomorrow.isNotEmpty()) {
+            item {
+                OverviewGroupedTasks(
+                    tasks = tomorrow,
+                    title = Res.string.overview_tasks_tomorrow,
+                    windowSize = windowSize,
+                )
+            }
+        }
+
+        if (upcoming.isNotEmpty()) {
+            item {
+                OverviewGroupedTasks(
+                    tasks = upcoming,
+                    title = Res.string.overview_tasks_next_days,
+                    windowSize = windowSize,
+                )
+            }
+        }
     }
 }
 
 @PreviewLightDark
 @Composable
 private fun OverviewCompactPreview() {
-    OverviewPreviewContent(isSinglePane = true)
+    OverviewPreviewContent(windowSize = KuvioWindowSize.Compact)
 }
 
 @PreviewMediumLightDark
 @Composable
 private fun OverviewMediumPreview() {
-    OverviewPreviewContent(isSinglePane = false)
+    OverviewPreviewContent(windowSize = KuvioWindowSize.Medium)
 }
 
 @PreviewExpandedLightDark
 @Composable
 private fun OverviewExpandedPreview() {
-    OverviewPreviewContent(isSinglePane = false)
+    OverviewPreviewContent(windowSize = KuvioWindowSize.Expanded)
 }
 
 @Composable
-private fun OverviewPreviewContent(isSinglePane: Boolean) {
+private fun OverviewPreviewContent(windowSize: KuvioWindowSize) {
     KuvioThemePreview {
         OverviewScaffold(
             state = OverviewViewState.Loaded(data = OverviewPreviewData),
-            isSinglePane = isSinglePane,
+            windowSize = windowSize,
         )
     }
 }

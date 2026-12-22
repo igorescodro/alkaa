@@ -51,6 +51,7 @@ import com.escodro.designsystem.kuvio.icons.Home
 import com.escodro.designsystem.kuvio.icons.KuvioIcons
 import com.escodro.designsystem.kuvio.icons.Search
 import com.escodro.designsystem.kuvio.icons.Settings
+import com.escodro.designsystem.kuvio.layout.KuvioWindowSize
 import com.escodro.designsystem.kuvio.theme.KuvioTheme
 import com.escodro.designsystem.kuvio.theme.KuvioThemePreview
 import com.escodro.resources.Res
@@ -68,7 +69,7 @@ private val NavigationOuterPadding = 16.dp
 @Suppress("LongParameterList")
 @Composable
 fun <T> KuvioNavigationScaffold(
-    layout: KuvioNavigationLayout,
+    windowSize: KuvioWindowSize,
     navItems: ImmutableList<KuvioNavigationItem<T>>,
     navSelectedKey: T,
     onNavItemSelect: (T) -> Unit,
@@ -84,10 +85,10 @@ fun <T> KuvioNavigationScaffold(
         modifier = modifier.fillMaxSize(),
         style = style,
     ) {
-        val activeSideLayout = rememberActiveSideLayout(layout = layout)
+        val activeSideSize = rememberActiveSideSize(windowSize = windowSize)
         val navBarBottom =
             WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-        val isBottomBarVisible = showNavigation && !layout.isSideNavigation
+        val isBottomBarVisible = showNavigation && !windowSize.isSideNavigation
 
         val animatedBottomPadding by animateDpAsState(
             targetValue = if (isBottomBarVisible) {
@@ -100,12 +101,12 @@ fun <T> KuvioNavigationScaffold(
 
         Row(modifier = Modifier.fillMaxSize()) {
             AnimatedVisibility(
-                visible = showNavigation && layout.isSideNavigation,
+                visible = showNavigation && windowSize.isSideNavigation,
                 enter = fadeIn() + expandHorizontally(),
                 exit = fadeOut() + shrinkHorizontally(),
             ) {
                 SidebarLayout(
-                    activeSideLayout = activeSideLayout,
+                    activeSideSize = activeSideSize,
                     navItems = navItems,
                     navSelectedKey = navSelectedKey,
                     onNavItemSelect = onNavItemSelect,
@@ -131,22 +132,22 @@ fun <T> KuvioNavigationScaffold(
 }
 
 @Composable
-private fun rememberActiveSideLayout(layout: KuvioNavigationLayout): KuvioNavigationLayout {
-    var lastSideLayout by remember {
+private fun rememberActiveSideSize(windowSize: KuvioWindowSize): KuvioWindowSize {
+    var lastSideSize by remember {
         mutableStateOf(
-            if (layout.isSideNavigation) layout else KuvioNavigationLayout.Rail,
+            if (windowSize.isSideNavigation) windowSize else KuvioWindowSize.Medium,
         )
     }
     SideEffect {
-        if (layout.isSideNavigation) lastSideLayout = layout
+        if (windowSize.isSideNavigation) lastSideSize = windowSize
     }
-    return if (layout.isSideNavigation) layout else lastSideLayout
+    return if (windowSize.isSideNavigation) windowSize else lastSideSize
 }
 
 @Suppress("LongParameterList")
 @Composable
 private fun <T> SidebarLayout(
-    activeSideLayout: KuvioNavigationLayout,
+    activeSideSize: KuvioWindowSize,
     navItems: ImmutableList<KuvioNavigationItem<T>>,
     navSelectedKey: T,
     onNavItemSelect: (T) -> Unit,
@@ -155,13 +156,13 @@ private fun <T> SidebarLayout(
     sidebarFooter: @Composable (() -> Unit)?,
 ) {
     AnimatedContent(
-        targetState = activeSideLayout,
+        targetState = activeSideSize,
         transitionSpec = {
             fadeIn() togetherWith fadeOut() using SizeTransform(clip = false)
         },
         label = "nav_side_layout",
     ) { state ->
-        if (state == KuvioNavigationLayout.Rail) {
+        if (state == KuvioWindowSize.Medium) {
             KuvioNavRail(
                 navItems = navItems,
                 navSelectedKey = navSelectedKey,
@@ -224,7 +225,7 @@ private fun Modifier.sideNavigationInsets(): Modifier = this
 @Composable
 private fun KuvioNavScaffoldBarPreview() {
     NavScaffoldPreviewContent(
-        layout = KuvioNavigationLayout.BottomBar,
+        windowSize = KuvioWindowSize.Compact,
         items = PreviewNavItems.filterNot { it.key == "categories" }.toImmutableList(),
     )
 }
@@ -233,7 +234,7 @@ private fun KuvioNavScaffoldBarPreview() {
 @Composable
 private fun KuvioNavScaffoldRailPreview() {
     NavScaffoldPreviewContent(
-        layout = KuvioNavigationLayout.Rail,
+        windowSize = KuvioWindowSize.Medium,
         items = PreviewNavItems,
     )
 }
@@ -242,7 +243,7 @@ private fun KuvioNavScaffoldRailPreview() {
 @Composable
 private fun KuvioNavScaffoldSidebarPreview() {
     NavScaffoldPreviewContent(
-        layout = KuvioNavigationLayout.Sidebar,
+        windowSize = KuvioWindowSize.Expanded,
         items = PreviewNavItems,
         sidebarHeader = {
             Column {
@@ -271,7 +272,7 @@ private fun KuvioNavScaffoldSidebarPreview() {
 @Suppress("ComposableNestingDepth")
 @Composable
 private fun NavScaffoldPreviewContent(
-    layout: KuvioNavigationLayout,
+    windowSize: KuvioWindowSize,
     items: ImmutableList<KuvioNavigationItem<String>>,
     sidebarHeader: (@Composable () -> Unit)? = null,
     sidebarFooter: (@Composable () -> Unit)? = null,
@@ -280,7 +281,7 @@ private fun NavScaffoldPreviewContent(
         var currentItem by remember { mutableStateOf(items[0].key) }
 
         KuvioNavigationScaffold(
-            layout = layout,
+            windowSize = windowSize,
             navItems = items,
             navSelectedKey = currentItem,
             onNavItemSelect = { item -> currentItem = item },

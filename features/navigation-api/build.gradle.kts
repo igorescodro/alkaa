@@ -15,6 +15,7 @@ kotlin {
         commonMain.dependencies {
             api(libs.compose.navigation.ui)
             api(libs.compose.navigation.adaptive)
+            api(projects.libraries.designsystem)
 
             implementation(projects.resources)
             implementation(projects.libraries.parcelable)

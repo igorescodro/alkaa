@@ -92,6 +92,7 @@ internal class OverviewMapper(
      * @param header domain header model
      * @param categories domain category summary list
      * @param tasks domain tasks with category within the overview window
+     * @param greeting optional pre-selected greeting string resource; picks randomly when `null`
      *
      * @return the converted [OverviewData]
      */
@@ -99,8 +100,9 @@ internal class OverviewMapper(
         header: OverviewHeader,
         categories: List<OverviewCategory>,
         tasks: List<TaskWithCategory>,
+        greeting: StringResource? = null,
     ): OverviewData = OverviewData(
-        header = toHeader(header),
+        header = toHeader(header = header, greeting = greeting),
         categories = toCategorySection(categories),
         tasks = toGroupedTasks(tasks),
     )
@@ -109,13 +111,17 @@ internal class OverviewMapper(
      * Maps [OverviewHeader] to [OverviewData.Header].
      *
      * @param header domain header model
+     * @param greeting optional pre-selected greeting string resource; picks randomly when `null`
      *
      * @return the converted [OverviewData.Header]
      */
-    fun toHeader(header: OverviewHeader): OverviewData.Header =
+    fun toHeader(
+        header: OverviewHeader,
+        greeting: StringResource? = null,
+    ): OverviewData.Header =
         OverviewData.Header(
             date = dateProvider.formatHeaderDate(header.date),
-            greeting = pickGreeting(header.greetingPeriod),
+            greeting = greeting ?: pickGreeting(header.greetingPeriod),
             subtitle = toHeaderSubtitle(
                 dueTodayCount = header.dueTodayCount,
                 doneTodayCount = header.doneTodayCount,

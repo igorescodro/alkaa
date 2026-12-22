@@ -1,5 +1,9 @@
 package com.escodro.overview.presentation
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -55,14 +59,14 @@ private fun OverviewLoader(
     modifier: Modifier = Modifier,
     viewModel: OverviewViewModel = koinViewModel(),
 ) {
-    val state by viewModel.loadOverview()
-        .collectAsStateWithLifecycle(initialValue = OverviewViewState.Loading)
+    val state by viewModel.state.collectAsStateWithLifecycle()
 
     val windowSize = currentWindowAdaptiveInfoV2().windowSizeClass.getKuvioWindowSize()
 
     OverviewScaffold(
         state = state,
         windowSize = windowSize,
+        onTaskCheckedChange = viewModel::updateTaskStatus,
         modifier = modifier,
     )
 }
@@ -71,32 +75,41 @@ private fun OverviewLoader(
 private fun OverviewScaffold(
     state: OverviewViewState,
     windowSize: KuvioWindowSize,
+    onTaskCheckedChange: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     KuvioScaffold(
         showBottomScrim = true,
         modifier = modifier,
     ) { paddingValues ->
-        when (state) {
-            OverviewViewState.Empty -> {
-                // TODO implement
-            }
+        AnimatedContent(
+            targetState = state,
+            transitionSpec = { fadeIn() togetherWith fadeOut() },
+            contentKey = { target -> target::class },
+            label = "overview_state",
+        ) { targetState ->
+            when (targetState) {
+                OverviewViewState.Loading -> {
+                    // TODO implement
+                }
 
-            is OverviewViewState.Error -> {
-                // TODO implement
-            }
+                OverviewViewState.Empty -> {
+                    // TODO implement
+                }
 
-            is OverviewViewState.Loaded -> {
-                OverviewLoadedContent(
-                    data = state.data,
-                    windowSize = windowSize,
-                    contentPadding = paddingValues + 16.dp,
-                    modifier = Modifier.fillMaxSize(),
-                )
-            }
+                is OverviewViewState.Error -> {
+                    // TODO implement
+                }
 
-            OverviewViewState.Loading -> {
-                TODO()
+                is OverviewViewState.Loaded -> {
+                    OverviewLoadedContent(
+                        data = targetState.data,
+                        windowSize = windowSize,
+                        onTaskCheckedChange = onTaskCheckedChange,
+                        contentPadding = paddingValues + 16.dp,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
             }
         }
     }
@@ -106,6 +119,7 @@ private fun OverviewScaffold(
 private fun OverviewLoadedContent(
     data: OverviewData,
     windowSize: KuvioWindowSize,
+    onTaskCheckedChange: (Long) -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
@@ -136,13 +150,18 @@ private fun OverviewLoadedContent(
             }
         }
 
-        upcomingTaskList(data = data, windowSize = windowSize)
+        upcomingTaskList(
+            data = data,
+            windowSize = windowSize,
+            onTaskCheckedChange = onTaskCheckedChange,
+        )
     }
 }
 
 private fun LazyListScope.upcomingTaskList(
     data: OverviewData,
     windowSize: KuvioWindowSize,
+    onTaskCheckedChange: (Long) -> Unit,
 ) {
     with(data.tasks) {
         item {
@@ -163,6 +182,7 @@ private fun LazyListScope.upcomingTaskList(
                     tasks = overdue,
                     title = Res.string.overview_tasks_overdue,
                     windowSize = windowSize,
+                    onTaskCheckedChange = onTaskCheckedChange,
                 )
             }
         }
@@ -173,6 +193,7 @@ private fun LazyListScope.upcomingTaskList(
                     tasks = today,
                     title = Res.string.overview_tasks_today,
                     windowSize = windowSize,
+                    onTaskCheckedChange = onTaskCheckedChange,
                 )
             }
         }
@@ -183,6 +204,7 @@ private fun LazyListScope.upcomingTaskList(
                     tasks = tomorrow,
                     title = Res.string.overview_tasks_tomorrow,
                     windowSize = windowSize,
+                    onTaskCheckedChange = onTaskCheckedChange,
                 )
             }
         }
@@ -193,6 +215,7 @@ private fun LazyListScope.upcomingTaskList(
                     tasks = upcoming,
                     title = Res.string.overview_tasks_next_days,
                     windowSize = windowSize,
+                    onTaskCheckedChange = onTaskCheckedChange,
                 )
             }
         }
@@ -223,6 +246,7 @@ private fun OverviewPreviewContent(windowSize: KuvioWindowSize) {
         OverviewScaffold(
             state = OverviewViewState.Loaded(data = OverviewPreviewData),
             windowSize = windowSize,
+            onTaskCheckedChange = {},
         )
     }
 }

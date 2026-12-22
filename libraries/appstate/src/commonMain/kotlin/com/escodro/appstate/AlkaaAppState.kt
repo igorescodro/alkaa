@@ -16,11 +16,13 @@ data class AlkaaAppState(val navBackStack: NavBackStack<Destination>)
 /**
  * Function to remember a [AlkaaAppState].
  *
+ * @param startDestination the initial destination when creating a default [navBackStack]
  * @param navBackStack the navigation back stack
  */
 @Composable
 fun rememberAlkaaAppState(
-    navBackStack: NavBackStack<Destination> = remember {
-        NavBackStack(HomeDestination.TaskList)
+    startDestination: Destination = HomeDestination.TaskList,
+    navBackStack: NavBackStack<Destination> = remember(startDestination) {
+        NavBackStack(startDestination)
     },
 ): AlkaaAppState = remember(navBackStack) { AlkaaAppState(navBackStack) }

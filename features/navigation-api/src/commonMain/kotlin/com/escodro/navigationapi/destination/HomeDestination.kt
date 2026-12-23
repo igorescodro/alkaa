@@ -6,6 +6,8 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.escodro.designsystem.kuvio.icons.Home
+import com.escodro.designsystem.kuvio.icons.KuvioIcons
 import com.escodro.navigationapi.marker.TopLevel
 import com.escodro.parcelable.CommonIgnoredOnParcel
 import com.escodro.parcelable.CommonParcelize
@@ -18,6 +20,17 @@ import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.StringResource
 
 object HomeDestination {
+
+    @Serializable
+    @CommonParcelize
+    data object Overview : Destination, TopLevel {
+
+        @CommonIgnoredOnParcel
+        override val title: StringResource = Res.string.home_title_tasks
+
+        @CommonIgnoredOnParcel
+        override val icon: ImageVector = KuvioIcons.Home
+    }
 
     @Serializable
     @CommonParcelize

@@ -17,11 +17,13 @@ import kotlinx.collections.immutable.ImmutableList
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
+@Suppress("LongParameterList")
 @Composable
 internal fun OverviewGroupedTasks(
     tasks: ImmutableList<TaskItem>,
     title: StringResource,
     windowSize: KuvioWindowSize,
+    onTaskClick: (Long) -> Unit,
     onTaskCheckedChange: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -45,7 +47,7 @@ internal fun OverviewGroupedTasks(
             tasks.forEach { item ->
                 KuvioTaskCard(
                     item = item.card,
-                    onClick = {},
+                    onClick = { onTaskClick(item.id) },
                     onCheckedChange = { onTaskCheckedChange(item.id) },
                     isSelected = false,
                     showCategoryBadge = true,

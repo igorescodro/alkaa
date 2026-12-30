@@ -22,13 +22,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.escodro.designsystem.annotation.PreviewExpandedLightDark
 import com.escodro.designsystem.annotation.PreviewMediumLightDark
+import com.escodro.designsystem.extensions.plus
 import com.escodro.designsystem.kuvio.components.card.KuvioAllCategoriesCard
 import com.escodro.designsystem.kuvio.components.surface.KuvioScaffold
 import com.escodro.designsystem.kuvio.layout.KuvioWindowSize
 import com.escodro.designsystem.kuvio.theme.KuvioTheme
 import com.escodro.designsystem.kuvio.theme.KuvioThemePreview
 import com.escodro.navigationapi.extension.getKuvioWindowSize
-import com.escodro.overview.extension.plus
 import com.escodro.overview.presentation.components.OverviewCategoryGrid
 import com.escodro.overview.presentation.components.OverviewGroupedTasks
 import com.escodro.overview.presentation.components.OverviewHeader

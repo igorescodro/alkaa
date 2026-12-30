@@ -14,11 +14,13 @@ import com.escodro.domain.usecase.alarm.implementation.UpdateAlarmImpl
 import com.escodro.domain.usecase.alarm.implementation.UpdateTaskAsRepeatingImpl
 import com.escodro.domain.usecase.category.AddCategory
 import com.escodro.domain.usecase.category.DeleteCategory
+import com.escodro.domain.usecase.category.GetCategoryDetails
 import com.escodro.domain.usecase.category.LoadAllCategories
 import com.escodro.domain.usecase.category.LoadCategory
 import com.escodro.domain.usecase.category.UpdateCategory
 import com.escodro.domain.usecase.category.implementation.AddCategoryImpl
 import com.escodro.domain.usecase.category.implementation.DeleteCategoryImpl
+import com.escodro.domain.usecase.category.implementation.GetCategoryDetailsImpl
 import com.escodro.domain.usecase.category.implementation.LoadAllCategoriesImpl
 import com.escodro.domain.usecase.category.implementation.LoadCategoryImpl
 import com.escodro.domain.usecase.category.implementation.UpdateCategoryImpl
@@ -103,6 +105,7 @@ val domainModule = module {
     factoryOf(::LoadCategoryImpl) bind LoadCategory::class
     factoryOf(::AddCategoryImpl) bind AddCategory::class
     factoryOf(::UpdateCategoryImpl) bind UpdateCategory::class
+    factoryOf(::GetCategoryDetailsImpl) bind GetCategoryDetails::class
 
     // Search Use Cases
     factoryOf(::SearchTasksByNameImpl) bind SearchTasksByName::class

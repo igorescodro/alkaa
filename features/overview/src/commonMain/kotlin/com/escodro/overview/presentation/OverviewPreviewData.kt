@@ -4,6 +4,7 @@ import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCardItem
 import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCategory
 import com.escodro.designsystem.kuvio.theme.KuvioColors
 import com.escodro.resources.Res
+import com.escodro.resources.TextResource
 import com.escodro.resources.overview_categories_more
 import com.escodro.resources.overview_category_due_today
 import com.escodro.resources.overview_greeting_welcome_back
@@ -14,7 +15,7 @@ internal val OverviewPreviewData = OverviewData(
     header = OverviewData.Header(
         date = "Mon, Dec 21",
         greeting = Res.string.overview_greeting_welcome_back,
-        subtitle = OverviewData.TextResource(
+        subtitle = TextResource(
             res = Res.string.overview_header_subtitle,
             args = persistentListOf(3, 2),
         ),
@@ -26,7 +27,7 @@ internal val OverviewPreviewData = OverviewData(
                 name = "Work",
                 color = KuvioColors.Category.Blue,
                 taskCount = 5,
-                subtitle = OverviewData.TextResource(
+                subtitle = TextResource(
                     res = Res.string.overview_category_due_today,
                     args = persistentListOf(2),
                 ),
@@ -36,7 +37,7 @@ internal val OverviewPreviewData = OverviewData(
                 name = "Personal",
                 color = KuvioColors.Category.Purple,
                 taskCount = 3,
-                subtitle = OverviewData.TextResource(
+                subtitle = TextResource(
                     res = Res.string.overview_category_due_today,
                     args = persistentListOf(1),
                 ),
@@ -53,7 +54,7 @@ internal val OverviewPreviewData = OverviewData(
                 name = null,
                 color = KuvioColors.Category.NoCategory,
                 taskCount = 2,
-                subtitle = OverviewData.TextResource(
+                subtitle = TextResource(
                     res = Res.string.overview_category_due_today,
                     args = persistentListOf(1),
                 ),
@@ -63,7 +64,7 @@ internal val OverviewPreviewData = OverviewData(
             KuvioColors.Category.Orange,
             KuvioColors.Category.Teal,
         ),
-        moreText = OverviewData.TextResource(
+        moreText = TextResource(
             res = Res.string.overview_categories_more,
             args = persistentListOf(2),
         ),

@@ -3,8 +3,8 @@ package com.escodro.overview.presentation
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import com.escodro.designsystem.kuvio.components.card.model.KuvioTaskCardItem
+import com.escodro.resources.TextResource
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.StringResource
 
 /**
@@ -33,18 +33,6 @@ internal data class OverviewData(
         val date: String,
         val greeting: StringResource,
         val subtitle: TextResource,
-    )
-
-    /**
-     * String resource paired with format arguments for presentation rendering.
-     *
-     * @property res compose string resource
-     * @property args positional format arguments
-     */
-    @Immutable
-    internal data class TextResource(
-        val res: StringResource,
-        val args: ImmutableList<Any> = persistentListOf(),
     )
 
     /**

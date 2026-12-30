@@ -3,8 +3,8 @@ package com.escodro.overview.presentation.components
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.escodro.designsystem.kuvio.components.topbar.KuvioScreenHeader
-import com.escodro.overview.extension.asString
 import com.escodro.overview.presentation.OverviewData
+import com.escodro.resources.asString
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

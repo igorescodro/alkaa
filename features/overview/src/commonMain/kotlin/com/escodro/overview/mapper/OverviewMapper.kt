@@ -13,6 +13,7 @@ import com.escodro.domain.model.TaskWithCategory
 import com.escodro.overview.presentation.OverviewData
 import com.escodro.overview.provider.OverviewDateProvider
 import com.escodro.resources.Res
+import com.escodro.resources.TextResource
 import com.escodro.resources.overview_categories_more
 import com.escodro.resources.overview_category_due_today
 import com.escodro.resources.overview_greeting_afternoon_good
@@ -131,11 +132,11 @@ internal class OverviewMapper(
     private fun toHeaderSubtitle(
         dueTodayCount: Int,
         doneTodayCount: Int,
-    ): OverviewData.TextResource =
+    ): TextResource =
         if (dueTodayCount == 0 && doneTodayCount == 0) {
-            OverviewData.TextResource(res = Res.string.overview_header_subtitle_empty)
+            TextResource(res = Res.string.overview_header_subtitle_empty)
         } else {
-            OverviewData.TextResource(
+            TextResource(
                 res = Res.string.overview_header_subtitle,
                 args = persistentListOf(dueTodayCount, doneTodayCount),
             )
@@ -168,7 +169,7 @@ internal class OverviewMapper(
         val moreText = remaining.size
             .takeIf { count -> count > 0 }
             ?.let { count ->
-                OverviewData.TextResource(
+                TextResource(
                     res = Res.string.overview_categories_more,
                     args = persistentListOf(count),
                 )
@@ -190,7 +191,7 @@ internal class OverviewMapper(
             subtitle = dueTodayCount
                 .takeIf { count -> count > 0 }
                 ?.let { count ->
-                    OverviewData.TextResource(
+                    TextResource(
                         res = Res.string.overview_category_due_today,
                         args = persistentListOf(count),
                     )

@@ -1,4 +1,4 @@
-package com.escodro.overview.extension
+package com.escodro.designsystem.extensions
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.Dp
 
 @Composable
 @ReadOnlyComposable
-internal operator fun PaddingValues.plus(extra: Dp): PaddingValues {
+operator fun PaddingValues.plus(extra: Dp): PaddingValues {
     val layoutDirection = LocalLayoutDirection.current
     return PaddingValues(
         start = calculateStartPadding(layoutDirection) + extra,

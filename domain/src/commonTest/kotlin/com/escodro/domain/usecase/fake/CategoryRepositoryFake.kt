@@ -3,42 +3,46 @@ package com.escodro.domain.usecase.fake
 import com.escodro.domain.model.Category
 import com.escodro.domain.repository.CategoryRepository
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 
 internal class CategoryRepositoryFake : CategoryRepository {
 
-    private val categoryMap: MutableMap<Long, Category> = mutableMapOf()
+    private val categoryMapFlow = MutableStateFlow<Map<Long, Category>>(emptyMap())
 
     override suspend fun insertCategory(category: Category) {
-        val id = if (category.id == 0L && categoryMap.isEmpty()) {
-            1
-        } else if (category.id == 0L) {
-            categoryMap.entries
-                .maxByOrNull { it.key }
-                ?.run { key.plus(1) }
-                ?: 1
-        } else {
-            category.id
-        }
+        categoryMapFlow.update { categoryMap ->
+            val id = if (category.id == 0L && categoryMap.isEmpty()) {
+                1
+            } else if (category.id == 0L) {
+                categoryMap.entries
+                    .maxByOrNull { it.key }
+                    ?.run { key.plus(1) }
+                    ?: 1
+            } else {
+                category.id
+            }
 
-        categoryMap[id] = category
+            categoryMap + (id to category)
+        }
     }
 
     override suspend fun updateCategory(category: Category) {
-        categoryMap[category.id] = category
+        categoryMapFlow.update { it + (category.id to category) }
     }
 
     override suspend fun deleteCategory(category: Category) {
-        categoryMap.remove(category.id)
+        categoryMapFlow.update { it - category.id }
     }
 
     override suspend fun cleanTable() {
-        categoryMap.clear()
+        categoryMapFlow.value = emptyMap()
     }
 
     override fun findAllCategories(): Flow<List<Category>> =
-        flowOf(categoryMap.values.toList())
+        categoryMapFlow.map { it.values.toList() }
 
     override suspend fun findCategoryById(categoryId: Long): Category? =
-        categoryMap[categoryId]
+        categoryMapFlow.value[categoryId]
 }

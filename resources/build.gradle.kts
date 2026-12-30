@@ -12,8 +12,10 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            api(libs.compose.components.resources)
+            api(libs.kotlinx.collections.immutable)
+
             implementation(libs.compose.runtime)
-            implementation(libs.compose.components.resources)
             implementation(libs.koin.core)
         }
     }

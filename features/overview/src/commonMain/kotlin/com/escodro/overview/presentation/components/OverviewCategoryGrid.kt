@@ -10,9 +10,9 @@ import com.escodro.designsystem.kuvio.components.card.KuvioCategoryCard
 import com.escodro.designsystem.kuvio.icons.Bookmark
 import com.escodro.designsystem.kuvio.icons.KuvioIcons
 import com.escodro.designsystem.kuvio.layout.KuvioWindowSize
-import com.escodro.overview.extension.asString
 import com.escodro.overview.presentation.OverviewData
 import com.escodro.resources.Res
+import com.escodro.resources.asString
 import com.escodro.resources.tracker_name_no_category
 import kotlinx.collections.immutable.ImmutableList
 import org.jetbrains.compose.resources.stringResource

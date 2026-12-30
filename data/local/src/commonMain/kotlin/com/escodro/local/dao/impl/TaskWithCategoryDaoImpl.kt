@@ -1,5 +1,6 @@
 package com.escodro.local.dao.impl
 
+import app.cash.sqldelight.Query
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
 import com.escodro.coroutines.CoroutineDispatcherProvider
@@ -29,9 +30,7 @@ internal class TaskWithCategoryDaoImpl(
     override fun findAllTasksWithCategory(): Flow<List<TaskWithCategory>> =
         taskWithCategoryQueries
             .selectAllTasksWithCategory(mapper = ::SelectAllTasksWithCategory)
-            .asFlow()
-            .mapToList(dispatcherProvider.io)
-            .map(selectMapper::toTaskWithCategory)
+            .toTaskWithCategoryFlow()
 
     override fun findAllTasksWithCategoryId(categoryId: Long): Flow<List<TaskWithCategory>> =
         taskWithCategoryQueries
@@ -39,14 +38,20 @@ internal class TaskWithCategoryDaoImpl(
                 task_category_id = categoryId,
                 mapper = ::SelectAllTasksWithCategory,
             )
-            .asFlow()
-            .mapToList(dispatcherProvider.io)
-            .map(selectMapper::toTaskWithCategory)
+            .toTaskWithCategoryFlow()
 
     override fun findTaskByName(query: String): Flow<List<TaskWithCategory>> =
         taskWithCategoryQueries
             .selectTaskByName(query = query, mapper = ::SelectAllTasksWithCategory)
-            .asFlow()
+            .toTaskWithCategoryFlow()
+
+    override fun findAllTasksWithoutCategory(): Flow<List<TaskWithCategory>> =
+        taskWithCategoryQueries
+            .selectAllTasksWithoutCategory(mapper = ::SelectAllTasksWithCategory)
+            .toTaskWithCategoryFlow()
+
+    private fun Query<SelectAllTasksWithCategory>.toTaskWithCategoryFlow(): Flow<List<TaskWithCategory>> =
+        asFlow()
             .mapToList(dispatcherProvider.io)
             .map(selectMapper::toTaskWithCategory)
 }

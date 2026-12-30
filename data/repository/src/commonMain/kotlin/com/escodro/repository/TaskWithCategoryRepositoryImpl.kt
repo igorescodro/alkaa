@@ -17,4 +17,7 @@ internal class TaskWithCategoryRepositoryImpl(
 
     override fun findAllTasksWithCategoryId(categoryId: Long): Flow<List<TaskWithCategory>> =
         dataSource.findAllTasksWithCategoryId(categoryId).map { mapper.toDomain(it) }
+
+    override fun findAllTasksWithoutCategory(): Flow<List<TaskWithCategory>> =
+        dataSource.findAllTasksWithoutCategory().map { mapper.toDomain(it) }
 }

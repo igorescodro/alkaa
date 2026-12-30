@@ -20,4 +20,7 @@ internal class TaskWithCategoryLocalDataSource(
 
     override fun findAllTasksWithCategoryId(categoryId: Long): Flow<List<TaskWithCategory>> =
         taskWithCategoryDao.findAllTasksWithCategoryId(categoryId).map { mapper.toRepo(it) }
+
+    override fun findAllTasksWithoutCategory(): Flow<List<TaskWithCategory>> =
+        taskWithCategoryDao.findAllTasksWithoutCategory().map { mapper.toRepo(it) }
 }

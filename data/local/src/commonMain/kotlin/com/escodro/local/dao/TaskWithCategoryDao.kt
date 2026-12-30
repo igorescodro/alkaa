@@ -32,4 +32,11 @@ interface TaskWithCategoryDao {
      * @return the list of tasks that match the given query
      */
     fun findTaskByName(query: String): Flow<List<TaskWithCategory>>
+
+    /**
+     * Get all inserted tasks without a category.
+     *
+     * @return all inserted tasks without a category
+     */
+    fun findAllTasksWithoutCategory(): Flow<List<TaskWithCategory>>
 }

@@ -23,4 +23,11 @@ interface TaskWithCategoryDataSource {
      * @return all inserted tasks with category
      */
     fun findAllTasksWithCategoryId(categoryId: Long): Flow<List<TaskWithCategory>>
+
+    /**
+     * Get all inserted tasks without a category.
+     *
+     * @return all inserted tasks without a category
+     */
+    fun findAllTasksWithoutCategory(): Flow<List<TaskWithCategory>>
 }

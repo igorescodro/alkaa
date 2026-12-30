@@ -30,6 +30,16 @@ internal class TaskWithCategoryRepositoryFake(
             emit(tasks)
         }
 
+    override fun findAllTasksWithoutCategory(): Flow<List<TaskWithCategory>> =
+        flow {
+            val tasks = taskRepository
+                .findAllTasks()
+                .filter { it.categoryId == null }
+                .map { task -> TaskWithCategory(task, findCategory(task.categoryId)) }
+
+            emit(tasks)
+        }
+
     private suspend fun findCategory(categoryId: Long?): Category? {
         if (categoryId == null) {
             return null

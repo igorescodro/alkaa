@@ -15,3 +15,9 @@ LEFT JOIN Category category
 ON task_category_id = category_id
 WHERE task_title LIKE :query
 ORDER BY task_is_completed;
+
+selectAllTasksWithoutCategory:
+SELECT task.*, category.* FROM Task task
+LEFT JOIN Category category
+ON task_category_id = category_id
+WHERE task_category_id IS NULL;

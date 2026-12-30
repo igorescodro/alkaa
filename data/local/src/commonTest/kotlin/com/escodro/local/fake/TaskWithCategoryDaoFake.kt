@@ -22,6 +22,10 @@ internal class TaskWithCategoryDaoFake : TaskWithCategoryDao {
         return flow { }
     }
 
+    override fun findAllTasksWithoutCategory(): Flow<List<TaskWithCategory>> {
+        TODO("Not yet implemented")
+    }
+
     fun clear() {
         searchQuery = null
     }

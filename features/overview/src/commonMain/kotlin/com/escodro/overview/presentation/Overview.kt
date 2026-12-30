@@ -24,13 +24,13 @@ import com.escodro.designsystem.annotation.PreviewExpandedLightDark
 import com.escodro.designsystem.annotation.PreviewMediumLightDark
 import com.escodro.designsystem.extensions.plus
 import com.escodro.designsystem.kuvio.components.card.KuvioAllCategoriesCard
+import com.escodro.designsystem.kuvio.components.card.KuvioGroupedTasks
 import com.escodro.designsystem.kuvio.components.surface.KuvioScaffold
 import com.escodro.designsystem.kuvio.layout.KuvioWindowSize
 import com.escodro.designsystem.kuvio.theme.KuvioTheme
 import com.escodro.designsystem.kuvio.theme.KuvioThemePreview
 import com.escodro.navigationapi.extension.getKuvioWindowSize
 import com.escodro.overview.presentation.components.OverviewCategoryGrid
-import com.escodro.overview.presentation.components.OverviewGroupedTasks
 import com.escodro.overview.presentation.components.OverviewHeader
 import com.escodro.resources.Res
 import com.escodro.resources.asString
@@ -203,51 +203,24 @@ private fun LazyListScope.upcomingTaskList(
             }
         }
 
-        if (overdue.isNotEmpty()) {
-            item {
-                OverviewGroupedTasks(
-                    tasks = overdue,
-                    title = Res.string.overview_tasks_overdue,
-                    windowSize = windowSize,
-                    onTaskClick = onTaskClick,
-                    onTaskCheckedChange = onTaskCheckedChange,
-                )
-            }
-        }
-
-        if (today.isNotEmpty()) {
-            item {
-                OverviewGroupedTasks(
-                    tasks = today,
-                    title = Res.string.overview_tasks_today,
-                    windowSize = windowSize,
-                    onTaskClick = onTaskClick,
-                    onTaskCheckedChange = onTaskCheckedChange,
-                )
-            }
-        }
-
-        if (tomorrow.isNotEmpty()) {
-            item {
-                OverviewGroupedTasks(
-                    tasks = tomorrow,
-                    title = Res.string.overview_tasks_tomorrow,
-                    windowSize = windowSize,
-                    onTaskClick = onTaskClick,
-                    onTaskCheckedChange = onTaskCheckedChange,
-                )
-            }
-        }
-
-        if (upcoming.isNotEmpty()) {
-            item {
-                OverviewGroupedTasks(
-                    tasks = upcoming,
-                    title = Res.string.overview_tasks_next_days,
-                    windowSize = windowSize,
-                    onTaskClick = onTaskClick,
-                    onTaskCheckedChange = onTaskCheckedChange,
-                )
+        val sections = listOf(
+            Res.string.overview_tasks_overdue to overdue,
+            Res.string.overview_tasks_today to today,
+            Res.string.overview_tasks_tomorrow to tomorrow,
+            Res.string.overview_tasks_next_days to upcoming,
+        )
+        sections.forEach { (title, items) ->
+            if (items.isNotEmpty()) {
+                item {
+                    KuvioGroupedTasks(
+                        title = stringResource(title),
+                        items = items,
+                        windowSize = windowSize,
+                        card = { item -> item.card },
+                        onItemClick = { item -> onTaskClick(item.id) },
+                        onItemCheckedChange = { item -> onTaskCheckedChange(item.id) },
+                    )
+                }
             }
         }
     }

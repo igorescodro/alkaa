@@ -8,9 +8,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.escodro.appstate.AlkaaAppState
 import com.escodro.appstate.rememberAlkaaAppState
+import com.escodro.designsystem.featuregate.KuvioFeatureGate
 import com.escodro.designsystem.kuvio.theme.KuvioTheme
 import com.escodro.designsystem.theme.AlkaaTheme
-import com.escodro.home.kuvio.featuregate.KuvioFeatureGate
 import com.escodro.home.kuvio.presentation.HomeScreenV2
 import com.escodro.home.presentation.Home
 import com.escodro.navigationapi.destination.HomeDestination

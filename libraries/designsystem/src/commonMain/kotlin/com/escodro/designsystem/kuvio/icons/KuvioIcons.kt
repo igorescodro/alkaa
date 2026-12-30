@@ -81,6 +81,7 @@ private fun KuvioIconsPreview() {
                     KuvioIcons.Settings,
                     KuvioIcons.Add,
                     KuvioIcons.ArrowForward,
+                    KuvioIcons.ChevronLeft,
                     KuvioIcons.Check,
                     KuvioIcons.Repeat,
                 ).forEach { icon ->

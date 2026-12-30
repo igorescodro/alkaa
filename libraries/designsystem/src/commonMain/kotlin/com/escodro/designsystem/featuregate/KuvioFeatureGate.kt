@@ -1,4 +1,4 @@
-package com.escodro.home.kuvio.featuregate
+package com.escodro.designsystem.featuregate
 
 /**
  * Feature gate responsible to control the availability of the Kuvio Theme and Components.

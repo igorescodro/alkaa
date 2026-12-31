@@ -5,8 +5,10 @@ import androidx.navigation3.ui.NavDisplay
 import com.escodro.designsystem.animation.FadeInTransition
 import com.escodro.designsystem.animation.FadeOutTransition
 import com.escodro.navigationapi.controller.NavEventController
+import com.escodro.navigationapi.destination.CategoryDestination
 import com.escodro.navigationapi.destination.Destination
 import com.escodro.navigationapi.destination.HomeDestination
+import com.escodro.navigationapi.event.CategoryEvent
 import com.escodro.navigationapi.event.HomeEvent
 import com.escodro.navigationapi.event.TaskEvent
 import com.escodro.navigationapi.provider.NavGraph
@@ -25,9 +27,12 @@ internal class OverviewNavGraph : NavGraph {
                     onTaskClick = { taskId ->
                         navEventController.sendEvent(TaskEvent.OnTaskClick(id = taskId))
                     },
-                    onCategoryClick = {
+                    onCategoryClick = { categoryId ->
                         navEventController.sendEvent(
-                            HomeEvent.OnTabClick(HomeDestination.CategoryList),
+                            CategoryEvent.OnCategoryClick(
+                                source = CategoryDestination.CategoryDetail.Source.Overview,
+                                categoryId = categoryId,
+                            ),
                         )
                     },
                     onAllCategoriesClick = {

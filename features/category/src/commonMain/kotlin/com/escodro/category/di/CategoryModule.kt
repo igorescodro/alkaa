@@ -1,5 +1,7 @@
 package com.escodro.category.di
 
+import com.escodro.category.kuvio.mapper.CategoryDetailMapper
+import com.escodro.category.kuvio.presentation.detail.CategoryDetailViewModel
 import com.escodro.category.mapper.CategoryMapper
 import com.escodro.category.navigation.CategoryNavGraph
 import com.escodro.category.presentation.bottomsheet.CategoryAddViewModel
@@ -19,9 +21,11 @@ val categoryModule = module {
     viewModelOf(::CategoryListViewModelImpl) bind CategoryListViewModel::class
     viewModelOf(::CategoryAddViewModel)
     viewModelOf(::CategoryEditViewModel)
+    viewModelOf(::CategoryDetailViewModel)
 
     // Mapper
     factoryOf(::CategoryMapper)
+    factoryOf(::CategoryDetailMapper)
 
     // Navigation
     factoryOf(::CategoryNavGraph) bind NavGraph::class

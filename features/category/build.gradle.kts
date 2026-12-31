@@ -24,19 +24,26 @@ kotlin {
             implementation(libs.compose.material3)
             implementation(libs.compose.materialIconsExtended)
             implementation(libs.compose.components.resources)
+            implementation(libs.compose.uiToolingPreview)
 
             implementation(libs.koin.compose)
             implementation(libs.kotlinx.collections.immutable)
+            implementation(libs.kotlinx.datetime)
             implementation(libs.androidx.lifecycle.viewmodel)
         }
 
         commonTest.dependencies {
             implementation(kotlin("test"))
             implementation(projects.libraries.test)
+            implementation(libs.kotlinx.datetime)
         }
     }
 
     androidLibrary {
         namespace = "com.escodro.category"
     }
+}
+
+dependencies {
+    "androidRuntimeClasspath"(libs.compose.uiTooling)
 }

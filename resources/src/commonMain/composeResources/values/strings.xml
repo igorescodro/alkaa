@@ -2,6 +2,7 @@
 <resources>
 
     <!-- Home -->
+    <string name="home_title">Home</string>
     <string name="home_title_tasks">Tasks</string>
     <string name="home_title_search">Search</string>
     <string name="home_title_categories">Categories</string>
@@ -69,6 +70,8 @@
     <string name="category_dialog_remove_confirm">Remove</string>
     <string name="category_dialog_remove_cancel">Cancel</string>
     <string name="category_cd_remove_category">Remove</string>
+    <string name="category_detail_subtitle">%1$d open · %2$d completed (%3$d%)</string>
+    <string name="category_detail_edit">Edit</string>
 
     <!-- Search -->
     <string name="search_cd_icon">Search</string>
@@ -160,5 +163,6 @@
     <string name="overview_tasks_tomorrow">Tomorrow</string>
     <string name="overview_tasks_upcoming">Upcoming</string>
     <string name="overview_tasks_next_days">In the next days</string>
-
+    <string name="overview_tasks_no_date">No date</string>
+    <string name="overview_tasks_completed">Completed</string>
 </resources>
